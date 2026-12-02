@@ -78,6 +78,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local PathfindingService = game:GetService("PathfindingService")
 local VirtualUser = game:GetService("VirtualUser")
 local VirtualInputManager = game:GetService("VirtualInputManager")
+local UserInputService = game:GetService("UserInputService")
+local PlayerGui = LP:WaitForChild("PlayerGui")
 local Camera = Workspace.CurrentCamera
 local LOGO_ID = "rbxassetid://114768579129821"
 
@@ -205,34 +207,89 @@ local Settings = {
     ESPSkeleton = false,
     ESPHealth = false,
     AntiAFK = false,
-    MultiFunction = false,
 }
 
 local ignoredPlayers = {}
 local currentTargetPart = nil
 local currentTargetPlayer = nil
 
-local function tapFourKeysOnce()
-    local sequence = { Enum.KeyCode.W, Enum.KeyCode.A, Enum.KeyCode.S, Enum.KeyCode.D }
-    for _, keyCode in ipairs(sequence) do
-        pcall(function()
-            VirtualInputManager:SendKeyEvent(true, keyCode, false, game)
-        end)
-        task.wait(0.06)
-        pcall(function()
-            VirtualInputManager:SendKeyEvent(false, keyCode, false, game)
-        end)
-        task.wait(0.06)
+local cachedGunCrosshair = nil
+local defaultCrosshairPos = nil
+local _aimSmoothPos = nil
+
+local function isDesktopMouseMode()
+    if UserInputService.TouchEnabled and not UserInputService.MouseEnabled then
+        return false
     end
+    return UserInputService.MouseEnabled
 end
 
-local function updatePCStyleCrosshairAim(dt)
-    if not Settings.SilentAim or not currentTargetPart or not currentTargetPart.Parent then return end
-    if not Camera then return end
-    local currentPos = Camera.CFrame.Position
-    local desiredCF = CFrame.lookAt(currentPos, currentTargetPart.Position)
-    local alpha = math.clamp(dt * 18, 0, 1)
-    Camera.CFrame = Camera.CFrame:Lerp(desiredCF, alpha)
+local function findGameGunCrosshair()
+    if cachedGunCrosshair and cachedGunCrosshair.Parent then
+        return cachedGunCrosshair
+    end
+
+    local keywords = { "crosshair", "reticle", "cursor", "aim", "dot", "เป้า" }
+    for _, gui in ipairs(PlayerGui:GetChildren()) do
+        if gui:IsA("ScreenGui") and gui.Enabled and gui.Name ~= "XenoLoadingScreen" and gui.Name ~= "XenoSmallToggle" then
+            for _, obj in ipairs(gui:GetDescendants()) do
+                if (obj:IsA("Frame") or obj:IsA("ImageLabel")) and obj.Visible then
+                    local lowerName = obj.Name:lower()
+                    for _, kw in ipairs(keywords) do
+                        if lowerName:find(kw, 1, true) then
+                            cachedGunCrosshair = obj
+                            defaultCrosshairPos = obj.Position
+                            return obj
+                        end
+                    end
+                end
+            end
+        end
+    end
+    return nil
+end
+
+local function updateGunCrosshairToPlayer(dt)
+    local crosshairUI = findGameGunCrosshair()
+
+    if not Settings.SilentAim or not currentTargetPart or not currentTargetPart.Parent then
+        _aimSmoothPos = nil
+        if crosshairUI and defaultCrosshairPos then
+            crosshairUI.Position = defaultCrosshairPos
+        end
+        return
+    end
+
+    local screenVec, onScreen = Camera:WorldToViewportPoint(currentTargetPart.Position)
+    if not onScreen or screenVec.Z <= 0 then
+        _aimSmoothPos = nil
+        return
+    end
+
+    local targetScreenPos = Vector2.new(screenVec.X, screenVec.Y)
+    local alpha = math.clamp((dt or 0.016) * 25, 0, 1)
+
+    if _aimSmoothPos then
+        _aimSmoothPos = _aimSmoothPos:Lerp(targetScreenPos, alpha)
+    else
+        _aimSmoothPos = targetScreenPos
+    end
+
+    if crosshairUI then
+        local parent = crosshairUI.Parent
+        if parent and parent:IsA("GuiObject") then
+            local pPos = parent.AbsolutePosition
+            crosshairUI.Position = UDim2.fromOffset(_aimSmoothPos.X - pPos.X, _aimSmoothPos.Y - pPos.Y)
+        else
+            crosshairUI.Position = UDim2.fromOffset(_aimSmoothPos.X, _aimSmoothPos.Y)
+        end
+    end
+
+    if isDesktopMouseMode() then
+        pcall(function()
+            VirtualInputManager:SendMouseMoveEvent(_aimSmoothPos.X, _aimSmoothPos.Y, game)
+        end)
+    end
 end
 
 local TracerConfig = {
@@ -819,7 +876,7 @@ RunService.RenderStepped:Connect(function(dt)
     end
 
     updateTarget()
-    updatePCStyleCrosshairAim(dt)
+    updateGunCrosshairToPlayer(dt)
 
     if Settings.SilentAim and currentTargetPart then
         local targetPos, onScreen = Camera:WorldToViewportPoint(currentTargetPart.Position)
@@ -860,21 +917,9 @@ local SettingsTab = Window:Tab({ Title = "ตั้งค่า", Icon = "settin
 
 CombatTab:Toggle({
     Title = "เปิดระบบกระสุนคต",
-    Desc = "เปิดใช้งานระบบดักจับกระสุนและขยับเป้าเล็งหาเป้าหมายอัตโนมัติ",
+    Desc = "เปิดใช้งานระบบดักจับกระสุนและขยับเป้าเล็งหาเป้าหมายอัตโนมัติโดยไม่บิดมุมกล้อง",
     Value = false,
     Callback = function(v) Settings.SilentAim = v end,
-})
-
-CombatTab:Toggle({
-    Title = "เปิดมัลติฟังก์ชั่น",
-    Desc = "กดปุ่มเดินสี่ทิศทางหนึ่งรอบเมื่อเปิดใช้งานโดยเดินได้ตามปกติ",
-    Value = false,
-    Callback = function(v)
-        Settings.MultiFunction = v
-        if v then
-            task.spawn(tapFourKeysOnce)
-        end
-    end,
 })
 
 CombatTab:Slider({
