@@ -29,6 +29,20 @@ if _head:find("<!doctype") or _head:find("<html") then
     return
 end
 
+if _respLower:find("valid") or _respLower:find("success") or _respLower:find("true") then
+    -- คีย์ผ่าน สามารถรันโค้ดหลักด้านล่างต่อได้
+else
+    local fn, loadErr = loadstring(_resp)
+    if type(fn) == "function" and not loadErr then
+        local runOk = pcall(fn)
+        if not runOk then
+            return
+        end
+    else
+        return
+    end
+end
+
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
@@ -43,7 +57,13 @@ local GUIParent = (gethui and gethui()) or game:GetService("CoreGui")
 local LOGO_ID = "rbxassetid://75739677299719"
 
 local _version = "1.6.66"
-local WindUI = loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/download/" .. _version .. "/main.lua"))()
+local okUI, WindUI = pcall(function()
+    return loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/download/" .. _version .. "/main.lua"))()
+end)
+
+if not okUI or not WindUI then
+    return
+end
 
 local finalTheme = "Light" 
 if WindUI.Themes and WindUI.Themes["Light"] then
