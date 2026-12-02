@@ -78,7 +78,6 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local PathfindingService = game:GetService("PathfindingService")
 local VirtualUser = game:GetService("VirtualUser")
 local VirtualInputManager = game:GetService("VirtualInputManager")
-local UserInputService = game:GetService("UserInputService")
 local PlayerGui = LP:WaitForChild("PlayerGui")
 local Camera = Workspace.CurrentCamera
 local LOGO_ID = "rbxassetid://114768579129821"
@@ -213,46 +212,112 @@ local ignoredPlayers = {}
 local currentTargetPart = nil
 local currentTargetPlayer = nil
 
-local cachedGunCrosshair = nil
+local cachedCrosshairContainer = nil
 local defaultCrosshairPos = nil
+local _lastCrosshairScan = 0
 local _aimSmoothPos = nil
 
-local function isDesktopMouseMode()
-    if UserInputService.TouchEnabled and not UserInputService.MouseEnabled then
-        return false
+-- ตรวจสอบว่าตัวละครกำลังถืออาวุธปืนอยู่หรือไม่
+local function isHoldingGun()
+    local char = LP.Character
+    if not char then return false end
+
+    local tool = char:FindFirstChildOfClass("Tool")
+    if not tool then return false end
+
+    -- กรองไอเทมที่ไม่ใช่ปืนออก
+    local lowerName = tool.Name:lower()
+    local nonGunKeywords = { "มือถือ", "phone", "หมัด", "fist", "มีด", "knife", "ง้าว", "สปาต้า", "ข้าว", "แหนม", "ปูน", "อิฐ" }
+    for _, kw in ipairs(nonGunKeywords) do
+        if lowerName:find(kw, 1, true) then
+            return false
+        end
     end
-    return UserInputService.MouseEnabled
+
+    -- เช็กจุดยิงหรือค่ากระสุนใน Tool (รองรับปืนทุกกระบอกในเกม)
+    if tool:FindFirstChild("GunFirePoint", true)
+        or tool:FindFirstChild("FirePoint", true)
+        or tool:FindFirstChild("Muzzle", true)
+        or tool:FindFirstChild("Ammo", true)
+        or tool:FindFirstChild("Mag", true)
+        or tool:GetAttribute("Ammo") ~= nil
+        or tool:GetAttribute("MaxAmmo") ~= nil then
+        return true
+    end
+
+    -- เช็กชื่อปืนทั่วไป
+    local gunKeywords = { "gun", "pistol", "m1911", "glock", "ak", "m4", "smg", "shotgun", "sniper", "revolver", "uzi", "deagle", "ปืน" }
+    for _, kw in ipairs(gunKeywords) do
+        if lowerName:find(kw, 1, true) then
+            return true
+        end
+    end
+
+    return false
 end
 
 local function findGameGunCrosshair()
-    if cachedGunCrosshair and cachedGunCrosshair.Parent then
-        return cachedGunCrosshair
+    if cachedCrosshairContainer and cachedCrosshairContainer.Parent then
+        return cachedCrosshairContainer
     end
 
-    local keywords = { "crosshair", "reticle", "cursor", "aim", "dot", "เป้า" }
+    -- หน่วงเวลาสแกนทุก 1 วินาที เพื่อไม่ให้กิน FPS
+    local now = tick()
+    if now - _lastCrosshairScan < 1.0 then
+        return nil
+    end
+    _lastCrosshairScan = now
+
+    local vp = Camera.ViewportSize
+    local expectedX, expectedY = vp.X * 0.5, vp.Y * 0.35
+
+    local bestObj = nil
+    local closestDist = 140
+
     for _, gui in ipairs(PlayerGui:GetChildren()) do
         if gui:IsA("ScreenGui") and gui.Enabled and gui.Name ~= "XenoLoadingScreen" and gui.Name ~= "XenoSmallToggle" then
             for _, obj in ipairs(gui:GetDescendants()) do
                 if (obj:IsA("Frame") or obj:IsA("ImageLabel")) and obj.Visible then
-                    local lowerName = obj.Name:lower()
-                    for _, kw in ipairs(keywords) do
-                        if lowerName:find(kw, 1, true) then
-                            cachedGunCrosshair = obj
-                            defaultCrosshairPos = obj.Position
-                            return obj
+                    local size = obj.AbsoluteSize
+                    if size.X > 8 and size.X < 180 and size.Y > 8 and size.Y < 180 then
+                        local center = obj.AbsolutePosition + (size / 2)
+                        local dist = (center - Vector2.new(expectedX, expectedY)).Magnitude
+                        if dist < closestDist then
+                            local childCount = 0
+                            for _, ch in ipairs(obj:GetChildren()) do
+                                if ch:IsA("Frame") or ch:IsA("ImageLabel") then
+                                    childCount = childCount + 1
+                                end
+                            end
+                            local lower = obj.Name:lower()
+                            if childCount >= 3 or lower:find("cross") or lower:find("aim") or lower:find("reticle") or lower:find("cursor") then
+                                closestDist = dist
+                                bestObj = obj
+                            end
                         end
                     end
                 end
             end
         end
     end
-    return nil
+
+    if bestObj then
+        cachedCrosshairContainer = bestObj
+        defaultCrosshairPos = bestObj.Position
+    end
+    return bestObj
 end
 
+-- ไม่ขยับมุมกล้องผู้เล่น
+local function updatePCStyleCrosshairAim(_dt)
+end
+
+-- ขยับเป้าปืน + เมาส์จำลองเฉพาะตอนถือปืนเท่านั้น
 local function updateGunCrosshairToPlayer(dt)
     local crosshairUI = findGameGunCrosshair()
+    local holdingGun = isHoldingGun()
 
-    if not Settings.SilentAim or not currentTargetPart or not currentTargetPart.Parent then
+    if not Settings.SilentAim or not holdingGun or not currentTargetPart or not currentTargetPart.Parent then
         _aimSmoothPos = nil
         if crosshairUI and defaultCrosshairPos then
             crosshairUI.Position = defaultCrosshairPos
@@ -267,7 +332,7 @@ local function updateGunCrosshairToPlayer(dt)
     end
 
     local targetScreenPos = Vector2.new(screenVec.X, screenVec.Y)
-    local alpha = math.clamp((dt or 0.016) * 25, 0, 1)
+    local alpha = math.clamp((dt or 0.016) * 28, 0, 1)
 
     if _aimSmoothPos then
         _aimSmoothPos = _aimSmoothPos:Lerp(targetScreenPos, alpha)
@@ -277,19 +342,25 @@ local function updateGunCrosshairToPlayer(dt)
 
     if crosshairUI then
         local parent = crosshairUI.Parent
+        local halfSize = crosshairUI.AbsoluteSize / 2
         if parent and parent:IsA("GuiObject") then
             local pPos = parent.AbsolutePosition
-            crosshairUI.Position = UDim2.fromOffset(_aimSmoothPos.X - pPos.X, _aimSmoothPos.Y - pPos.Y)
+            crosshairUI.Position = UDim2.fromOffset(
+                (_aimSmoothPos.X - pPos.X) - halfSize.X,
+                (_aimSmoothPos.Y - pPos.Y) - halfSize.Y
+            )
         else
-            crosshairUI.Position = UDim2.fromOffset(_aimSmoothPos.X, _aimSmoothPos.Y)
+            crosshairUI.Position = UDim2.fromOffset(
+                _aimSmoothPos.X - halfSize.X,
+                _aimSmoothPos.Y - halfSize.Y
+            )
         end
     end
 
-    if isDesktopMouseMode() then
-        pcall(function()
-            VirtualInputManager:SendMouseMoveEvent(_aimSmoothPos.X, _aimSmoothPos.Y, game)
-        end)
-    end
+    -- อนุญาตให้จำลองขยับเมาส์เฉพาะตอนถือปืนอยู่เท่านั้น
+    pcall(function()
+        VirtualInputManager:SendMouseMoveEvent(_aimSmoothPos.X, _aimSmoothPos.Y, game)
+    end)
 end
 
 local TracerConfig = {
@@ -413,12 +484,6 @@ FOVCircle.Filled = false
 FOVCircle.Visible = false
 FOVCircle.Color = Color3.fromRGB(255, 255, 255)
 FOVCircle.Transparency = 1
-
-local TargetLine = Drawing.new("Line")
-TargetLine.Thickness = 1.5
-TargetLine.Color = Color3.fromRGB(255, 0, 0)
-TargetLine.Transparency = 1
-TargetLine.Visible = false
 
 local InfoText = Drawing.new("Text")
 InfoText.Size = 18
@@ -589,7 +654,7 @@ local function updateTarget()
     end
 
     if InfoText then
-        InfoText.Text = "เป้าหมายในวง: " .. countInFOV
+        InfoText.Text = "FOV Targets: " .. countInFOV
         InfoText.Position = Vector2.new(center.X, center.Y - Settings.FOV - 25)
         InfoText.Visible = true
     end
@@ -876,25 +941,17 @@ RunService.RenderStepped:Connect(function(dt)
     end
 
     updateTarget()
+    updatePCStyleCrosshairAim(dt)
     updateGunCrosshairToPlayer(dt)
-
-    if Settings.SilentAim and currentTargetPart then
-        local targetPos, onScreen = Camera:WorldToViewportPoint(currentTargetPart.Position)
-        if onScreen then
-            if TargetLine then
-                TargetLine.From = center
-                TargetLine.To = Vector2.new(targetPos.X, targetPos.Y)
-                TargetLine.Visible = true
-            end
-        else
-            if TargetLine then TargetLine.Visible = false end
-        end
-    else
-        if TargetLine then TargetLine.Visible = false end
-    end
 
     update3DBoxESP()
     updateSkeletonESP()
+end)
+
+RunService.Heartbeat:Connect(function(dt)
+    if Settings.SilentAim and currentTargetPart and isHoldingGun() then
+        updateGunCrosshairToPlayer(dt)
+    end
 end)
 
 task.spawn(function()
@@ -917,7 +974,7 @@ local SettingsTab = Window:Tab({ Title = "ตั้งค่า", Icon = "settin
 
 CombatTab:Toggle({
     Title = "เปิดระบบกระสุนคต",
-    Desc = "เปิดใช้งานระบบดักจับกระสุนและขยับเป้าเล็งหาเป้าหมายอัตโนมัติโดยไม่บิดมุมกล้อง",
+    Desc = "เปิดใช้งานระบบดักจับกระสุนและขยับเป้าเล็งหาเป้าหมายเฉพาะตอนถือปืน",
     Value = false,
     Callback = function(v) Settings.SilentAim = v end,
 })
