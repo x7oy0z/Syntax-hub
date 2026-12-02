@@ -1,5 +1,5 @@
 -- ============================================================
--- Syntax Hub - Key System (Universal & Safe)
+-- Syntax Hub - Key System (Silent & Safe)
 -- ============================================================
 local SERVER = "https://gather-eosin-ten.vercel.app"
 local HttpService = game:GetService("HttpService")
@@ -8,42 +8,40 @@ local _env = (getgenv and getgenv()) or _G
 local _key = _env.key or _env.script_key
 
 if type(_key) ~= "string" or _key == "" or _key == "ใส่คีย์ของคุณ" then
-    return warn("[Syntax Hub] กรุณาตั้ง getgenv().key = 'คีย์จริงของคุณ' ก่อนรัน")
+    return
 end
 
-local _hwid = gethwid and gethwid() or game:GetService("RbxAnalyticsService"):GetClientId()
+local _hwid = (gethwid and gethwid()) or game:GetService("RbxAnalyticsService"):GetClientId()
 
 local _ok, _resp = pcall(function()
     return game:HttpGet(SERVER .. "/api/script?key=" .. HttpService:UrlEncode(_key)
         .. "&hwid=" .. HttpService:UrlEncode(_hwid))
 end)
 
-if not _ok then
-    return warn("[Syntax Hub] เชื่อมต่อ server ไม่ได้: " .. tostring(_resp))
-end
-
-if type(_resp) ~= "string" or #_resp == 0 then
-    return warn("[Syntax Hub] Response ว่างเปล่า")
+if not _ok or type(_resp) ~= "string" or #_resp == 0 then
+    return
 end
 
 local _respLower = _resp:lower()
 if _respLower:find("rejected") or _respLower:find("invalid") or _respLower:find("unauthorized") or _respLower:find("banned") or _respLower:find("expired") then
-    return warn("[Syntax Hub] คีย์ไม่ถูกต้อง หรือ HWID ไม่ตรงกับฐานข้อมูล")
+    return
 end
 
 local _head = _resp:sub(1, 50):lower()
 if _head:find("<!doctype") or _head:find("<html") then
-    return warn("[Syntax Hub] ไม่พบ API บน Server (ได้ HTML กลับมา)")
+    return
 end
 
-print("[Syntax Hub] ยืนยันคีย์สำเร็จ กำลังโหลด...")
-
 -- ============================================================
--- สร้างหน้าจอโหลดข้อมูลสีดำจางๆ บังหน้าจอ
+-- สร้างหน้าจอโหลดข้อมูลสีดำจางๆ บังหน้าจอทันทีหลังคีย์ผ่าน
 -- ============================================================
 local Players = game:GetService("Players")
 local LP = Players.LocalPlayer
 local GUIParent = (gethui and gethui()) or game:GetService("CoreGui")
+
+for _, old in ipairs(GUIParent:GetChildren()) do
+    if old.Name == "SyntaxLoadingScreen" then old:Destroy() end
+end
 
 local LoadGui = Instance.new("ScreenGui")
 LoadGui.Name = "SyntaxLoadingScreen"
@@ -56,7 +54,7 @@ LoadGui.Parent = GUIParent
 local LoadFrame = Instance.new("Frame")
 LoadFrame.Size = UDim2.new(1, 0, 1, 0)
 LoadFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
-LoadFrame.BackgroundTransparency = 0.4 -- สีดำจางๆ เบาๆ
+LoadFrame.BackgroundTransparency = 0.45
 LoadFrame.BorderSizePixel = 0
 LoadFrame.Parent = LoadGui
 
@@ -70,12 +68,18 @@ LoadText.TextSize = 22
 LoadText.Font = Enum.Font.GothamBold
 LoadText.Parent = LoadFrame
 
-print("[Syntax Hub] แสดงหน้าจอโหลดข้อมูลสำเร็จ")
+-- กันหน้าจอโหลดค้างกรณีเน็ตช้า (ปิดอัตโนมัติใน 6 วินาที)
+task.delay(6, function()
+    if LoadGui and LoadGui.Parent then
+        pcall(function() LoadGui:Destroy() end)
+    end
+end)
+
+task.wait(0.1)
 
 -- ============================================================
 -- เริ่มโค้ดหลัก Syntax Hub
 -- ============================================================
-
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 local TweenService = game:GetService("TweenService")
@@ -87,7 +91,14 @@ local Camera = Workspace.CurrentCamera
 local LOGO_ID = "rbxassetid://75739677299719"
 
 local _version = "1.6.66"
-local WindUI = loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/download/" .. _version .. "/main.lua"))()
+local okUI, WindUI = pcall(function()
+    return loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/download/" .. _version .. "/main.lua"))()
+end)
+
+if not okUI or not WindUI then
+    if LoadGui and LoadGui.Parent then pcall(function() LoadGui:Destroy() end) end
+    return
+end
 
 local finalTheme = "Light" 
 if WindUI.Themes and WindUI.Themes["Light"] then
@@ -121,7 +132,7 @@ local Window = WindUI:CreateWindow({
 })
 
 task.spawn(function()
-    task.wait(0.3) 
+    task.wait(0.35) 
     local windGui = nil
     for _, gui in pairs(GUIParent:GetChildren()) do
         if gui:IsA("ScreenGui") and string.find(gui.Name, "WindUI") then windGui = gui break end
@@ -144,11 +155,10 @@ task.spawn(function()
         end
     end
     
-    -- ลบหน้าจอโหลดออกเมื่อระบบหลักโหลดเสร็จ
-    pcall(function()
-        LoadGui:Destroy()
-    end)
-    print("[Syntax Hub] โหลดหน้าต่างหลักสำเร็จและปิดหน้าจอโหลดแล้ว")
+    -- ปิดหน้าจอโหลดทันทีเมื่อหน้าต่างหลักแสดงผลเรียบร้อย
+    if LoadGui and LoadGui.Parent then
+        pcall(function() LoadGui:Destroy() end)
+    end
 end)
 
 pcall(function() Window:SetToggleButtonVisible(false) end)
@@ -1110,7 +1120,7 @@ local function findNearestTask()
 end
 
 FarmTab:Toggle({
-    Title = "เริ่มทำงาน (START / STOP)",
+    Title = "เริ่มทำงาน",
     Desc = "เปิดหรือปิดระบบออโต้ฟาร์มจำลองการกดมือถือ",
     Value = false,
     Callback = function(state)
