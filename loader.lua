@@ -1,6 +1,3 @@
--- ============================================================
--- Syntax Hub - Key System (Silent & Safe)
--- ============================================================
 local SERVER = "https://gather-eosin-ten.vercel.app"
 local HttpService = game:GetService("HttpService")
 
@@ -32,54 +29,7 @@ if _head:find("<!doctype") or _head:find("<html") then
     return
 end
 
--- ============================================================
--- สร้างหน้าจอโหลดข้อมูลสีดำจางๆ บังหน้าจอทันทีหลังคีย์ผ่าน
--- ============================================================
 local Players = game:GetService("Players")
-local LP = Players.LocalPlayer
-local GUIParent = (gethui and gethui()) or game:GetService("CoreGui")
-
-for _, old in ipairs(GUIParent:GetChildren()) do
-    if old.Name == "SyntaxLoadingScreen" then old:Destroy() end
-end
-
-local LoadGui = Instance.new("ScreenGui")
-LoadGui.Name = "SyntaxLoadingScreen"
-LoadGui.ResetOnSpawn = false
-LoadGui.IgnoreGuiInset = true
-LoadGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-LoadGui.DisplayOrder = 9999
-LoadGui.Parent = GUIParent
-
-local LoadFrame = Instance.new("Frame")
-LoadFrame.Size = UDim2.new(1, 0, 1, 0)
-LoadFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
-LoadFrame.BackgroundTransparency = 0.45
-LoadFrame.BorderSizePixel = 0
-LoadFrame.Parent = LoadGui
-
-local LoadText = Instance.new("TextLabel")
-LoadText.Size = UDim2.new(0, 300, 0, 50)
-LoadText.Position = UDim2.new(0.5, -150, 0.5, -25)
-LoadText.BackgroundTransparency = 1
-LoadText.Text = "กำลังโหลดข้อมูล"
-LoadText.TextColor3 = Color3.fromRGB(255, 255, 255)
-LoadText.TextSize = 22
-LoadText.Font = Enum.Font.GothamBold
-LoadText.Parent = LoadFrame
-
--- กันหน้าจอโหลดค้างกรณีเน็ตช้า (ปิดอัตโนมัติใน 6 วินาที)
-task.delay(6, function()
-    if LoadGui and LoadGui.Parent then
-        pcall(function() LoadGui:Destroy() end)
-    end
-end)
-
-task.wait(0.1)
-
--- ============================================================
--- เริ่มโค้ดหลัก Syntax Hub
--- ============================================================
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 local TweenService = game:GetService("TweenService")
@@ -88,17 +38,12 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local PathfindingService = game:GetService("PathfindingService")
 local VirtualUser = game:GetService("VirtualUser")
 local Camera = Workspace.CurrentCamera
+local LP = Players.LocalPlayer
+local GUIParent = (gethui and gethui()) or game:GetService("CoreGui")
 local LOGO_ID = "rbxassetid://75739677299719"
 
 local _version = "1.6.66"
-local okUI, WindUI = pcall(function()
-    return loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/download/" .. _version .. "/main.lua"))()
-end)
-
-if not okUI or not WindUI then
-    if LoadGui and LoadGui.Parent then pcall(function() LoadGui:Destroy() end) end
-    return
-end
+local WindUI = loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/download/" .. _version .. "/main.lua"))()
 
 local finalTheme = "Light" 
 if WindUI.Themes and WindUI.Themes["Light"] then
@@ -132,7 +77,7 @@ local Window = WindUI:CreateWindow({
 })
 
 task.spawn(function()
-    task.wait(0.35) 
+    task.wait(0.3) 
     local windGui = nil
     for _, gui in pairs(GUIParent:GetChildren()) do
         if gui:IsA("ScreenGui") and string.find(gui.Name, "WindUI") then windGui = gui break end
@@ -153,11 +98,6 @@ task.spawn(function()
                 obj.ImageTransparency = 0.8
             end
         end
-    end
-    
-    -- ปิดหน้าจอโหลดทันทีเมื่อหน้าต่างหลักแสดงผลเรียบร้อย
-    if LoadGui and LoadGui.Parent then
-        pcall(function() LoadGui:Destroy() end)
     end
 end)
 
@@ -531,44 +471,6 @@ local function updateTarget()
     return closestPart
 end
 
-local function computeSpreadAim(dirs, origin, targetPos)
-    if typeof(dirs) == "Vector3" then
-        local d = targetPos - origin
-        if d.Magnitude > 0.001 then return d.Unit end
-        return dirs
-    end
-
-    if typeof(dirs) ~= "table" or #dirs == 0 then return dirs end
-
-    local sumDir, count = Vector3.new(0, 0, 0), 0
-    for _, d in ipairs(dirs) do
-        if typeof(d) == "Vector3" then
-            sumDir = sumDir + d
-            count = count + 1
-        end
-    end
-    if count == 0 or sumDir.Magnitude < 0.001 then return dirs end
-    local originalCenter = sumDir.Unit
-
-    local targetDir = (targetPos - origin)
-    if targetDir.Magnitude < 0.001 then return dirs end
-    targetDir = targetDir.Unit
-
-    local originalCF = CFrame.lookAt(origin, origin + originalCenter)
-    local targetCF   = CFrame.lookAt(origin, origin + targetDir)
-    local rotationDelta = targetCF * originalCF:Inverse()
-
-    local newDirs = {}
-    for i, d in ipairs(dirs) do
-        if typeof(d) == "Vector3" then
-            newDirs[i] = (rotationDelta * d).Unit
-        else
-            newDirs[i] = d
-        end
-    end
-    return newDirs
-end
-
 task.spawn(function() 
     local v250, v251 = pcall(function() 
         return require(ReplicatedStorage:WaitForChild("Modules", 5):WaitForChild("ProjectileHandler", 5)); 
@@ -605,22 +507,20 @@ task.spawn(function()
                         local v442 = LP.Character:FindFirstChild("HumanoidRootPart")
                         if v442 then v401 = v442.Position end 
                     end 
-
-                    local targetPos = target.Position
                     
-                    if v401 and targetPos then 
-                        local orig6 = args[6]
-                        local orig7 = args[7]
-
-                        if type(orig6) == "table" or typeof(orig6) == "Vector3" then
-                            args[6] = computeSpreadAim(orig6, v401, targetPos)
-                        end
-
-                        if orig7 == orig6 then
-                            args[7] = args[6]
-                        elseif type(orig7) == "table" or typeof(orig7) == "Vector3" then
-                            args[7] = computeSpreadAim(orig7, v401, targetPos)
-                        end
+                    if v401 then 
+                        local v443 = target.Position 
+                        if v443 then 
+                            local v450 = v443 - v401 
+                            if v450.Magnitude > 0.001 then 
+                                v450 = v450.Unit 
+                                if type(args[6]) == "table" then for i = 1, #args[6] do args[6][i] = v450 end 
+                                elseif type(args[6]) == "Vector3" then args[6] = v450 end 
+                                
+                                if type(args[7]) == "table" then for i = 1, #args[7] do args[7][i] = v450 end 
+                                elseif type(args[7]) == "Vector3" then args[7] = v450 end 
+                            end 
+                        end 
                     end 
                 end 
             end 
@@ -976,9 +876,11 @@ end
 local function setDropdownLocked(dd, locked)
     if not dd then return end
     local ok = false
+
     pcall(function()
         if dd.SetEnabled then dd:SetEnabled(not locked); ok = true end
     end)
+
     if not ok then
         pcall(function()
             if locked and dd.Lock then dd:Lock() end
@@ -992,6 +894,7 @@ local function setDropdownLocked(dd, locked)
 end
 
 local farmModeDropdown
+
 farmModeDropdown = FarmTab:Dropdown({
     Title = "โหมดออโต้ฟาร์ม",
     Desc = "เลือกประเภทงานที่ต้องการฟาร์ม",
@@ -1116,15 +1019,17 @@ local function findNearestTask()
             end
         end
     end
+
     return nearestPrompt, nearestPos
 end
 
 FarmTab:Toggle({
-    Title = "เริ่มทำงาน",
+    Title = "เริ่มทำงาน (START / STOP)",
     Desc = "เปิดหรือปิดระบบออโต้ฟาร์มจำลองการกดมือถือ",
     Value = false,
     Callback = function(state)
         isFarming = state
+
         setDropdownLocked(farmModeDropdown, state)
 
         if state then
@@ -1190,11 +1095,14 @@ FarmTab:Toggle({
     Callback = function(v) Settings.AntiAFK = v end,
 })
 
-local function refreshPlayerList()
+local function refreshPlayerList(excludePlayer)
     local playerList = {}
     for _, plr in ipairs(Players:GetPlayers()) do
-        if plr ~= LP then table.insert(playerList, plr.Name) end
+        if plr ~= LP and plr ~= excludePlayer then
+            table.insert(playerList, plr.Name)
+        end
     end
+    table.sort(playerList)
     return playerList
 end
 
@@ -1205,11 +1113,9 @@ local ignoreDropdown = SettingsTab:Dropdown({
     Multi = true, 
     Default = {},
     Callback = function(selectedList)
-        for plr, _ in pairs(ignoredPlayers) do
-            ignoredPlayers[plr] = false
-        end
+        table.clear(ignoredPlayers)
         
-        if selectedList then
+        if type(selectedList) == "table" then
             for _, name in pairs(selectedList) do
                 local plr = Players:FindFirstChild(name)
                 if plr then
@@ -1220,16 +1126,48 @@ local ignoreDropdown = SettingsTab:Dropdown({
     end,
 })
 
+local function updateIgnoreDropdown(excludePlayer)
+    local newList = refreshPlayerList(excludePlayer)
+
+    local stillIgnoredNames = {}
+    for _, name in ipairs(newList) do
+        local plr = Players:FindFirstChild(name)
+        if plr and ignoredPlayers[plr] then
+            table.insert(stillIgnoredNames, name)
+        end
+    end
+
+    pcall(function()
+        if ignoreDropdown.Refresh then
+            ignoreDropdown:Refresh(newList)
+        elseif ignoreDropdown.SetValues then
+            ignoreDropdown:SetValues(newList)
+        end
+    end)
+
+    pcall(function()
+        if ignoreDropdown.Select then
+            ignoreDropdown:Select(stillIgnoredNames)
+        elseif ignoreDropdown.SetValue then
+            ignoreDropdown:SetValue(stillIgnoredNames)
+        end
+    end)
+end
+
 SettingsTab:Button({
     Title = "รีเฟรชรายชื่อผู้เล่น",
     Desc = "กดเพื่ออัปเดตรายชื่อคนเข้าและออกเกมใหม่ทันทีแบบเงียบๆ",
     Callback = function()
-        ignoreDropdown:SetValues(refreshPlayerList())
+        updateIgnoreDropdown()
     end,
 })
 
-Players.PlayerAdded:Connect(function() ignoreDropdown:SetValues(refreshPlayerList()) end)
-Players.PlayerRemoving:Connect(function(plr) 
+Players.PlayerAdded:Connect(function()
+    task.wait(0.2)
+    updateIgnoreDropdown()
+end)
+
+Players.PlayerRemoving:Connect(function(plr)
     ignoredPlayers[plr] = nil
-    ignoreDropdown:SetValues(refreshPlayerList()) 
+    updateIgnoreDropdown(plr)
 end)
