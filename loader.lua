@@ -74,11 +74,11 @@ local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 local TweenService = game:GetService("TweenService")
 local Debris = game:GetService("Debris")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local PathfindingService = game:GetService("PathfindingService")
 local VirtualUser = game:GetService("VirtualUser")
 local VirtualInputManager = game:GetService("VirtualInputManager")
-local PlayerGui = LP:WaitForChild("PlayerGui")
+local UserInputService = game:GetService("UserInputService")
+local GuiService = game:GetService("GuiService")
 local Camera = Workspace.CurrentCamera
 local LOGO_ID = "rbxassetid://114768579129821"
 
@@ -197,171 +197,26 @@ task.spawn(function()
 end)
 
 local Settings = {
-    SilentAim = false,
+    AimAssist = false,
     FOV = 180,
     AimPart = "Head",
     TeamCheck = false,
     WallCheck = false,
+    Smoothness = 0.35,
+    Prediction = 0.08,
+    OnlyWhenHolding = true,
     ESP3D = false,
     ESPSkeleton = false,
     ESPHealth = false,
     AntiAFK = false,
+    MultiFunction = false,
 }
 
 local ignoredPlayers = {}
 local currentTargetPart = nil
 local currentTargetPlayer = nil
-
-local cachedCrosshairContainer = nil
-local defaultCrosshairPos = nil
-local _lastCrosshairScan = 0
-local _aimSmoothPos = nil
-
--- ตรวจสอบว่าตัวละครกำลังถืออาวุธปืนอยู่หรือไม่
-local function isHoldingGun()
-    local char = LP.Character
-    if not char then return false end
-
-    local tool = char:FindFirstChildOfClass("Tool")
-    if not tool then return false end
-
-    -- กรองไอเทมที่ไม่ใช่ปืนออก
-    local lowerName = tool.Name:lower()
-    local nonGunKeywords = { "มือถือ", "phone", "หมัด", "fist", "มีด", "knife", "ง้าว", "สปาต้า", "ข้าว", "แหนม", "ปูน", "อิฐ" }
-    for _, kw in ipairs(nonGunKeywords) do
-        if lowerName:find(kw, 1, true) then
-            return false
-        end
-    end
-
-    -- เช็กจุดยิงหรือค่ากระสุนใน Tool (รองรับปืนทุกกระบอกในเกม)
-    if tool:FindFirstChild("GunFirePoint", true)
-        or tool:FindFirstChild("FirePoint", true)
-        or tool:FindFirstChild("Muzzle", true)
-        or tool:FindFirstChild("Ammo", true)
-        or tool:FindFirstChild("Mag", true)
-        or tool:GetAttribute("Ammo") ~= nil
-        or tool:GetAttribute("MaxAmmo") ~= nil then
-        return true
-    end
-
-    -- เช็กชื่อปืนทั่วไป
-    local gunKeywords = { "gun", "pistol", "m1911", "glock", "ak", "m4", "smg", "shotgun", "sniper", "revolver", "uzi", "deagle", "ปืน" }
-    for _, kw in ipairs(gunKeywords) do
-        if lowerName:find(kw, 1, true) then
-            return true
-        end
-    end
-
-    return false
-end
-
-local function findGameGunCrosshair()
-    if cachedCrosshairContainer and cachedCrosshairContainer.Parent then
-        return cachedCrosshairContainer
-    end
-
-    -- หน่วงเวลาสแกนทุก 1 วินาที เพื่อไม่ให้กิน FPS
-    local now = tick()
-    if now - _lastCrosshairScan < 1.0 then
-        return nil
-    end
-    _lastCrosshairScan = now
-
-    local vp = Camera.ViewportSize
-    local expectedX, expectedY = vp.X * 0.5, vp.Y * 0.35
-
-    local bestObj = nil
-    local closestDist = 140
-
-    for _, gui in ipairs(PlayerGui:GetChildren()) do
-        if gui:IsA("ScreenGui") and gui.Enabled and gui.Name ~= "XenoLoadingScreen" and gui.Name ~= "XenoSmallToggle" then
-            for _, obj in ipairs(gui:GetDescendants()) do
-                if (obj:IsA("Frame") or obj:IsA("ImageLabel")) and obj.Visible then
-                    local size = obj.AbsoluteSize
-                    if size.X > 8 and size.X < 180 and size.Y > 8 and size.Y < 180 then
-                        local center = obj.AbsolutePosition + (size / 2)
-                        local dist = (center - Vector2.new(expectedX, expectedY)).Magnitude
-                        if dist < closestDist then
-                            local childCount = 0
-                            for _, ch in ipairs(obj:GetChildren()) do
-                                if ch:IsA("Frame") or ch:IsA("ImageLabel") then
-                                    childCount = childCount + 1
-                                end
-                            end
-                            local lower = obj.Name:lower()
-                            if childCount >= 3 or lower:find("cross") or lower:find("aim") or lower:find("reticle") or lower:find("cursor") then
-                                closestDist = dist
-                                bestObj = obj
-                            end
-                        end
-                    end
-                end
-            end
-        end
-    end
-
-    if bestObj then
-        cachedCrosshairContainer = bestObj
-        defaultCrosshairPos = bestObj.Position
-    end
-    return bestObj
-end
-
--- ไม่ขยับมุมกล้องผู้เล่น
-local function updatePCStyleCrosshairAim(_dt)
-end
-
--- ขยับเป้าปืน + เมาส์จำลองเฉพาะตอนถือปืนเท่านั้น
-local function updateGunCrosshairToPlayer(dt)
-    local crosshairUI = findGameGunCrosshair()
-    local holdingGun = isHoldingGun()
-
-    if not Settings.SilentAim or not holdingGun or not currentTargetPart or not currentTargetPart.Parent then
-        _aimSmoothPos = nil
-        if crosshairUI and defaultCrosshairPos then
-            crosshairUI.Position = defaultCrosshairPos
-        end
-        return
-    end
-
-    local screenVec, onScreen = Camera:WorldToViewportPoint(currentTargetPart.Position)
-    if not onScreen or screenVec.Z <= 0 then
-        _aimSmoothPos = nil
-        return
-    end
-
-    local targetScreenPos = Vector2.new(screenVec.X, screenVec.Y)
-    local alpha = math.clamp((dt or 0.016) * 28, 0, 1)
-
-    if _aimSmoothPos then
-        _aimSmoothPos = _aimSmoothPos:Lerp(targetScreenPos, alpha)
-    else
-        _aimSmoothPos = targetScreenPos
-    end
-
-    if crosshairUI then
-        local parent = crosshairUI.Parent
-        local halfSize = crosshairUI.AbsoluteSize / 2
-        if parent and parent:IsA("GuiObject") then
-            local pPos = parent.AbsolutePosition
-            crosshairUI.Position = UDim2.fromOffset(
-                (_aimSmoothPos.X - pPos.X) - halfSize.X,
-                (_aimSmoothPos.Y - pPos.Y) - halfSize.Y
-            )
-        else
-            crosshairUI.Position = UDim2.fromOffset(
-                _aimSmoothPos.X - halfSize.X,
-                _aimSmoothPos.Y - halfSize.Y
-            )
-        end
-    end
-
-    -- อนุญาตให้จำลองขยับเมาส์เฉพาะตอนถือปืนอยู่เท่านั้น
-    pcall(function()
-        VirtualInputManager:SendMouseMoveEvent(_aimSmoothPos.X, _aimSmoothPos.Y, game)
-    end)
-end
+local lastShotTracerAt = 0
+local wasFiring = false
 
 local TracerConfig = {
     TotalLifetime = 5.0,
@@ -373,13 +228,14 @@ local TracerConfig = {
     ColorEnd = Color3.fromRGB(160, 60, 130),
     MaxPerSec = 100,
     MaxRange = 2000,
+    FireInterval = 0.14,
 }
 
 local _tracerCount = 0
 local _tracerResetAt = tick()
 
 local function createTracer(from, to)
-    if not Settings.SilentAim then return end
+    if not Settings.AimAssist then return end
     if not from or not to then return end
     if (to - from).Magnitude < 0.5 then return end
 
@@ -448,32 +304,77 @@ local function createTracer(from, to)
     end)
 end
 
-local function drawTracers(origin, dirs)
-    if not origin then return end
-    local seen = {}
-    local function traceOne(dir)
-        if typeof(dir) ~= "Vector3" then return end
-        if dir.Magnitude < 0.001 then return end
-        local key = string.format("%.1f_%.1f_%.1f", dir.X, dir.Y, dir.Z)
-        if seen[key] then return end
-        seen[key] = true
-
+local function tapFourKeysOnce()
+    local sequence = { Enum.KeyCode.W, Enum.KeyCode.A, Enum.KeyCode.S, Enum.KeyCode.D }
+    for _, keyCode in ipairs(sequence) do
         pcall(function()
-            local params = RaycastParams.new()
-            params.FilterType = Enum.RaycastFilterType.Exclude
-            params.FilterDescendantsInstances = {LP.Character}
-            params.IgnoreWater = true
-            local hit = Workspace:Raycast(origin, dir.Unit * TracerConfig.MaxRange, params)
-            local hitPos = hit and hit.Position or (origin + dir.Unit * TracerConfig.MaxRange)
-            createTracer(origin, hitPos)
+            VirtualInputManager:SendKeyEvent(true, keyCode, false, game)
         end)
+        task.wait(0.06)
+        pcall(function()
+            VirtualInputManager:SendKeyEvent(false, keyCode, false, game)
+        end)
+        task.wait(0.06)
+    end
+end
+
+local function worldToAccurateScreen(worldPos)
+    local vec, onScreen = Camera:WorldToViewportPoint(worldPos)
+    local guiInset = GuiService:GetGuiInset()
+    return Vector2.new(vec.X, vec.Y + guiInset.Y), onScreen, vec.Z
+end
+
+local function isPlayerFiring()
+    if UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton1) then
+        return true
+    end
+    local char = LP.Character
+    if char then
+        local tool = char:FindFirstChildOfClass("Tool")
+        if tool then
+            if tool:GetAttribute("Firing") == true or tool:GetAttribute("Shooting") == true then
+                return true
+            end
+        end
+    end
+    return false
+end
+
+local function getGunMuzzleWorldPos()
+    local char = LP.Character
+    if not char then return nil end
+
+    local tool = char:FindFirstChildOfClass("Tool")
+    if tool then
+        local muzzleNames = {
+            "GunFirePoint", "FirePoint", "Muzzle", "Barrel",
+            "Tip", "ShootPos", "BulletOrigin", "Handle"
+        }
+
+        for _, name in ipairs(muzzleNames) do
+            local found = tool:FindFirstChild(name, true)
+            if found then
+                if found:IsA("Attachment") then
+                    return found.WorldPosition
+                elseif found:IsA("BasePart") then
+                    return (found.CFrame * CFrame.new(0, 0, -found.Size.Z * 0.5)).Position
+                end
+            end
+        end
+
+        local anyPart = tool:FindFirstChildWhichIsA("BasePart", true)
+        if anyPart then
+            return anyPart.Position
+        end
     end
 
-    if typeof(dirs) == "table" then
-        for _, d in pairs(dirs) do traceOne(d) end
-    else
-        traceOne(dirs)
+    local rightArm = char:FindFirstChild("Right Arm") or char:FindFirstChild("RightHand")
+    if rightArm and rightArm:IsA("BasePart") then
+        return rightArm.Position
     end
+
+    local hrp = char:FindFirstChild("HumanoidRootPart")
+    return hrp and hrp.Position or nil
 end
 
 local FOVCircle = Drawing.new("Circle")
@@ -575,57 +476,64 @@ end
 
 local function getTargetPart(char)
     if not char then return nil end
-    local center = Vector2.new(Camera.ViewportSize.X / 2, Camera.ViewportSize.Y / 2)
+    local aimOrigin2D = UserInputService:GetMouseLocation()
+
+    local partAliases = {
+        Head = { "Head" },
+        Torso = { "Torso", "UpperTorso", "HumanoidRootPart" },
+        ["Left Arm"] = { "Left Arm", "LeftUpperArm" },
+        ["Right Arm"] = { "Right Arm", "RightUpperArm" },
+        ["Left Leg"] = { "Left Leg", "LeftUpperLeg" },
+        ["Right Leg"] = { "Right Leg", "RightUpperLeg" },
+    }
+
+    local function findFirstExisting(names)
+        for _, n in ipairs(names) do
+            local p = char:FindFirstChild(n)
+            if p and p:IsA("BasePart") then return p end
+        end
+        return nil
+    end
 
     if Settings.AimPart == "Nearest" then
-        local validPartNames = {"Head", "Torso", "HumanoidRootPart", "Left Arm", "Right Arm"}
+        local candidates = {
+            "Head", "Torso", "UpperTorso", "HumanoidRootPart",
+            "Left Arm", "Right Arm", "LeftUpperArm", "RightUpperArm"
+        }
         local bestPart = nil
         local shortestDist = math.huge
 
-        for _, pName in ipairs(validPartNames) do
+        for _, pName in ipairs(candidates) do
             local part = char:FindFirstChild(pName)
-            if part and part:IsA("BasePart") then
-                if isVisible(part) then
-                    local screenPos, onScreen = Camera:WorldToViewportPoint(part.Position)
-                    if screenPos.Z > 0 then
-                        local dist = (Vector2.new(screenPos.X, screenPos.Y) - center).Magnitude
-                        if dist < shortestDist then
-                            shortestDist = dist
-                            bestPart = part
-                        end
+            if part and part:IsA("BasePart") and isVisible(part) then
+                local screenPos2D, _, depth = worldToAccurateScreen(part.Position)
+                if depth > 0 then
+                    local dist = (screenPos2D - aimOrigin2D).Magnitude
+                    if dist < shortestDist then
+                        shortestDist = dist
+                        bestPart = part
                     end
                 end
             end
         end
 
-        return bestPart or char:FindFirstChild("Head") or char:FindFirstChild("Torso") or char:FindFirstChild("HumanoidRootPart")
+        return bestPart or findFirstExisting(partAliases.Torso)
     end
 
-    return char:FindFirstChild(Settings.AimPart)
-        or char:FindFirstChild("Head")
-        or char:FindFirstChild("Torso")
-        or char:FindFirstChild("HumanoidRootPart")
+    local chosen = partAliases[Settings.AimPart]
+    if chosen then
+        return findFirstExisting(chosen) or findFirstExisting(partAliases.Torso)
+    end
+
+    return char:FindFirstChild(Settings.AimPart) or findFirstExisting(partAliases.Torso)
 end
 
-local function updateTarget()
-    if not Settings.SilentAim then
-        currentTargetPart = nil
-        currentTargetPlayer = nil
-        if InfoText then InfoText.Visible = false end
-        return nil
-    end
-
+local function getSingleTargetInFOV(aimOrigin2D)
     local closestPart, closestPlayer = nil, nil
     local minFov = Settings.FOV
-    local center = Vector2.new(Camera.ViewportSize.X / 2, Camera.ViewportSize.Y / 2)
-    local myChar = LP.Character
-
-    if not myChar then
-        if InfoText then InfoText.Visible = false end
-        return nil
-    end
-
     local countInFOV = 0
+    local myChar = LP.Character
+    if not myChar then return nil, nil, 0 end
 
     for _, player in ipairs(Players:GetPlayers()) do
         if player ~= LP and player.Character and not ignoredPlayers[player] then
@@ -634,16 +542,20 @@ local function updateTarget()
             local aimPart = getTargetPart(char)
 
             if hum and hum.Health > 0 and aimPart then
-                if Settings.TeamCheck and player.Team and LP.Team and player.Team == LP.Team then continue end
-                if not isVisible(aimPart) then continue end
+                if Settings.TeamCheck and player.Team and LP.Team and player.Team == LP.Team then
+                    continue
+                end
+                if not isVisible(aimPart) then
+                    continue
+                end
 
-                local screenPos, onScreen = Camera:WorldToViewportPoint(aimPart.Position)
-                if screenPos.Z > 0 then
-                    local distToCenter = (Vector2.new(screenPos.X, screenPos.Y) - center).Magnitude
-                    if distToCenter <= Settings.FOV then
+                local screenPos2D, _, depth = worldToAccurateScreen(aimPart.Position)
+                if depth > 0 then
+                    local distToAim = (screenPos2D - aimOrigin2D).Magnitude
+                    if distToAim <= Settings.FOV then
                         countInFOV = countInFOV + 1
-                        if distToCenter < minFov then
-                            minFov = distToCenter
+                        if distToAim < minFov then
+                            minFov = distToAim
                             closestPart = aimPart
                             closestPlayer = player
                         end
@@ -653,110 +565,78 @@ local function updateTarget()
         end
     end
 
+    return closestPart, closestPlayer, countInFOV
+end
+
+local function updateTarget()
+    if not Settings.AimAssist then
+        currentTargetPart = nil
+        currentTargetPlayer = nil
+        if InfoText then InfoText.Visible = false end
+        return nil, 0
+    end
+
+    local aimOrigin2D = UserInputService:GetMouseLocation()
+    if not LP.Character then
+        if InfoText then InfoText.Visible = false end
+        return nil, 0
+    end
+
+    local closestPart, closestPlayer, countInFOV = getSingleTargetInFOV(aimOrigin2D)
+
     if InfoText then
-        InfoText.Text = "FOV Targets: " .. countInFOV
-        InfoText.Position = Vector2.new(center.X, center.Y - Settings.FOV - 25)
+        InfoText.Text = "เป้าหมายในวง: " .. countInFOV
+        InfoText.Position = Vector2.new(aimOrigin2D.X, aimOrigin2D.Y - Settings.FOV - 25)
         InfoText.Visible = true
     end
 
     currentTargetPart = closestPart
     currentTargetPlayer = closestPlayer
-    return closestPart
+    return closestPart, countInFOV
 end
 
-task.spawn(function()
-    local v250, v251 = pcall(function()
-        return require(ReplicatedStorage:WaitForChild("Modules", 5):WaitForChild("ProjectileHandler", 5))
-    end)
+local function updateCrosshairAim(dt)
+    if not Settings.AimAssist or not currentTargetPart or not currentTargetPart.Parent then
+        return
+    end
+    if not Camera then return end
 
-    if v250 and v251 and v251.SimulateProjectile then
-        local originalSimulate = v251.SimulateProjectile
-        v251.SimulateProjectile = function(...)
-            local args = {...}
-
-            local isLocalShooter = false
-            pcall(function()
-                if args[4] and LP.Character and args[4]:IsDescendantOf(LP.Character) then
-                    isLocalShooter = true
-                elseif args[8] and LP.Character then
-                    local originPos = args[8].WorldPosition
-                    if originPos and LP.Character:FindFirstChild("HumanoidRootPart") then
-                        if (originPos - LP.Character.HumanoidRootPart.Position).Magnitude < 10 then
-                            isLocalShooter = true
-                        end
-                    end
-                end
-            end)
-
-            if Settings.SilentAim then
-                local target = updateTarget()
-                if target then
-                    local v401 = args[8] and args[8].WorldPosition
-                    if not v401 and args[4] then
-                        local v441 = args[4]:FindFirstChild("GunFirePoint") or args[4]:FindFirstChild("FirePoint")
-                        if v441 then v401 = v441.WorldPosition end
-                    end
-                    if not v401 and LP.Character then
-                        local v442 = LP.Character:FindFirstChild("HumanoidRootPart")
-                        if v442 then v401 = v442.Position end
-                    end
-
-                    if v401 then
-                        local v443 = target.Position
-                        if v443 then
-                            local v450 = v443 - v401
-                            if v450.Magnitude > 0.001 then
-                                v450 = v450.Unit
-                                if type(args[6]) == "table" then for i = 1, #args[6] do args[6][i] = v450 end
-                                elseif type(args[6]) == "Vector3" then args[6] = v450 end
-
-                                if type(args[7]) == "table" then for i = 1, #args[7] do args[7][i] = v450 end
-                                elseif type(args[7]) == "Vector3" then args[7] = v450 end
-                            end
-                        end
-                    end
-                end
-            end
-
-            pcall(function()
-                if isLocalShooter and Settings.SilentAim and currentTargetPlayer then
-                    local muzzleOrigin
-                    if args[4] then
-                        local gp = args[4]:FindFirstChild("GunFirePoint") or args[4]:FindFirstChild("FirePoint")
-                        if gp then muzzleOrigin = gp.WorldPosition end
-                    end
-                    if not muzzleOrigin and args[8] and args[8].WorldPosition then
-                        muzzleOrigin = args[8].WorldPosition
-                    end
-                    if not muzzleOrigin and LP.Character then
-                        local head = LP.Character:FindFirstChild("Head")
-                        local hrp = LP.Character:FindFirstChild("HumanoidRootPart")
-                        local ref = head or hrp
-                        if ref then muzzleOrigin = ref.Position end
-                    end
-
-                    if muzzleOrigin then
-                        drawTracers(muzzleOrigin, args[6])
-                        if type(args[7]) == "table" and args[7] ~= args[6] then
-                            drawTracers(muzzleOrigin, args[7])
-                        elseif type(args[7]) == "Vector3" and type(args[6]) ~= "Vector3" then
-                            drawTracers(muzzleOrigin, args[7])
-                        end
-                    end
-                end
-            end)
-
-            return originalSimulate(table.unpack(args))
+    if Settings.OnlyWhenHolding then
+        local isHolding = UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton1)
+            or UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton2)
+        if not isHolding then
+            return
         end
     end
-end)
+
+    local velocity = currentTargetPart.AssemblyLinearVelocity or Vector3.zero
+    local predictedWorldPos = currentTargetPart.Position + (velocity * Settings.Prediction)
+
+    local targetScreen2D, onScreen, depth = worldToAccurateScreen(predictedWorldPos)
+    if not onScreen or depth <= 0 then return end
+
+    local currentMouse2D = UserInputService:GetMouseLocation()
+    local delta = targetScreen2D - currentMouse2D
+
+    if delta.Magnitude < 1.5 then return end
+
+    local step = math.clamp(Settings.Smoothness * (dt * 60), 0.05, 1)
+    local moveX = delta.X * step
+    local moveY = delta.Y * step
+
+    if mousemoverel then
+        pcall(function()
+            mousemoverel(moveX, moveY)
+        end)
+    end
+end
 
 local function update3DBoxESP()
     for _, player in ipairs(Players:GetPlayers()) do
         if player ~= LP then
             local char = player.Character
             local hum = char and char:FindFirstChildOfClass("Humanoid")
-            local torso = char and (char:FindFirstChild("Torso") or char:FindFirstChild("HumanoidRootPart"))
+            local torso = char and (char:FindFirstChild("Torso") or char:FindFirstChild("UpperTorso") or char:FindFirstChild("HumanoidRootPart"))
 
             if char and hum and hum.Health > 0 and torso then
                 if Settings.TeamCheck and player.Team and LP.Team and (player.Team == LP.Team) then
@@ -770,14 +650,14 @@ local function update3DBoxESP()
                 local offset = Vector3.new(0, -0.2, 0)
 
                 local points = {
-                    cf * CFrame.new(-size.X/2 + offset.X, size.Y/2 + offset.Y, -size.Z/2 + offset.Z),
-                    cf * CFrame.new( size.X/2 + offset.X, size.Y/2 + offset.Y, -size.Z/2 + offset.Z),
-                    cf * CFrame.new( size.X/2 + offset.X, size.Y/2 + offset.Y, size.Z/2 + offset.Z),
-                    cf * CFrame.new(-size.X/2 + offset.X, size.Y/2 + offset.Y, -size.Z/2 + offset.Z),
+                    cf * CFrame.new(-size.X/2 + offset.X,  size.Y/2 + offset.Y, -size.Z/2 + offset.Z),
+                    cf * CFrame.new( size.X/2 + offset.X,  size.Y/2 + offset.Y, -size.Z/2 + offset.Z),
+                    cf * CFrame.new( size.X/2 + offset.X,  size.Y/2 + offset.Y,  size.Z/2 + offset.Z),
+                    cf * CFrame.new(-size.X/2 + offset.X,  size.Y/2 + offset.Y,  size.Z/2 + offset.Z),
                     cf * CFrame.new(-size.X/2 + offset.X, -size.Y/2 + offset.Y, -size.Z/2 + offset.Z),
                     cf * CFrame.new( size.X/2 + offset.X, -size.Y/2 + offset.Y, -size.Z/2 + offset.Z),
-                    cf * CFrame.new( size.X/2 + offset.X, -size.Y/2 + offset.Y, size.Z/2 + offset.Z),
-                    cf * CFrame.new(-size.X/2 + offset.X, -size.Y/2 + offset.Y, -size.Z/2 + offset.Z)
+                    cf * CFrame.new( size.X/2 + offset.X, -size.Y/2 + offset.Y,  size.Z/2 + offset.Z),
+                    cf * CFrame.new(-size.X/2 + offset.X, -size.Y/2 + offset.Y,  size.Z/2 + offset.Z),
                 }
 
                 local screenPoints = {}
@@ -932,26 +812,36 @@ Players.PlayerRemoving:Connect(function(plr)
 end)
 
 RunService.RenderStepped:Connect(function(dt)
-    local center = Vector2.new(Camera.ViewportSize.X / 2, Camera.ViewportSize.Y / 2)
+    local aimOrigin2D = UserInputService:GetMouseLocation()
 
     if FOVCircle then
-        FOVCircle.Position = center
+        FOVCircle.Position = aimOrigin2D
         FOVCircle.Radius = Settings.FOV
-        FOVCircle.Visible = Settings.SilentAim
+        FOVCircle.Visible = Settings.AimAssist
     end
 
-    updateTarget()
-    updatePCStyleCrosshairAim(dt)
-    updateGunCrosshairToPlayer(dt)
+    local _, countInFOV = updateTarget()
+    updateCrosshairAim(dt)
+
+    -- สร้างเส้น Tracer 3D แบบเดิมจากปากกระบอกปืน เฉพาะตอนที่ "เรา" กดยิง และมีเป้าหมายคนเดียว
+    local firingNow = isPlayerFiring()
+    local now = tick()
+    if Settings.AimAssist and firingNow and countInFOV == 1 and currentTargetPart and currentTargetPart.Parent then
+        local isNewShot = not wasFiring
+        local isAutoFireTick = (now - lastShotTracerAt) >= TracerConfig.FireInterval
+
+        if isNewShot or isAutoFireTick then
+            local muzzleWorldPos = getGunMuzzleWorldPos()
+            if muzzleWorldPos then
+                createTracer(muzzleWorldPos, currentTargetPart.Position)
+                lastShotTracerAt = now
+            end
+        end
+    end
+    wasFiring = firingNow
 
     update3DBoxESP()
     updateSkeletonESP()
-end)
-
-RunService.Heartbeat:Connect(function(dt)
-    if Settings.SilentAim and currentTargetPart and isHoldingGun() then
-        updateGunCrosshairToPlayer(dt)
-    end
 end)
 
 task.spawn(function()
@@ -973,10 +863,45 @@ local FarmTab = Window:Tab({ Title = "ฟาร์ม", Icon = "briefcase" })
 local SettingsTab = Window:Tab({ Title = "ตั้งค่า", Icon = "settings" })
 
 CombatTab:Toggle({
-    Title = "เปิดระบบกระสุนคต",
-    Desc = "เปิดใช้งานระบบดักจับกระสุนและขยับเป้าเล็งหาเป้าหมายเฉพาะตอนถือปืน",
+    Title = "เปิดระบบช่วยเล็งตามเป้า",
+    Desc = "ขยับเป้าเล็งไปหาผู้เล่นในวงอัตโนมัติโดยไม่ขยับมุมกล้องหลัก",
     Value = false,
-    Callback = function(v) Settings.SilentAim = v end,
+    Callback = function(v) Settings.AimAssist = v end,
+})
+
+CombatTab:Toggle({
+    Title = "ล็อคเฉพาะตอนกดยิง/เล็ง",
+    Desc = "ทำงานเฉพาะตอนกดคลิกซ้ายหรือคลิกขวาค้าง",
+    Value = true,
+    Callback = function(v) Settings.OnlyWhenHolding = v end,
+})
+
+CombatTab:Toggle({
+    Title = "เปิดมัลติฟังก์ชั่น",
+    Desc = "กดปุ่มเดินสี่ทิศทางหนึ่งรอบเมื่อเปิดใช้งานโดยเดินได้ตามปกติ",
+    Value = false,
+    Callback = function(v)
+        Settings.MultiFunction = v
+        if v then
+            task.spawn(tapFourKeysOnce)
+        end
+    end,
+})
+
+CombatTab:Slider({
+    Title = "ความแรงในการดึงเป้า",
+    Desc = "ปรับความเร็วในการเลื่อนเป้าเข้าหาศัตรู",
+    Step = 0.05,
+    Value = { Min = 0.05, Max = 1.0, Default = 0.35 },
+    Callback = function(v) Settings.Smoothness = v end,
+})
+
+CombatTab:Slider({
+    Title = "ดักทางล่วงหน้า (Prediction)",
+    Desc = "ช่วยดักเป้าเวลาศัตรูวิ่งหรือสไลด์",
+    Step = 0.01,
+    Value = { Min = 0.00, Max = 0.25, Default = 0.08 },
+    Callback = function(v) Settings.Prediction = v end,
 })
 
 CombatTab:Slider({
@@ -989,7 +914,7 @@ CombatTab:Slider({
 
 CombatTab:Dropdown({
     Title = "ตำแหน่งที่ล็อค",
-    Desc = "เลือกส่วนร่างกายที่ต้องการให้กระสุนพุ่งไปหา",
+    Desc = "เลือกส่วนร่างกายที่ต้องการให้เป้าเล็งไปหา",
     Values = { "หัว", "ลำตัว", "แขนซ้าย", "แขนขวา", "ขาซ้าย", "ขาขวา", "ใกล้ที่สุด" },
     Multi = false,
     Default = "หัว",
