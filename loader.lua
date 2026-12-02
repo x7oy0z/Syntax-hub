@@ -1,34 +1,3 @@
-local SERVER = "https://gather-eosin-ten.vercel.app"
-local HttpService = game:GetService("HttpService")
-
-local _env = (getgenv and getgenv()) or _G
-local _key = _env.key or _env.script_key
-
-if type(_key) ~= "string" or _key == "" or _key == "ใส่คีย์ของคุณ" then
-    return
-end
-
-local _hwid = (gethwid and gethwid()) or game:GetService("RbxAnalyticsService"):GetClientId()
-
-local _ok, _resp = pcall(function()
-    return game:HttpGet(SERVER .. "/api/script?key=" .. HttpService:UrlEncode(_key)
-        .. "&hwid=" .. HttpService:UrlEncode(_hwid))
-end)
-
-if not _ok or type(_resp) ~= "string" or #_resp == 0 then
-    return
-end
-
-local _respLower = _resp:lower()
-if _respLower:find("rejected") or _respLower:find("invalid") or _respLower:find("unauthorized") or _respLower:find("banned") or _respLower:find("expired") then
-    return
-end
-
-local _head = _resp:sub(1, 50):lower()
-if _head:find("<!doctype") or _head:find("<html") then
-    return
-end
-
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
@@ -43,21 +12,15 @@ local GUIParent = (gethui and gethui()) or game:GetService("CoreGui")
 local LOGO_ID = "rbxassetid://75739677299719"
 
 local _version = "1.6.66"
-local okUI, WindUI = pcall(function()
-    return loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/download/" .. _version .. "/main.lua"))()
-end)
+local WindUI = loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/download/" .. _version .. "/main.lua"))()
 
-if not okUI or not WindUI then
-    return
-end
-
-local finalTheme = "Light" 
+local finalTheme = "Light"
 if WindUI.Themes and WindUI.Themes["Light"] then
     local newTheme = {}
     for k, v in pairs(WindUI.Themes["Light"]) do newTheme[k] = v end
     newTheme.Name = "LightBlack"
     newTheme.Accent = Color3.fromRGB(0, 0, 0)
-    newTheme.Toggle = Color3.fromRGB(0, 0, 0) 
+    newTheme.Toggle = Color3.fromRGB(0, 0, 0)
     newTheme.Slider = Color3.fromRGB(0, 0, 0)
     newTheme.Button = Color3.fromRGB(0, 0, 0)
     newTheme.Text = Color3.fromRGB(0, 0, 0)
@@ -67,23 +30,23 @@ if WindUI.Themes and WindUI.Themes["Light"] then
 end
 
 local Window = WindUI:CreateWindow({
-    Title = "Syntax hub",             
-    Author = "x7oy0z.exe",            
-    Icon = LOGO_ID, 
-    Folder = "Syntax_Hub",
-    Size = UDim2.fromOffset(690, 560), 
+    Title = "xeno hub",
+    Author = "x7oy0z.exe",
+    Icon = LOGO_ID,
+    Folder = "Xeno_Hub",
+    Size = UDim2.fromOffset(690, 560),
     Transparent = true,
-    Theme = finalTheme,           
-    Acrylic = false,            
+    Theme = finalTheme,
+    Acrylic = false,
     Resizable = true,
     SideBarWidth = 160,
-    HideSearchBar = false,     
-    Background = "rbxassetid://128353940092835", 
-    BackgroundImageTransparency = 0.8, 
+    HideSearchBar = false,
+    Background = "rbxassetid://128353940092835",
+    BackgroundImageTransparency = 0.8,
 })
 
 task.spawn(function()
-    task.wait(0.3) 
+    task.wait(0.3)
     local windGui = nil
     for _, gui in pairs(GUIParent:GetChildren()) do
         if gui:IsA("ScreenGui") and string.find(gui.Name, "WindUI") then windGui = gui break end
@@ -97,7 +60,7 @@ task.spawn(function()
         for _, obj in pairs(windGui:GetDescendants()) do
             if obj:IsA("Frame") and obj.BackgroundTransparency < 1 then
                 if obj.Size.X.Offset > 500 or obj.Size.X.Scale > 0.5 then
-                    obj.BackgroundTransparency = 0.5 
+                    obj.BackgroundTransparency = 0.5
                 end
             end
             if obj:IsA("ImageLabel") and obj.Name == "Background" then
@@ -111,7 +74,7 @@ pcall(function() Window:SetToggleButtonVisible(false) end)
 pcall(function() Window:EditOpenButton({ Enabled = false }) end)
 
 local SmallToggleGui = Instance.new("ScreenGui")
-SmallToggleGui.Name = "SyntaxSmallToggle"
+SmallToggleGui.Name = "XenoSmallToggle"
 SmallToggleGui.ResetOnSpawn = false
 SmallToggleGui.IgnoreGuiInset = true
 SmallToggleGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
@@ -121,7 +84,7 @@ SmallToggleGui.Parent = GUIParent
 local SMALL_SIZE = 35
 local SmallBtn = Instance.new("ImageButton")
 SmallBtn.Size = UDim2.new(0, SMALL_SIZE, 0, SMALL_SIZE)
-SmallBtn.Position = UDim2.new(0.94, 0, 0.35, 0) 
+SmallBtn.Position = UDim2.new(0.94, 0, 0.35, 0)
 SmallBtn.AnchorPoint = Vector2.new(0.5, 0.5)
 SmallBtn.Image = LOGO_ID
 SmallBtn.ImageTransparency = 0.1
@@ -129,7 +92,7 @@ SmallBtn.BackgroundColor3 = Color3.fromRGB(10, 15, 25)
 SmallBtn.BackgroundTransparency = 0.2
 SmallBtn.BorderSizePixel = 0
 SmallBtn.AutoButtonColor = false
-SmallBtn.Draggable = true 
+SmallBtn.Draggable = true
 SmallBtn.Parent = SmallToggleGui
 Instance.new("UICorner", SmallBtn).CornerRadius = UDim.new(0, 11)
 
@@ -147,7 +110,7 @@ task.spawn(function()
         for _, obj in pairs(windGui:GetDescendants()) do
             if obj:IsA("TextLabel") or obj:IsA("TextButton") or obj:IsA("TextBox") then
                 if obj.TextSize < 20 then
-                    obj.TextSize = math.floor(obj.TextSize * 1.1) 
+                    obj.TextSize = math.floor(obj.TextSize * 1.1)
                 end
             end
         end
@@ -171,15 +134,15 @@ local currentTargetPart = nil
 local currentTargetPlayer = nil
 
 local TracerConfig = {
-    TotalLifetime  = 5.0,  
-    ShrinkDelay    = 3.5,  
-    ShrinkDuration = 1.5, 
-    Thickness      = 0.06,
-    ColorStart     = Color3.fromRGB(40, 80, 160),    
-    ColorMid       = Color3.fromRGB(100, 40, 120),   
-    ColorEnd       = Color3.fromRGB(160, 60, 130),   
-    MaxPerSec      = 100,
-    MaxRange       = 2000,
+    TotalLifetime = 5.0,
+    ShrinkDelay = 3.5,
+    ShrinkDuration = 1.5,
+    Thickness = 0.06,
+    ColorStart = Color3.fromRGB(40, 80, 160),
+    ColorMid = Color3.fromRGB(100, 40, 120),
+    ColorEnd = Color3.fromRGB(160, 60, 130),
+    MaxPerSec = 100,
+    MaxRange = 2000,
 }
 
 local _tracerCount = 0
@@ -200,7 +163,7 @@ local function createTracer(from, to)
 
     pcall(function()
         local folder = Instance.new("Folder")
-        folder.Name = "SyntaxTracer"
+        folder.Name = "XenoTracer"
 
         local p0 = Instance.new("Part")
         p0.Anchored = true; p0.CanCollide = false; p0.CanQuery = false; p0.CanTouch = false
@@ -223,8 +186,8 @@ local function createTracer(from, to)
         local beam = Instance.new("Beam")
         beam.Attachment0 = a0
         beam.Attachment1 = a1
-        beam.Width0  = TracerConfig.Thickness
-        beam.Width1  = TracerConfig.Thickness
+        beam.Width0 = TracerConfig.Thickness
+        beam.Width1 = TracerConfig.Thickness
         beam.Segments = 1
         beam.FaceCamera = true
         beam.LightEmission = 0.6
@@ -420,52 +383,52 @@ local function getTargetPart(char)
         or char:FindFirstChild("HumanoidRootPart")
 end
 
-local function updateTarget() 
-    if not Settings.SilentAim then 
+local function updateTarget()
+    if not Settings.SilentAim then
         currentTargetPart = nil
         currentTargetPlayer = nil
         if InfoText then InfoText.Visible = false end
-        return nil 
-    end 
-    
+        return nil
+    end
+
     local closestPart, closestPlayer = nil, nil
     local minFov = Settings.FOV
     local center = Vector2.new(Camera.ViewportSize.X / 2, Camera.ViewportSize.Y / 2)
     local myChar = LP.Character
-    
-    if not myChar then 
+
+    if not myChar then
         if InfoText then InfoText.Visible = false end
-        return nil 
+        return nil
     end
 
     local countInFOV = 0
 
-    for _, player in ipairs(Players:GetPlayers()) do 
-        if player ~= LP and player.Character and not ignoredPlayers[player] then 
+    for _, player in ipairs(Players:GetPlayers()) do
+        if player ~= LP and player.Character and not ignoredPlayers[player] then
             local char = player.Character
             local hum = char:FindFirstChildOfClass("Humanoid")
             local aimPart = getTargetPart(char)
-            
-            if hum and hum.Health > 0 and aimPart then 
-                if Settings.TeamCheck and player.Team and LP.Team and player.Team == LP.Team then continue end 
-                if not isVisible(aimPart) then continue end 
-                
+
+            if hum and hum.Health > 0 and aimPart then
+                if Settings.TeamCheck and player.Team and LP.Team and player.Team == LP.Team then continue end
+                if not isVisible(aimPart) then continue end
+
                 local screenPos, onScreen = Camera:WorldToViewportPoint(aimPart.Position)
-                if screenPos.Z > 0 then 
+                if screenPos.Z > 0 then
                     local distToCenter = (Vector2.new(screenPos.X, screenPos.Y) - center).Magnitude
                     if distToCenter <= Settings.FOV then
                         countInFOV = countInFOV + 1
-                        if distToCenter < minFov then 
+                        if distToCenter < minFov then
                             minFov = distToCenter
                             closestPart = aimPart
                             closestPlayer = player
-                        end 
+                        end
                     end
-                end 
-            end 
-        end 
-    end 
-    
+                end
+            end
+        end
+    end
+
     if InfoText then
         InfoText.Text = "เป้าหมายในวง: " .. countInFOV
         InfoText.Position = Vector2.new(center.X, center.Y - Settings.FOV - 25)
@@ -477,16 +440,16 @@ local function updateTarget()
     return closestPart
 end
 
-task.spawn(function() 
-    local v250, v251 = pcall(function() 
-        return require(ReplicatedStorage:WaitForChild("Modules", 5):WaitForChild("ProjectileHandler", 5)); 
+task.spawn(function()
+    local v250, v251 = pcall(function()
+        return require(ReplicatedStorage:WaitForChild("Modules", 5):WaitForChild("ProjectileHandler", 5))
     end)
-    
-    if v250 and v251 and v251.SimulateProjectile then 
+
+    if v250 and v251 and v251.SimulateProjectile then
         local originalSimulate = v251.SimulateProjectile
         v251.SimulateProjectile = function(...)
             local args = {...}
-            
+
             local isLocalShooter = false
             pcall(function()
                 if args[4] and LP.Character and args[4]:IsDescendantOf(LP.Character) then
@@ -501,36 +464,36 @@ task.spawn(function()
                 end
             end)
 
-            if Settings.SilentAim then 
+            if Settings.SilentAim then
                 local target = updateTarget()
-                if target then 
-                    local v401 = args[8] and args[8].WorldPosition 
-                    if not v401 and args[4] then 
-                        local v441 = args[4]:FindFirstChild("GunFirePoint") or args[4]:FindFirstChild("FirePoint") 
-                        if v441 then v401 = v441.WorldPosition end 
-                    end 
-                    if not v401 and LP.Character then 
+                if target then
+                    local v401 = args[8] and args[8].WorldPosition
+                    if not v401 and args[4] then
+                        local v441 = args[4]:FindFirstChild("GunFirePoint") or args[4]:FindFirstChild("FirePoint")
+                        if v441 then v401 = v441.WorldPosition end
+                    end
+                    if not v401 and LP.Character then
                         local v442 = LP.Character:FindFirstChild("HumanoidRootPart")
-                        if v442 then v401 = v442.Position end 
-                    end 
-                    
-                    if v401 then 
-                        local v443 = target.Position 
-                        if v443 then 
-                            local v450 = v443 - v401 
-                            if v450.Magnitude > 0.001 then 
-                                v450 = v450.Unit 
-                                if type(args[6]) == "table" then for i = 1, #args[6] do args[6][i] = v450 end 
-                                elseif type(args[6]) == "Vector3" then args[6] = v450 end 
-                                
-                                if type(args[7]) == "table" then for i = 1, #args[7] do args[7][i] = v450 end 
-                                elseif type(args[7]) == "Vector3" then args[7] = v450 end 
-                            end 
-                        end 
-                    end 
-                end 
-            end 
-            
+                        if v442 then v401 = v442.Position end
+                    end
+
+                    if v401 then
+                        local v443 = target.Position
+                        if v443 then
+                            local v450 = v443 - v401
+                            if v450.Magnitude > 0.001 then
+                                v450 = v450.Unit
+                                if type(args[6]) == "table" then for i = 1, #args[6] do args[6][i] = v450 end
+                                elseif type(args[6]) == "Vector3" then args[6] = v450 end
+
+                                if type(args[7]) == "table" then for i = 1, #args[7] do args[7][i] = v450 end
+                                elseif type(args[7]) == "Vector3" then args[7] = v450 end
+                            end
+                        end
+                    end
+                end
+            end
+
             pcall(function()
                 if isLocalShooter and Settings.SilentAim and currentTargetPlayer then
                     local muzzleOrigin
@@ -547,7 +510,7 @@ task.spawn(function()
                         local ref = head or hrp
                         if ref then muzzleOrigin = ref.Position end
                     end
-                    
+
                     if muzzleOrigin then
                         drawTracers(muzzleOrigin, args[6])
                         if type(args[7]) == "table" and args[7] ~= args[6] then
@@ -558,10 +521,10 @@ task.spawn(function()
                     end
                 end
             end)
-            
+
             return originalSimulate(table.unpack(args))
-        end 
-    end 
+        end
+    end
 end)
 
 local function update3DBoxESP()
@@ -570,7 +533,7 @@ local function update3DBoxESP()
             local char = player.Character
             local hum = char and char:FindFirstChildOfClass("Humanoid")
             local torso = char and (char:FindFirstChild("Torso") or char:FindFirstChild("HumanoidRootPart"))
-            
+
             if char and hum and hum.Health > 0 and torso then
                 if Settings.TeamCheck and player.Team and LP.Team and (player.Team == LP.Team) then
                     remove3DBox(player)
@@ -581,15 +544,15 @@ local function update3DBoxESP()
                 local cf = torso.CFrame
                 local size = Vector3.new(3.2, 5.2, 2.2)
                 local offset = Vector3.new(0, -0.2, 0)
-                
+
                 local points = {
-                    cf * CFrame.new(-size.X/2 + offset.X,  size.Y/2 + offset.Y, -size.Z/2 + offset.Z),
-                    cf * CFrame.new( size.X/2 + offset.X,  size.Y/2 + offset.Y, -size.Z/2 + offset.Z),
-                    cf * CFrame.new( size.X/2 + offset.X,  size.Y/2 + offset.Y,  size.Z/2 + offset.Z),
-                    cf * CFrame.new(-size.X/2 + offset.X,  size.Y/2 + offset.Y, -size.Z/2 + offset.Z),
+                    cf * CFrame.new(-size.X/2 + offset.X, size.Y/2 + offset.Y, -size.Z/2 + offset.Z),
+                    cf * CFrame.new( size.X/2 + offset.X, size.Y/2 + offset.Y, -size.Z/2 + offset.Z),
+                    cf * CFrame.new( size.X/2 + offset.X, size.Y/2 + offset.Y, size.Z/2 + offset.Z),
+                    cf * CFrame.new(-size.X/2 + offset.X, size.Y/2 + offset.Y, -size.Z/2 + offset.Z),
                     cf * CFrame.new(-size.X/2 + offset.X, -size.Y/2 + offset.Y, -size.Z/2 + offset.Z),
                     cf * CFrame.new( size.X/2 + offset.X, -size.Y/2 + offset.Y, -size.Z/2 + offset.Z),
-                    cf * CFrame.new( size.X/2 + offset.X, -size.Y/2 + offset.Y,  size.Z/2 + offset.Z),
+                    cf * CFrame.new( size.X/2 + offset.X, -size.Y/2 + offset.Y, size.Z/2 + offset.Z),
                     cf * CFrame.new(-size.X/2 + offset.X, -size.Y/2 + offset.Y, -size.Z/2 + offset.Z)
                 }
 
@@ -602,7 +565,7 @@ local function update3DBoxESP()
                     local vec, onScreen = Camera:WorldToViewportPoint(pt.Position)
                     if not onScreen then allOnScreen = false break end
                     screenPoints[i] = Vector2.new(vec.X, vec.Y)
-                    
+
                     if vec.X < minX then minX = vec.X end
                     if vec.X > maxX then maxX = vec.X end
                     if vec.Y < minY then minY = vec.Y end
@@ -679,7 +642,7 @@ local function updateSkeletonESP()
         if player ~= LP then
             local char = player.Character
             local hum = char and char:FindFirstChildOfClass("Humanoid")
-            
+
             if char and hum and hum.Health > 0 then
                 if Settings.TeamCheck and player.Team and LP.Team and (player.Team == LP.Team) then
                     removeSkeleton(player)
@@ -697,7 +660,7 @@ local function updateSkeletonESP()
                     if not skeletons[player] then skeletons[player] = createSkeleton() end
                     local lines = skeletons[player]
                     local isTarget = (currentTargetPlayer == player)
-                    
+
                     local skelColor = Color3.fromRGB(0, 255, 255)
                     if isTarget then skelColor = Color3.fromRGB(255, 0, 0)
                     elseif ignoredPlayers[player] then skelColor = Color3.fromRGB(0, 255, 0) end
@@ -744,17 +707,17 @@ Players.PlayerRemoving:Connect(function(plr)
     ignoredPlayers[plr] = nil
 end)
 
-RunService.RenderStepped:Connect(function() 
+RunService.RenderStepped:Connect(function()
     local center = Vector2.new(Camera.ViewportSize.X / 2, Camera.ViewportSize.Y / 2)
-    
-    if FOVCircle then 
+
+    if FOVCircle then
         FOVCircle.Position = center
         FOVCircle.Radius = Settings.FOV
         FOVCircle.Visible = Settings.SilentAim
-    end 
-    
+    end
+
     updateTarget()
-    
+
     if Settings.SilentAim and currentTargetPart then
         local targetPos, onScreen = Camera:WorldToViewportPoint(currentTargetPart.Position)
         if onScreen then
@@ -768,8 +731,8 @@ RunService.RenderStepped:Connect(function()
         end
     else
         if TargetLine then TargetLine.Visible = false end
-    end 
-    
+    end
+
     update3DBoxESP()
     updateSkeletonESP()
 end)
@@ -793,14 +756,14 @@ local FarmTab = Window:Tab({ Title = "ฟาร์ม", Icon = "briefcase" })
 local SettingsTab = Window:Tab({ Title = "ตั้งค่า", Icon = "settings" })
 
 CombatTab:Toggle({
-    Title = "เปิดระบบกระสุนคต", 
+    Title = "เปิดระบบกระสุนคต",
     Desc = "เปิดใช้งานระบบดักจับกระสุนและล็อคเป้าหมายอัตโนมัติ",
     Value = false,
     Callback = function(v) Settings.SilentAim = v end,
 })
 
 CombatTab:Slider({
-    Title = "ขนาดขอบเขตการล็อค", 
+    Title = "ขนาดขอบเขตการล็อค",
     Desc = "ปรับขนาดวงกลมสำหรับค้นหาเป้าหมาย",
     Step = 5,
     Value = { Min = 50, Max = 600, Default = 180 },
@@ -811,9 +774,9 @@ CombatTab:Dropdown({
     Title = "ตำแหน่งที่ล็อค",
     Desc = "เลือกส่วนร่างกายที่ต้องการให้กระสุนพุ่งไปหา",
     Values = { "หัว", "ลำตัว", "แขนซ้าย", "แขนขวา", "ขาซ้าย", "ขาขวา", "ใกล้ที่สุด" },
-    Multi = false, 
+    Multi = false,
     Default = "หัว",
-    Callback = function(v) 
+    Callback = function(v)
         if v == "หัว" then Settings.AimPart = "Head"
         elseif v == "ลำตัว" then Settings.AimPart = "Torso"
         elseif v == "แขนซ้าย" then Settings.AimPart = "Left Arm"
@@ -826,35 +789,35 @@ CombatTab:Dropdown({
 })
 
 CombatTab:Toggle({
-    Title = "เช็คกำแพง", 
+    Title = "เช็คกำแพง",
     Desc = "ไม่ล็อคเป้าหมายหากมีสิ่งกีดขวางหรือกำแพงกั้น",
-    Value = false, 
+    Value = false,
     Callback = function(s) Settings.WallCheck = s end,
 })
 
 CombatTab:Toggle({
-    Title = "เช็คทีม", 
+    Title = "เช็คทีม",
     Desc = "ไม่ทำการล็อคเป้าหมายที่อยู่ทีมเดียวกัน",
-    Value = false, 
+    Value = false,
     Callback = function(s) Settings.TeamCheck = s end,
 })
 
 VisualsTab:Toggle({
-    Title = "เปิดกล่องรอบตัว", 
+    Title = "เปิดกล่องรอบตัว",
     Desc = "แสดงกรอบกล่องรอบตัวผู้เล่นอื่น",
     Value = false,
     Callback = function(v) Settings.ESP3D = v end,
 })
 
 VisualsTab:Toggle({
-    Title = "เปิดโครงกระดูก", 
+    Title = "เปิดโครงกระดูก",
     Desc = "แสดงเส้นโครงกระดูกของตัวละครศัตรู",
     Value = false,
     Callback = function(v) Settings.ESPSkeleton = v end,
 })
 
 VisualsTab:Toggle({
-    Title = "เปิดหลอดเลือด", 
+    Title = "เปิดหลอดเลือด",
     Desc = "แสดงแถบพลังชีวิตของผู้เล่นอื่น",
     Value = false,
     Callback = function(v) Settings.ESPHealth = v end,
@@ -865,9 +828,9 @@ local isFarming = false
 local farmCooldowns = {}
 
 local ModeKeywords = {
-    MoneyPC   = { "moneypc", "pc", "computer", "คอม" },
+    MoneyPC = { "moneypc", "pc", "computer", "คอม" },
     DigCement = { "cement", "concrete", "mix", "ปูน", "ตัก", "จก", "ผสม" },
-    Plaster   = { "plaster", "brick", "wall", "ฉาบ", "อิฐ", "ก่อ", "ผนัง", "apply", "ปาด" }
+    Plaster = { "plaster", "brick", "wall", "ฉาบ", "อิฐ", "ก่อ", "ผนัง", "apply", "ปาด" }
 }
 
 local BuyActions = { "buy", "purchase", "ซื้อ", "order", "pay", "checkout" }
@@ -1004,7 +967,7 @@ local function findNearestTask()
                 continue
             end
 
-            local parentName      = prompt.Parent and prompt.Parent.Name or ""
+            local parentName = prompt.Parent and prompt.Parent.Name or ""
             local grandParentName = (prompt.Parent and prompt.Parent.Parent) and prompt.Parent.Parent.Name or ""
 
             local isMatch = matchesKeywords(prompt.ActionText, keywords)
@@ -1017,9 +980,9 @@ local function findNearestTask()
                 if pos then
                     local dist = (hrp.Position - pos).Magnitude
                     if dist < minDist then
-                        minDist       = dist
+                        minDist = dist
                         nearestPrompt = prompt
-                        nearestPos    = pos
+                        nearestPos = pos
                     end
                 end
             end
@@ -1030,7 +993,7 @@ local function findNearestTask()
 end
 
 FarmTab:Toggle({
-    Title = "เริ่มทำงาน (START / STOP)",
+    Title = "เริ่มทำงาน",
     Desc = "เปิดหรือปิดระบบออโต้ฟาร์มจำลองการกดมือถือ",
     Value = false,
     Callback = function(state)
@@ -1073,7 +1036,7 @@ FarmTab:Toggle({
                         end)
 
                         local holdTime = (prompt.HoldDuration or 2) + 0.5
-                        local elapsed  = 0
+                        local elapsed = 0
 
                         while isFarming and prompt.Enabled and elapsed < holdTime do
                             lookAtTarget(targetPos)
@@ -1095,20 +1058,17 @@ FarmTab:Toggle({
 })
 
 FarmTab:Toggle({
-    Title = "เปิดระบบกันเตะ 20 นาที",
+    Title = "เปิดระบบกันเตะยี่สิบนาที",
     Desc = "ป้องกันการถูกเตะออกจากห้องเมื่อไม่ได้ขยับนานเกินไป",
     Value = false,
     Callback = function(v) Settings.AntiAFK = v end,
 })
 
-local function refreshPlayerList(excludePlayer)
+local function refreshPlayerList()
     local playerList = {}
     for _, plr in ipairs(Players:GetPlayers()) do
-        if plr ~= LP and plr ~= excludePlayer then
-            table.insert(playerList, plr.Name)
-        end
+        if plr ~= LP then table.insert(playerList, plr.Name) end
     end
-    table.sort(playerList)
     return playerList
 end
 
@@ -1116,12 +1076,14 @@ local ignoreDropdown = SettingsTab:Dropdown({
     Title = "ผู้เล่นที่ไม่ต้องการล็อค",
     Desc = "เลือกรายชื่อผู้เล่นที่ต้องการยกเว้นไม่ให้ระบบล็อคใส่",
     Values = refreshPlayerList(),
-    Multi = true, 
+    Multi = true,
     Default = {},
     Callback = function(selectedList)
-        table.clear(ignoredPlayers)
-        
-        if type(selectedList) == "table" then
+        for plr, _ in pairs(ignoredPlayers) do
+            ignoredPlayers[plr] = false
+        end
+
+        if selectedList then
             for _, name in pairs(selectedList) do
                 local plr = Players:FindFirstChild(name)
                 if plr then
@@ -1132,48 +1094,16 @@ local ignoreDropdown = SettingsTab:Dropdown({
     end,
 })
 
-local function updateIgnoreDropdown(excludePlayer)
-    local newList = refreshPlayerList(excludePlayer)
-
-    local stillIgnoredNames = {}
-    for _, name in ipairs(newList) do
-        local plr = Players:FindFirstChild(name)
-        if plr and ignoredPlayers[plr] then
-            table.insert(stillIgnoredNames, name)
-        end
-    end
-
-    pcall(function()
-        if ignoreDropdown.Refresh then
-            ignoreDropdown:Refresh(newList)
-        elseif ignoreDropdown.SetValues then
-            ignoreDropdown:SetValues(newList)
-        end
-    end)
-
-    pcall(function()
-        if ignoreDropdown.Select then
-            ignoreDropdown:Select(stillIgnoredNames)
-        elseif ignoreDropdown.SetValue then
-            ignoreDropdown:SetValue(stillIgnoredNames)
-        end
-    end)
-end
-
 SettingsTab:Button({
     Title = "รีเฟรชรายชื่อผู้เล่น",
     Desc = "กดเพื่ออัปเดตรายชื่อคนเข้าและออกเกมใหม่ทันทีแบบเงียบๆ",
     Callback = function()
-        updateIgnoreDropdown()
+        ignoreDropdown:SetValues(refreshPlayerList())
     end,
 })
 
-Players.PlayerAdded:Connect(function()
-    task.wait(0.2)
-    updateIgnoreDropdown()
-end)
-
+Players.PlayerAdded:Connect(function() ignoreDropdown:SetValues(refreshPlayerList()) end)
 Players.PlayerRemoving:Connect(function(plr)
     ignoredPlayers[plr] = nil
-    updateIgnoreDropdown(plr)
+    ignoreDropdown:SetValues(refreshPlayerList())
 end)
