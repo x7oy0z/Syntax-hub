@@ -77,8 +77,9 @@ local Debris = game:GetService("Debris")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local PathfindingService = game:GetService("PathfindingService")
 local VirtualUser = game:GetService("VirtualUser")
+local VirtualInputManager = game:GetService("VirtualInputManager")
 local Camera = Workspace.CurrentCamera
-local LOGO_ID = "rbxassetid://75739677299719"
+local LOGO_ID = "rbxassetid://114768579129821"
 
 local _version = "1.6.66"
 local okUI, WindUI = pcall(function()
@@ -90,35 +91,34 @@ if not okUI or not WindUI then
     return
 end
 
-local finalTheme = "Light"
-if WindUI.Themes and WindUI.Themes["Light"] then
+local finalTheme = "Dark"
+if WindUI.Themes and WindUI.Themes["Dark"] then
     local newTheme = {}
-    for k, v in pairs(WindUI.Themes["Light"]) do newTheme[k] = v end
-    newTheme.Name = "LightBlack"
-    newTheme.Accent = Color3.fromRGB(0, 0, 0)
-    newTheme.Toggle = Color3.fromRGB(0, 0, 0)
-    newTheme.Slider = Color3.fromRGB(0, 0, 0)
-    newTheme.Button = Color3.fromRGB(0, 0, 0)
-    newTheme.Text = Color3.fromRGB(0, 0, 0)
-    newTheme.Icon = Color3.fromRGB(0, 0, 0)
+    for k, v in pairs(WindUI.Themes["Dark"]) do newTheme[k] = v end
+    newTheme.Name = "PureBlack"
+    newTheme.Background = Color3.fromRGB(15, 15, 15)
+    newTheme.Accent = Color3.fromRGB(35, 35, 35)
+    newTheme.Toggle = Color3.fromRGB(255, 255, 255)
+    newTheme.Slider = Color3.fromRGB(255, 255, 255)
+    newTheme.Button = Color3.fromRGB(30, 30, 30)
+    newTheme.Text = Color3.fromRGB(255, 255, 255)
+    newTheme.Icon = Color3.fromRGB(255, 255, 255)
     WindUI:AddTheme(newTheme)
-    finalTheme = "LightBlack"
+    finalTheme = "PureBlack"
 end
 
 local Window = WindUI:CreateWindow({
-    Title = "xeno hub",
-    Author = "x7oy0z.exe",
+    Title = "ซินแท็กซ์ฮับ",
+    Author = "ผู้พัฒนา",
     Icon = LOGO_ID,
     Folder = "Xeno_Hub",
     Size = UDim2.fromOffset(690, 560),
-    Transparent = true,
+    Transparent = false,
     Theme = finalTheme,
     Acrylic = false,
     Resizable = true,
     SideBarWidth = 160,
     HideSearchBar = false,
-    Background = "rbxassetid://128353940092835",
-    BackgroundImageTransparency = 0.8,
 })
 
 task.spawn(function()
@@ -134,13 +134,11 @@ task.spawn(function()
     end
     if windGui then
         for _, obj in pairs(windGui:GetDescendants()) do
-            if obj:IsA("Frame") and obj.BackgroundTransparency < 1 then
-                if obj.Size.X.Offset > 500 or obj.Size.X.Scale > 0.5 then
-                    obj.BackgroundTransparency = 0.5
-                end
-            end
             if obj:IsA("ImageLabel") and obj.Name == "Background" then
-                obj.ImageTransparency = 0.8
+                obj.Image = ""
+                obj.ImageTransparency = 1
+                obj.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+                obj.BackgroundTransparency = 0
             end
         end
     end
@@ -207,11 +205,35 @@ local Settings = {
     ESPSkeleton = false,
     ESPHealth = false,
     AntiAFK = false,
+    MultiFunction = false,
 }
 
 local ignoredPlayers = {}
 local currentTargetPart = nil
 local currentTargetPlayer = nil
+
+local function tapFourKeysOnce()
+    local sequence = { Enum.KeyCode.W, Enum.KeyCode.A, Enum.KeyCode.S, Enum.KeyCode.D }
+    for _, keyCode in ipairs(sequence) do
+        pcall(function()
+            VirtualInputManager:SendKeyEvent(true, keyCode, false, game)
+        end)
+        task.wait(0.06)
+        pcall(function()
+            VirtualInputManager:SendKeyEvent(false, keyCode, false, game)
+        end)
+        task.wait(0.06)
+    end
+end
+
+local function updatePCStyleCrosshairAim(dt)
+    if not Settings.SilentAim or not currentTargetPart or not currentTargetPart.Parent then return end
+    if not Camera then return end
+    local currentPos = Camera.CFrame.Position
+    local desiredCF = CFrame.lookAt(currentPos, currentTargetPart.Position)
+    local alpha = math.clamp(dt * 18, 0, 1)
+    Camera.CFrame = Camera.CFrame:Lerp(desiredCF, alpha)
+end
 
 local TracerConfig = {
     TotalLifetime = 5.0,
@@ -787,7 +809,7 @@ Players.PlayerRemoving:Connect(function(plr)
     ignoredPlayers[plr] = nil
 end)
 
-RunService.RenderStepped:Connect(function()
+RunService.RenderStepped:Connect(function(dt)
     local center = Vector2.new(Camera.ViewportSize.X / 2, Camera.ViewportSize.Y / 2)
 
     if FOVCircle then
@@ -797,6 +819,7 @@ RunService.RenderStepped:Connect(function()
     end
 
     updateTarget()
+    updatePCStyleCrosshairAim(dt)
 
     if Settings.SilentAim and currentTargetPart then
         local targetPos, onScreen = Camera:WorldToViewportPoint(currentTargetPart.Position)
@@ -837,9 +860,21 @@ local SettingsTab = Window:Tab({ Title = "ตั้งค่า", Icon = "settin
 
 CombatTab:Toggle({
     Title = "เปิดระบบกระสุนคต",
-    Desc = "เปิดใช้งานระบบดักจับกระสุนและล็อคเป้าหมายอัตโนมัติ",
+    Desc = "เปิดใช้งานระบบดักจับกระสุนและขยับเป้าเล็งหาเป้าหมายอัตโนมัติ",
     Value = false,
     Callback = function(v) Settings.SilentAim = v end,
+})
+
+CombatTab:Toggle({
+    Title = "เปิดมัลติฟังก์ชั่น",
+    Desc = "กดปุ่มเดินสี่ทิศทางหนึ่งรอบเมื่อเปิดใช้งานโดยเดินได้ตามปกติ",
+    Value = false,
+    Callback = function(v)
+        Settings.MultiFunction = v
+        if v then
+            task.spawn(tapFourKeysOnce)
+        end
+    end,
 })
 
 CombatTab:Slider({
