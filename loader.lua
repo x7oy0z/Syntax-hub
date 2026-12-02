@@ -1,4 +1,75 @@
+local SERVER = "https://gather-eosin-ten.vercel.app"
+local HttpService = game:GetService("HttpService")
+
+local _env = (getgenv and getgenv()) or _G
+local _key = _env.key or _env.script_key
+
+if type(_key) ~= "string" or _key == "" or _key == "ใส่คีย์ของคุณ" then
+    return
+end
+
+local _hwid = (gethwid and gethwid()) or game:GetService("RbxAnalyticsService"):GetClientId()
+
+local _ok, _resp = pcall(function()
+    return game:HttpGet(SERVER .. "/api/script?key=" .. HttpService:UrlEncode(_key)
+        .. "&hwid=" .. HttpService:UrlEncode(_hwid))
+end)
+
+if not _ok or type(_resp) ~= "string" or #_resp == 0 then
+    return
+end
+
+local _respLower = _resp:lower()
+if _respLower:find("rejected") or _respLower:find("invalid") or _respLower:find("unauthorized") or _respLower:find("banned") or _respLower:find("expired") then
+    return
+end
+
+local _head = _resp:sub(1, 50):lower()
+if _head:find("<!doctype") or _head:find("<html") then
+    return
+end
+
 local Players = game:GetService("Players")
+local LP = Players.LocalPlayer
+local GUIParent = (gethui and gethui()) or game:GetService("CoreGui")
+
+for _, old in ipairs(GUIParent:GetChildren()) do
+    if old.Name == "XenoLoadingScreen" then old:Destroy() end
+end
+
+local LoadGui = Instance.new("ScreenGui")
+LoadGui.Name = "XenoLoadingScreen"
+LoadGui.ResetOnSpawn = false
+LoadGui.IgnoreGuiInset = true
+LoadGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+LoadGui.DisplayOrder = 9999
+LoadGui.Parent = GUIParent
+
+local LoadFrame = Instance.new("Frame")
+LoadFrame.Size = UDim2.new(1, 0, 1, 0)
+LoadFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+LoadFrame.BackgroundTransparency = 0.45
+LoadFrame.BorderSizePixel = 0
+LoadFrame.Parent = LoadGui
+
+local LoadText = Instance.new("TextLabel")
+LoadText.Size = UDim2.new(0, 300, 0, 50)
+LoadText.Position = UDim2.new(0.5, -150, 0.5, -25)
+LoadText.BackgroundTransparency = 1
+LoadText.Text = "กำลังโหลดข้อมูล"
+LoadText.TextColor3 = Color3.fromRGB(255, 255, 255)
+LoadText.TextSize = 22
+LoadText.Font = Enum.Font.GothamBold
+LoadText.Parent = LoadFrame
+
+task.delay(6, function()
+    if LoadGui and LoadGui.Parent then
+        pcall(function() LoadGui:Destroy() end)
+    end
+end)
+
+task.wait(0.1)
+
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 local TweenService = game:GetService("TweenService")
@@ -7,12 +78,17 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local PathfindingService = game:GetService("PathfindingService")
 local VirtualUser = game:GetService("VirtualUser")
 local Camera = Workspace.CurrentCamera
-local LP = Players.LocalPlayer
-local GUIParent = (gethui and gethui()) or game:GetService("CoreGui")
 local LOGO_ID = "rbxassetid://75739677299719"
 
 local _version = "1.6.66"
-local WindUI = loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/download/" .. _version .. "/main.lua"))()
+local okUI, WindUI = pcall(function()
+    return loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/download/" .. _version .. "/main.lua"))()
+end)
+
+if not okUI or not WindUI then
+    if LoadGui and LoadGui.Parent then pcall(function() LoadGui:Destroy() end) end
+    return
+end
 
 local finalTheme = "Light"
 if WindUI.Themes and WindUI.Themes["Light"] then
@@ -46,7 +122,7 @@ local Window = WindUI:CreateWindow({
 })
 
 task.spawn(function()
-    task.wait(0.3)
+    task.wait(0.35)
     local windGui = nil
     for _, gui in pairs(GUIParent:GetChildren()) do
         if gui:IsA("ScreenGui") and string.find(gui.Name, "WindUI") then windGui = gui break end
@@ -67,6 +143,10 @@ task.spawn(function()
                 obj.ImageTransparency = 0.8
             end
         end
+    end
+
+    if LoadGui and LoadGui.Parent then
+        pcall(function() LoadGui:Destroy() end)
     end
 end)
 
@@ -94,7 +174,7 @@ SmallBtn.BorderSizePixel = 0
 SmallBtn.AutoButtonColor = false
 SmallBtn.Draggable = true
 SmallBtn.Parent = SmallToggleGui
-Instance.new("UICorner", SmallBtn).CornerRadius = UDim.new(0, 11)
+Instance.new("UICner", SmallBtn).CornerRadius = UDim.new(0, 11)
 
 SmallBtn.MouseButton1Click:Connect(function()
     pcall(function() Window:Toggle() end)
