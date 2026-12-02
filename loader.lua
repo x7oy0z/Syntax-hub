@@ -174,7 +174,7 @@ SmallBtn.BorderSizePixel = 0
 SmallBtn.AutoButtonColor = false
 SmallBtn.Draggable = true
 SmallBtn.Parent = SmallToggleGui
-Instance.new("UICner", SmallBtn).CornerRadius = UDim.new(0, 11)
+Instance.new("UICorner", SmallBtn).CornerRadius = UDim.new(0, 11)
 
 SmallBtn.MouseButton1Click:Connect(function()
     pcall(function() Window:Toggle() end)
