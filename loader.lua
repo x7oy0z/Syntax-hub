@@ -34,11 +34,11 @@ local LP = Players.LocalPlayer
 local GUIParent = (gethui and gethui()) or game:GetService("CoreGui")
 
 for _, old in ipairs(GUIParent:GetChildren()) do
-    if old.Name == "XenoLoadingScreen" then old:Destroy() end
+    if old.Name == "SyntaxLoadingScreen" then old:Destroy() end
 end
 
 local LoadGui = Instance.new("ScreenGui")
-LoadGui.Name = "XenoLoadingScreen"
+LoadGui.Name = "SyntaxLoadingScreen"
 LoadGui.ResetOnSpawn = false
 LoadGui.IgnoreGuiInset = true
 LoadGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
@@ -106,10 +106,10 @@ if WindUI.Themes and WindUI.Themes["Light"] then
 end
 
 local Window = WindUI:CreateWindow({
-    Title = "xeno hub",
+    Title = "syntax hub",
     Author = "x7oy0z.exe",
     Icon = LOGO_ID,
-    Folder = "Xeno_Hub",
+    Folder = "Syntax_Hub",
     Size = UDim2.fromOffset(690, 560),
     Transparent = true,
     Theme = finalTheme,
@@ -154,7 +154,7 @@ pcall(function() Window:SetToggleButtonVisible(false) end)
 pcall(function() Window:EditOpenButton({ Enabled = false }) end)
 
 local SmallToggleGui = Instance.new("ScreenGui")
-SmallToggleGui.Name = "XenoSmallToggle"
+SmallToggleGui.Name = "SyntaxSmallToggle"
 SmallToggleGui.ResetOnSpawn = false
 SmallToggleGui.IgnoreGuiInset = true
 SmallToggleGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
@@ -243,7 +243,7 @@ local function createTracer(from, to)
 
     pcall(function()
         local folder = Instance.new("Folder")
-        folder.Name = "XenoTracer"
+        folder.Name = "SyntaxTracer"
 
         local p0 = Instance.new("Part")
         p0.Anchored = true; p0.CanCollide = false; p0.CanQuery = false; p0.CanTouch = false
