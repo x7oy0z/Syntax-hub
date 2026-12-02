@@ -1,5 +1,5 @@
 -- ============================================================
--- Syntax Hub - Key System
+-- Syntax Hub - Key System (Universal & Safe)
 -- ============================================================
 local SERVER = "https://gather-eosin-ten.vercel.app"
 local HttpService = game:GetService("HttpService")
@@ -7,16 +7,12 @@ local HttpService = game:GetService("HttpService")
 local _env = (getgenv and getgenv()) or _G
 local _key = _env.key or _env.script_key
 
-if type(_key) ~= "string" or _key == "" then
-    return warn("[Syntax Hub] ❌ กรุณาตั้ง getgenv().key = 'YOUR_KEY' ก่อนรัน")
+-- ตรวจสอบว่ามีการใส่คีย์และไม่ใช่ข้อความตัวอย่าง
+if type(_key) ~= "string" or _key == "" or _key == "ใส่คีย์ของคุณ" then
+    return warn("[Syntax Hub] ❌ กรุณาตั้ง getgenv().key = 'คีย์จริงของคุณ' ก่อนรัน")
 end
 
-local _hwid
-if gethwid then
-    _hwid = gethwid()
-else
-    _hwid = game:GetService("RbxAnalyticsService"):GetClientId()
-end
+local _hwid = gethwid and gethwid() or game:GetService("RbxAnalyticsService"):GetClientId()
 
 local _ok, _resp = pcall(function()
     return game:HttpGet(SERVER .. "/api/script?key=" .. HttpService:UrlEncode(_key)
@@ -24,27 +20,28 @@ local _ok, _resp = pcall(function()
 end)
 
 if not _ok then
-    return warn("[Syntax Hub] ❌ เชื่อมต่อ server ไม่ได้")
+    return warn("[Syntax Hub] ❌ เชื่อมต่อ server ไม่ได้: " .. tostring(_resp))
 end
 
--- ตรวจสอบผลลัพธ์: ถ้าเป็น error string (สั้น) หรือมีคำว่า invalid/error → ปฏิเสธ
-local _respLower = type(_resp) == "string" and _resp:lower() or ""
-local _isInvalid = (type(_resp) ~= "string")
-    or (#_resp < 200)
-    or _respLower:find("invalid", 1, true)
-    or _respLower:find("not found", 1, true)
-    or _respLower:find("expired", 1, true)
-    or _respLower:find("unauthorized", 1, true)
-    or _respLower:find("banned", 1, true)
-    or _respLower:find("hwid mismatch", 1, true)
+if type(_resp) ~= "string" or #_resp == 0 then
+    return warn("[Syntax Hub] ❌ Response ว่างเปล่า")
+end
 
-if _isInvalid then
-    return warn("[Syntax Hub] ❌ คีย์ไม่ถูกต้องหรือ HWID ไม่ตรง: " .. tostring(_resp):sub(1, 120))
+-- ⭐ [สำคัญ] ดักจับ Error จาก Server ของคุณ (เช่น warn("[Kai Hub] key rejected: invalid"))
+local _respLower = _resp:lower()
+if _respLower:find("rejected") or _respLower:find("invalid") or _respLower:find("unauthorized") or _respLower:find("banned") or _respLower:find("expired") then
+    return warn("[Syntax Hub] ❌ คีย์ไม่ถูกต้อง หรือ HWID ไม่ตรงกับฐานข้อมูล")
+end
+
+-- ตรวจสอบว่าเป็น HTML หรือไม่ (เช่นกรณี 404)
+local _head = _resp:sub(1, 50):lower()
+if _head:find("<!doctype") or _head:find("<html") then
+    return warn("[Syntax Hub] ❌ ไม่พบ API บน Server (ได้ HTML กลับมา)")
 end
 
 print("[Syntax Hub] ✅ ยืนยันคีย์สำเร็จ กำลังโหลด...")
 -- ============================================================
--- จบระบบคีย์ — เริ่มโค้ดหลัก
+-- จบระบบคีย์ — เริ่มโค้ดหลัก Syntax Hub
 -- ============================================================
 
 local Players = game:GetService("Players")
