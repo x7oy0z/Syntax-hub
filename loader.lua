@@ -29,20 +29,6 @@ if _head:find("<!doctype") or _head:find("<html") then
     return
 end
 
-if _respLower:find("valid") or _respLower:find("success") or _respLower:find("true") then
-    -- คีย์ผ่าน สามารถรันโค้ดหลักด้านล่างต่อได้
-else
-    local fn, loadErr = loadstring(_resp)
-    if type(fn) == "function" and not loadErr then
-        local runOk = pcall(fn)
-        if not runOk then
-            return
-        end
-    else
-        return
-    end
-end
-
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
