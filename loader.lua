@@ -7,9 +7,8 @@ local HttpService = game:GetService("HttpService")
 local _env = (getgenv and getgenv()) or _G
 local _key = _env.key or _env.script_key
 
--- ตรวจสอบว่ามีการใส่คีย์และไม่ใช่ข้อความตัวอย่าง
 if type(_key) ~= "string" or _key == "" or _key == "ใส่คีย์ของคุณ" then
-    return warn("[Syntax Hub] ❌ กรุณาตั้ง getgenv().key = 'คีย์จริงของคุณ' ก่อนรัน")
+    return warn("[Syntax Hub] กรุณาตั้ง getgenv().key = 'คีย์จริงของคุณ' ก่อนรัน")
 end
 
 local _hwid = gethwid and gethwid() or game:GetService("RbxAnalyticsService"):GetClientId()
@@ -20,31 +19,63 @@ local _ok, _resp = pcall(function()
 end)
 
 if not _ok then
-    return warn("[Syntax Hub] ❌ เชื่อมต่อ server ไม่ได้: " .. tostring(_resp))
+    return warn("[Syntax Hub] เชื่อมต่อ server ไม่ได้: " .. tostring(_resp))
 end
 
 if type(_resp) ~= "string" or #_resp == 0 then
-    return warn("[Syntax Hub] ❌ Response ว่างเปล่า")
+    return warn("[Syntax Hub] Response ว่างเปล่า")
 end
 
--- ⭐ [สำคัญ] ดักจับ Error จาก Server ของคุณ (เช่น warn("[Kai Hub] key rejected: invalid"))
 local _respLower = _resp:lower()
 if _respLower:find("rejected") or _respLower:find("invalid") or _respLower:find("unauthorized") or _respLower:find("banned") or _respLower:find("expired") then
-    return warn("[Syntax Hub] ❌ คีย์ไม่ถูกต้อง หรือ HWID ไม่ตรงกับฐานข้อมูล")
+    return warn("[Syntax Hub] คีย์ไม่ถูกต้อง หรือ HWID ไม่ตรงกับฐานข้อมูล")
 end
 
--- ตรวจสอบว่าเป็น HTML หรือไม่ (เช่นกรณี 404)
 local _head = _resp:sub(1, 50):lower()
 if _head:find("<!doctype") or _head:find("<html") then
-    return warn("[Syntax Hub] ❌ ไม่พบ API บน Server (ได้ HTML กลับมา)")
+    return warn("[Syntax Hub] ไม่พบ API บน Server (ได้ HTML กลับมา)")
 end
 
-print("[Syntax Hub] ✅ ยืนยันคีย์สำเร็จ กำลังโหลด...")
+print("[Syntax Hub] ยืนยันคีย์สำเร็จ กำลังโหลด...")
+
 -- ============================================================
--- จบระบบคีย์ — เริ่มโค้ดหลัก Syntax Hub
+-- สร้างหน้าจอโหลดข้อมูลสีดำจางๆ บังหน้าจอ
+-- ============================================================
+local Players = game:GetService("Players")
+local LP = Players.LocalPlayer
+local GUIParent = (gethui and gethui()) or game:GetService("CoreGui")
+
+local LoadGui = Instance.new("ScreenGui")
+LoadGui.Name = "SyntaxLoadingScreen"
+LoadGui.ResetOnSpawn = false
+LoadGui.IgnoreGuiInset = true
+LoadGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+LoadGui.DisplayOrder = 9999
+LoadGui.Parent = GUIParent
+
+local LoadFrame = Instance.new("Frame")
+LoadFrame.Size = UDim2.new(1, 0, 1, 0)
+LoadFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+LoadFrame.BackgroundTransparency = 0.4 -- สีดำจางๆ เบาๆ
+LoadFrame.BorderSizePixel = 0
+LoadFrame.Parent = LoadGui
+
+local LoadText = Instance.new("TextLabel")
+LoadText.Size = UDim2.new(0, 300, 0, 50)
+LoadText.Position = UDim2.new(0.5, -150, 0.5, -25)
+LoadText.BackgroundTransparency = 1
+LoadText.Text = "กำลังโหลดข้อมูล"
+LoadText.TextColor3 = Color3.fromRGB(255, 255, 255)
+LoadText.TextSize = 22
+LoadText.Font = Enum.Font.GothamBold
+LoadText.Parent = LoadFrame
+
+print("[Syntax Hub] แสดงหน้าจอโหลดข้อมูลสำเร็จ")
+
+-- ============================================================
+-- เริ่มโค้ดหลัก Syntax Hub
 -- ============================================================
 
-local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 local TweenService = game:GetService("TweenService")
@@ -53,8 +84,6 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local PathfindingService = game:GetService("PathfindingService")
 local VirtualUser = game:GetService("VirtualUser")
 local Camera = Workspace.CurrentCamera
-local LP = Players.LocalPlayer
-local GUIParent = (gethui and gethui()) or game:GetService("CoreGui")
 local LOGO_ID = "rbxassetid://75739677299719"
 
 local _version = "1.6.66"
@@ -114,6 +143,12 @@ task.spawn(function()
             end
         end
     end
+    
+    -- ลบหน้าจอโหลดออกเมื่อระบบหลักโหลดเสร็จ
+    pcall(function()
+        LoadGui:Destroy()
+    end)
+    print("[Syntax Hub] โหลดหน้าต่างหลักสำเร็จและปิดหน้าจอโหลดแล้ว")
 end)
 
 pcall(function() Window:SetToggleButtonVisible(false) end)
