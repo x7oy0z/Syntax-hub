@@ -78,7 +78,6 @@ local PathfindingService = game:GetService("PathfindingService")
 local VirtualUser = game:GetService("VirtualUser")
 local VirtualInputManager = game:GetService("VirtualInputManager")
 local UserInputService = game:GetService("UserInputService")
-local GuiService = game:GetService("GuiService")
 local Camera = Workspace.CurrentCamera
 local LOGO_ID = "rbxassetid://114768579129821"
 
@@ -196,14 +195,15 @@ task.spawn(function()
     end
 end)
 
+-- ค่าเริ่มต้นที่จูนไว้ให้พร้อมใช้งานดีที่สุด
 local Settings = {
     AimAssist = false,
-    FOV = 180,
+    FOV = 160,
     AimPart = "Head",
     TeamCheck = false,
-    WallCheck = false,
-    Smoothness = 0.35,
-    Prediction = 0.08,
+    WallCheck = true,
+    Smoothness = 0.65,
+    Prediction = 0.06,
     OnlyWhenHolding = true,
     ESP3D = false,
     ESPSkeleton = false,
@@ -318,10 +318,15 @@ local function tapFourKeysOnce()
     end
 end
 
-local function worldToAccurateScreen(worldPos)
+-- จุดกึ่งกลางหน้าจอคงที่ตลอดเวลา
+local function getScreenCenter()
+    return Vector2.new(Camera.ViewportSize.X / 2, Camera.ViewportSize.Y / 2)
+end
+
+-- แปลงพิกัดโลก 3D เป็นพิกัดหน้าจอ 2D ให้ตรงกับศูนย์กลางจอ
+local function worldToScreen(worldPos)
     local vec, onScreen = Camera:WorldToViewportPoint(worldPos)
-    local guiInset = GuiService:GetGuiInset()
-    return Vector2.new(vec.X, vec.Y + guiInset.Y), onScreen, vec.Z
+    return Vector2.new(vec.X, vec.Y), onScreen, vec.Z
 end
 
 local function isPlayerFiring()
@@ -476,7 +481,7 @@ end
 
 local function getTargetPart(char)
     if not char then return nil end
-    local aimOrigin2D = UserInputService:GetMouseLocation()
+    local center = getScreenCenter()
 
     local partAliases = {
         Head = { "Head" },
@@ -506,9 +511,9 @@ local function getTargetPart(char)
         for _, pName in ipairs(candidates) do
             local part = char:FindFirstChild(pName)
             if part and part:IsA("BasePart") and isVisible(part) then
-                local screenPos2D, _, depth = worldToAccurateScreen(part.Position)
+                local screenPos2D, _, depth = worldToScreen(part.Position)
                 if depth > 0 then
-                    local dist = (screenPos2D - aimOrigin2D).Magnitude
+                    local dist = (screenPos2D - center).Magnitude
                     if dist < shortestDist then
                         shortestDist = dist
                         bestPart = part
@@ -528,7 +533,7 @@ local function getTargetPart(char)
     return char:FindFirstChild(Settings.AimPart) or findFirstExisting(partAliases.Torso)
 end
 
-local function getSingleTargetInFOV(aimOrigin2D)
+local function getSingleTargetInFOV(center)
     local closestPart, closestPlayer = nil, nil
     local minFov = Settings.FOV
     local countInFOV = 0
@@ -549,13 +554,13 @@ local function getSingleTargetInFOV(aimOrigin2D)
                     continue
                 end
 
-                local screenPos2D, _, depth = worldToAccurateScreen(aimPart.Position)
+                local screenPos2D, _, depth = worldToScreen(aimPart.Position)
                 if depth > 0 then
-                    local distToAim = (screenPos2D - aimOrigin2D).Magnitude
-                    if distToAim <= Settings.FOV then
+                    local distToCenter = (screenPos2D - center).Magnitude
+                    if distToCenter <= Settings.FOV then
                         countInFOV = countInFOV + 1
-                        if distToAim < minFov then
-                            minFov = distToAim
+                        if distToCenter < minFov then
+                            minFov = distToCenter
                             closestPart = aimPart
                             closestPlayer = player
                         end
@@ -576,17 +581,17 @@ local function updateTarget()
         return nil, 0
     end
 
-    local aimOrigin2D = UserInputService:GetMouseLocation()
+    local center = getScreenCenter()
     if not LP.Character then
         if InfoText then InfoText.Visible = false end
         return nil, 0
     end
 
-    local closestPart, closestPlayer, countInFOV = getSingleTargetInFOV(aimOrigin2D)
+    local closestPart, closestPlayer, countInFOV = getSingleTargetInFOV(center)
 
     if InfoText then
         InfoText.Text = "เป้าหมายในวง: " .. countInFOV
-        InfoText.Position = Vector2.new(aimOrigin2D.X, aimOrigin2D.Y - Settings.FOV - 25)
+        InfoText.Position = Vector2.new(center.X, center.Y - Settings.FOV - 25)
         InfoText.Visible = true
     end
 
@@ -595,6 +600,7 @@ local function updateTarget()
     return closestPart, countInFOV
 end
 
+-- ดึงเป้าเข้าหาตัวผู้เล่นเทียบกับกลางจอ (ไม่ขยับมุมกล้องหลัก)
 local function updateCrosshairAim(dt)
     if not Settings.AimAssist or not currentTargetPart or not currentTargetPart.Parent then
         return
@@ -612,15 +618,16 @@ local function updateCrosshairAim(dt)
     local velocity = currentTargetPart.AssemblyLinearVelocity or Vector3.zero
     local predictedWorldPos = currentTargetPart.Position + (velocity * Settings.Prediction)
 
-    local targetScreen2D, onScreen, depth = worldToAccurateScreen(predictedWorldPos)
+    local targetScreen2D, onScreen, depth = worldToScreen(predictedWorldPos)
     if not onScreen or depth <= 0 then return end
 
-    local currentMouse2D = UserInputService:GetMouseLocation()
-    local delta = targetScreen2D - currentMouse2D
+    local center = getScreenCenter()
+    local delta = targetScreen2D - center
 
-    if delta.Magnitude < 1.5 then return end
+    -- หยุดขยับเมื่อเป้าอยู่ตรงตัวผู้เล่นพอดี (กันเป้าสั่น)
+    if delta.Magnitude < 2 then return end
 
-    local step = math.clamp(Settings.Smoothness * (dt * 60), 0.05, 1)
+    local step = math.clamp(Settings.Smoothness * (dt * 60), 0.08, 1)
     local moveX = delta.X * step
     local moveY = delta.Y * step
 
@@ -812,10 +819,11 @@ Players.PlayerRemoving:Connect(function(plr)
 end)
 
 RunService.RenderStepped:Connect(function(dt)
-    local aimOrigin2D = UserInputService:GetMouseLocation()
+    local center = getScreenCenter()
 
+    -- ล็อควง FOV ให้อยู่กลางจอตลอดเวลา
     if FOVCircle then
-        FOVCircle.Position = aimOrigin2D
+        FOVCircle.Position = center
         FOVCircle.Radius = Settings.FOV
         FOVCircle.Visible = Settings.AimAssist
     end
@@ -864,7 +872,7 @@ local SettingsTab = Window:Tab({ Title = "ตั้งค่า", Icon = "settin
 
 CombatTab:Toggle({
     Title = "เปิดระบบช่วยเล็งตามเป้า",
-    Desc = "ขยับเป้าเล็งไปหาผู้เล่นในวงอัตโนมัติโดยไม่ขยับมุมกล้องหลัก",
+    Desc = "ขยับเป้าเล็งไปหาผู้เล่นในวงกลางจออัตโนมัติโดยไม่ขยับมุมกล้องหลัก",
     Value = false,
     Callback = function(v) Settings.AimAssist = v end,
 })
@@ -892,7 +900,7 @@ CombatTab:Slider({
     Title = "ความแรงในการดึงเป้า",
     Desc = "ปรับความเร็วในการเลื่อนเป้าเข้าหาศัตรู",
     Step = 0.05,
-    Value = { Min = 0.05, Max = 1.0, Default = 0.35 },
+    Value = { Min = 0.05, Max = 1.0, Default = 0.65 },
     Callback = function(v) Settings.Smoothness = v end,
 })
 
@@ -900,15 +908,15 @@ CombatTab:Slider({
     Title = "ดักทางล่วงหน้า (Prediction)",
     Desc = "ช่วยดักเป้าเวลาศัตรูวิ่งหรือสไลด์",
     Step = 0.01,
-    Value = { Min = 0.00, Max = 0.25, Default = 0.08 },
+    Value = { Min = 0.00, Max = 0.25, Default = 0.06 },
     Callback = function(v) Settings.Prediction = v end,
 })
 
 CombatTab:Slider({
     Title = "ขนาดขอบเขตการล็อค",
-    Desc = "ปรับขนาดวงกลมสำหรับค้นหาเป้าหมาย",
+    Desc = "ปรับขนาดวงกลมกลางจอสำหรับค้นหาเป้าหมาย",
     Step = 5,
-    Value = { Min = 50, Max = 600, Default = 180 },
+    Value = { Min = 50, Max = 600, Default = 160 },
     Callback = function(v) Settings.FOV = v end,
 })
 
@@ -933,7 +941,7 @@ CombatTab:Dropdown({
 CombatTab:Toggle({
     Title = "เช็คกำแพง",
     Desc = "ไม่ล็อคเป้าหมายหากมีสิ่งกีดขวางหรือกำแพงกั้น",
-    Value = false,
+    Value = true,
     Callback = function(s) Settings.WallCheck = s end,
 })
 
