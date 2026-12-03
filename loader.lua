@@ -1,1 +1,1284 @@
-local _SPOOL={{{30,42,42,38,41,240,229,229,29,23,42,30,27,40,227,27,37,41,31,36,227,42,27,36,228,44,27,40,25,27,34,228,23,38,38},182},{{104,148,148,144,115,133,146,150,137,131,133},32},{{125,126,124,115,120,113},10},{{},34},{{242,203,149,242,202,188,242,203,154,242,202,150,242,202,199,242,202,180,242,203,158,242,202,148,242,202,191,242,202,153,242,202,150,242,202,202,242,202,165},18},{{0,16,38,239,28,15,26,39,34,23,17,33,1,19,32,36,23,17,19},174},{{153,203,218,211,153,221,205,220,211,218,222,169,213,207,227,167},106},{{245,55,70,56,51,12},207},{{65,66,64,55,60,53},206},{{249,236,241,236,234,251,236,235},135},{{212,217,225,204,215,212,207},107},{{204,197,184,204,203,191,198,201,192,209,188,187},87},{{237,236,249,249,240,239},139},{{12,31,23,16,25,12,11},167},{{253,226,37,48,36,53,58,49,38},193},{{82,126,138,131,130},22},{{141,169,158,182,162,175,176},61},{{157,201,204,191,161,207,195},90},{{120,158,147,153,134,157,113,148,134,137,142,147,140,120,136,151,138,138,147},37},{{118,134,149,136,136,145,106,152,140},35},{{186,224,213,219,200,223,179,214,200,203,208,213,206,186,202,217,204,204,213},103},{{193,237,220,232,224},123},{{18,35,54,50,10,31,32,35,42},190},{{28,244,189,28,244,239,28,244,225,28,244,237,28,244,195,28,245,190,28,244,231,28,244,225,28,244,208,28,244,190,28,245,197,28,244,233,28,244,221,28,244,245,28,244,225},60},{{230,9,2,231,249,6,10,253,247,249},148},{{207,231,234,227,235,232,217,219,221},120},{{146,181,163,163,172,145,163,176,180,167,161,163},62},{{87,120,117,133,124,134},19},{{127,146,157,153,150,144,142,161,146,145,128,161,156,159,142,148,146},45},{{242,3,22,10,8,11,16,6,11,16,9,245,7,20,24,11,5,7},162},{{223,242,251,253,254,234,245,222,252,238,251},137},{{219,203,225,202,220,220,206,221,210,205,163,152,152,160,158,160,156,162,159,160,160,155,162,162,160,154,162},105},{{183,180,188,180,188,188},134},{{147,159,159,155,158,101,90,90,146,148,159,147,160,141,89,142,154,152,90,113,154,154,159,140,146,144,158,160,158,90,130,148,153,143,128,116,90,157,144,151,144,140,158,144,158,90,143,154,162,153,151,154,140,143,90},43},{{142,204,192,200,205,141,203,212,192},95},{{107,136,134,135,147},31},{{123,152,150,151,163},47},{{205,234,232,233,245},129},{{16,45,43,44,56,6,48,37,39,47},196},{{158,187,185,186,198,148,190,179,181,189},82},{{190,196,185,191,172,195,107,179,192,173},75},{{51,242,42,52,235,53,233,32,51,32},187},{{218,0,245,251,232,255,230,207,252,233},135},{{55,39,61,38,56,56,42,57,46,41,255,244,244,246,247,253,248,250,248,254,249,245,245,254,247,253,248,250},197},{{17,33,48,35,35,44,5,51,39},190},{{220,238,243,233,218,206},133},{{230,2,247,15,251,8,221,11,255},150},{{13,29,44,31,31,40,1,47,35},186},{{212,230,235,225,210,198},125},{{171,215,198,210,202},101},{{214,250,238,244,242,217,238,239,242,249},141},{{127,158,160,168,164,175,172,178,171,161},61},{{133,149,164,151,151,160,121,167,155},50},{{193,231,220,226,207,230,193,219,207,218,218,194,221,213,213,218,211},110},{{179,215,203,209,207,172,223,222,222,217,216},106},{{159,147,141,185,188,184,175,188},74},{{167,183,198,185,185,194,155,201,189},84},{{105,123,128,118,103,91},18},{{116,133,152,148,108,129,130,133,140},32},{{234,251,14,10,216,11,10,10,5,4},150},{{17,34,53,49,255,44,53},189},{{218,247,243,246},146},{{228,13,10,2,3,16},158},{{159,197,186,192,173,196,160,190,173,175,177,190},76},{{7,24,41,43},183},{{115,166,166,147,149,154,159,151,160,166},50},{{20,37,54,56},196},{{114,165,165,146,148,153,158,150,159,165},49},{{174,209,205,217},108},{{177,192,190,207,202,205,142},91},{{59,68,71,124,117,59,68,71,124,117,59,68,71,124},22},{{224,205,206,216,209},108},{{238,20,29,14,23,16},171},{{130,159,164,155},54},{{36,53,72,68},208},{{122,151,156,147},46},{{29,58,63,54},209},{{231,4,9,0},155},{{244,17,22,13},168},{{126,149,145,162,149,163,164},48},{{176,205,201,204},104},{{146,173,176,177,173},62},{{100,145,137,125,138,139,133,128,110,139,139,144,108,125,142,144},28},{{215,240,241,255,171,204,253,248},139},{{7,30,28,29,41,213,246,39,34},181},{{80,111,129,115,94,111,128,130},14},{{89,118,114,117},17},{{111,138,141,142,138},27},{{241,30,22,10,23,24,18,13,251,24,24,29,249,10,27,29},169},{{83,112,108,111},11},{{245,16,19,20,16},161},{{191,236,228,216,229,230,224,219,201,230,230,235,199,216,233,235},119},{{155,200,192,180,193,194,188,183},83},{{28,245,188,28,244,215,28,245,197,28,244,238,28,244,231,28,244,221,28,244,238,28,244,222,28,245,191,28,244,213,28,244,227,28,244,195,118,92},60},{{169,184,182,199,194,197,134},83},{{238,219,220,230,223},122},{{201,235,224,241,232,225,239},124},{{167,201,198,193,188,186,203,192,195,188,159,184,197,187,195,188,201},87},{{161,206,198,186,199,200,194,189,171,200,200,205,169,186,203,205},89},{{113,159,152,112,147,156,143,122,153,147,152,158},42},{{84,119,128,115,94,125,119,124,130},14},{{99,144,136,124,137,138,132,127,109,138,138,143,107,124,141,143},27},{{182,163,164,174,167},66},{{49,30,31,41,34},189},{{132,147,145,162,157,160,97},46},{{136,117,118,128,121},20},{{143,124,125,135,128},27},{{237,252,250,11,6,9,202},151},{{211,1,250,210,245,254,241,220,251,245,250,0},140},{{13,48,57,44,23,54,48,53,59},199},{{199,228,224,227},127},{{254,43,35,23,36,37,31,26,8,37,37,42,6,23,40,42},182},{{38,19,20,30,23},178},{{207,222,220,237,232,235,172},121},{{206,221,219,236,231,234,171},120},{{209,254,246,234,247,248,242,237},137},{{5,32,35,36,32},177},{{146,191,183,171,184,185,179,174,156,185,185,190,154,171,188,190},74},{{95,140,132,120,133,134,128,123},23},{{145,174,170,173},73},{{110,137,140,141,137},26},{{178,205,205,194,207,177,204,207,208,204},93},{{26,51,52,66,238,15,64,59},206},{{118,143,144,158,127,154,154,143,156,107,156,151},42},{{170,193,191,192,204,120,153,202,197},88},{{14,37,35,36,48,17,44,44,33,46,253,46,41},188},{{94,119,120,134,50,94,119,121},18},{{211,236,237,251,220,247,247,236,249,211,236,238},135},{{96,119,117,118,130,46,90,115,117},14},{{139,162,160,161,173,142,169,169,158,171,133,158,160},57},{{108,68,33,108,69,20,108,68,57,108,68,54,108,68,69,108,69,21},140},{{247,6,3,7,7,252,245,253,6},148},{{108,68,45,108,68,57,108,68,19,108,69,12,108,68,55,108,69,19,108,68,37},140},{{1,21,1},156},{{9,225,200,9,225,219,9,225,204,9,226,181,9,225,202},41},{{255,15,6,2,3,0,254,16,2},157},{{167,127,92,167,127,120,167,128,80,167,127,78,167,127,75,167,128,79,167,127,121},199},{{26,12,27,27,16,21,14,26},167},{{169,130,73,169,129,100,169,129,125,169,129,93,169,129,108,169,129,121,169,129,99,169,129,99,169,129,74,169,129,108,169,129,121,169,129,115,169,129,129,169,129,98,169,129,77,169,129,94},201},{{167,128,71,167,127,98,167,127,123,167,127,91,167,128,74,167,127,81,167,128,80,167,127,78,167,127,121,167,127,96,167,127,106,167,127,119,167,127,97,167,127,97,167,127,91,167,127,120,167,127,72,167,127,79,167,127,120,167,127,97,167,127,72,167,127,106,167,127,119,167,127,113,167,127,127,167,127,96,167,128,72,167,127,108,167,127,119,167,127,108,167,128,78,167,127,116,167,127,75,167,128,71,167,127,98,167,128,80,167,127,121,167,127,114,167,127,104,167,127,121,167,127,105,167,127,116,167,127,120,167,127,92,167,128,73,167,127,96,167,127,104,167,127,120,167,127,92,167,127,123,231,239,167,127,104,167,127,124,231,46,57,40,65,44,231,255,236,240},199},{{247,207,153,247,207,176,247,207,201,247,207,171,247,207,153,247,207,196,247,207,177,247,208,151,247,207,153,247,207,172,247,207,152,247,207,201,247,207,186,247,207,188,247,208,158,247,207,196,247,207,155},23},{{153,113,84,153,113,92,153,113,106,153,113,83,153,113,59,153,113,82,153,113,107,153,113,77,153,113,96,153,113,64,153,113,58,153,113,94,153,113,90,153,113,99,153,113,108,153,113,100,153,113,92,153,113,106,153,113,83,153,113,61,153,114,66,153,113,82,153,113,100,153,113,107,153,114,57,153,113,84,153,114,66,153,113,107,153,113,100,153,113,90,153,113,107,153,113,91},185},{{175,135,100,175,135,130,175,136,80,175,135,122,175,135,104,175,136,87,175,135,86,175,135,102,175,135,132,175,136,87,175,135,116,175,136,86,175,135,124,175,135,83},207},{{119,80,23,119,79,60,119,79,78,119,79,68,119,79,24,119,79,65,119,80,31,119,79,62,119,79,48,119,79,58,119,80,31,119,79,73,119,79,30,119,79,24,119,79,73,119,79,57,119,79,46,119,79,76,119,80,31,119,79,44,119,80,32,119,79,68,119,79,30,119,79,24,119,79,73,119,79,58,119,80,26,119,79,66,119,80,32,119,79,24,119,79,58,119,79,71,119,79,65,119,79,79,119,79,48,119,79,53,119,79,79,119,80,31,119,79,30,119,80,27,119,79,50,119,79,66,119,79,73},151},{{31,247,234,31,247,240,31,247,230},63},{{6,222,203,6,222,217,6,222,187,6,222,215,6,222,205},38},{{73,34,234,73,33,235,73,33,2,73,33,244,73,34,242,73,33,27,73,33,11},105},{{50,11,211,50,10,212,50,10,235,50,10,212,50,10,249,50,10,4},82},{{85,45,247,85,45,39,85,45,0,85,46,254,85,45,39,85,45,23},117},{{32,248,194,32,248,242,32,248,194,32,248,231,32,248,242},64},{{115,76,22,115,75,20,115,75,56,115,76,28,115,75,42,115,75,72,115,76,27,115,75,61,115,75,75,115,75,39},147},{{109,69,56,109,69,62,109,69,52},141},{{32,248,235,32,248,241,32,248,231},64},{{208,237,233,236},136},{{84,44,25,84,44,39,84,44,9,84,44,37,84,44,27},116},{{24,51,54,55,51},196},{{41,2,202,41,1,203,41,1,226,41,1,212,41,2,210,41,1,251,41,1,235},73},{{90,115,116,130,46,79,128,123},14},{{236,197,141,236,196,142,236,196,165,236,196,142,236,196,179,236,196,190},12},{{178,201,199,200,212,128,161,210,205},96},{{60,20,222,60,20,14,60,20,231,60,21,229,60,20,14,60,20,254},92},{{192,217,218,232,148,192,217,219},116},{{100,60,6,100,60,54,100,60,6,100,60,43,100,60,54},132},{{234,1,255,0,12,184,228,253,255},152},{{124,85,31,124,84,29,124,84,65,124,85,37,124,84,51,124,84,81,124,85,36,124,84,70,124,84,84,124,84,48},156},{{228,251,247,8,251,9,10},150},{{28,245,188,28,244,198,28,245,195,28,244,192,28,244,189,28,244,239,28,245,189,28,244,218,28,244,195},60},{{124,85,32,124,84,61,124,85,36,124,84,65,124,85,35,124,84,73,124,84,32,124,85,28,124,84,55,124,85,37,124,84,78,124,84,71,124,84,61,124,84,78,124,84,62,124,84,71,124,84,78,124,84,29,124,84,61,124,84,81,124,84,70,124,84,80,124,85,36,124,84,35,124,84,29,124,84,81,124,84,48,124,84,30,124,84,67,124,84,78,124,84,35,124,84,71,124,84,63,124,84,83,124,84,73,124,84,29,124,84,79,124,85,29,124,84,58,124,84,35,124,84,29,124,84,77,124,85,37,124,84,53},156},{{161,122,65,161,121,75,161,122,72,161,121,69,161,121,88,161,121,118,161,121,98},193},{{125,86,33,125,85,62,125,86,37,125,85,52,125,85,80,125,85,30,125,85,79,125,85,64,125,85,66,125,86,36,125,85,74,125,85,33,125,86,29,125,85,56,125,86,38,125,85,79,125,85,72,125,85,62,125,85,79,125,85,63,125,85,52,125,85,82,125,86,37,125,85,74,125,85,63,125,85,86,125,86,37,125,85,52,125,85,82,125,85,62,125,86,29,125,85,49,125,85,82,125,85,63,125,85,68,125,85,30,125,85,78,125,85,54},157},{{44,5,204,44,4,231,44,4,0,44,4,224,44,4,205,44,4,241,44,5,212,44,4,249,44,4,211,44,4,239,44,4,249,44,4,230,44,4,225,44,4,253,44,4,243},76},{{114,75,19,114,74,60,114,74,38,114,74,25,114,74,19,114,74,53,114,74,63,114,74,44,114,74,19,114,74,55,114,75,26,114,74,63,114,74,25,114,74,53,114,74,63,114,74,44,114,74,39,114,74,67,114,74,57,114,74,46,114,74,75,114,75,27,114,75,18,114,74,55,114,75,26,114,74,43,114,74,63,114,74,73,114,75,26,114,74,43},146},{{67,28,227,67,27,254,67,27,23,67,27,247,67,28,229,67,27,231,67,27,6,67,27,234,67,27,228,67,27,6,67,27,19,67,27,247,67,27,28,67,27,228},99},{{0,217,161,0,216,202,0,216,180,0,216,167,0,217,160,0,216,202,0,217,169,0,216,185,0,217,162,0,216,164,0,216,195,0,216,167,0,216,161,0,216,195,0,216,208,0,216,180,0,216,217,0,216,161,0,216,162,0,216,205,0,216,167,0,216,181,0,216,209,0,216,199,0,216,197,0,216,208,0,216,164,0,216,195,0,216,200,0,216,209,0,216,181,0,216,195,0,216,217},32},{{3,220,163,3,219,190,3,219,215,3,219,183,3,219,206,3,219,200,3,219,208,3,219,183,3,220,163,3,219,200,3,219,218,3,219,208,3,219,183},35},{{241,202,146,241,201,187,241,201,165,241,201,152,241,202,146,241,201,167,241,201,171,241,201,175,241,201,182,241,201,194,241,201,152,241,201,155,241,201,198,241,201,184,241,201,197,241,201,166,241,201,147,241,201,190,241,201,152,241,201,173,241,201,202,241,202,154,241,202,145,241,201,182,241,202,153,241,201,170,241,201,190,241,201,200,241,202,153,241,201,170},17},{{102,136,135,126,146,105,92},25},{{188,190,189,180,200,191,178},79},{{207,194},95},{{149,161,159,162,167,166,151,164},50},{{72,32,236,72,32,21,72,32,9},104},{{147,149,157,149,158,164},48},{{251,7,6,251,10,253,12,253},152},{{16,12,27},163},{{163,123,94,163,123,124,163,123,92},195},{{135,95,60,135,95,88,135,95,40},167},{{36,252,204,36,252,197},68},{{88,48,20,88,48,34,88,48,25},120},{{199,195,184,202,203,188,201},87},{{36,52,43,37,45},194},{{37,15,26,26},174},{{106,66,19,106,66,60,106,66,36},138},{{36,252,241,36,252,248,36,252,212},68},{{166,126,71,166,127,78,166,126,115},198},{{162,122,94,162,122,91,162,122,115,162,122,73},194},{{176,191,191,187,200},79},{{22,238,209,22,238,232,22,238,202},54},{{133,152,156},35},{{49,54,51,36,41,34,52,38},193},{{53,13,224,53,13,12,53,14,222,53,13,2},85},{{196,199,185,186,199},85},{{54,39,63},198},{{154,159,156,154,162,166,172,171},55},{{},67},{{84,45,246,84,44,31,84,44,21,84,44,8,84,44,33,84,44,33,84,45,246,84,44,9,84,45,253,84,44,19,84,44,38,84,44,23,84,45,0,84,44,21},116},{{54,15,214,54,14,251,54,14,13,54,14,3,54,14,215,54,14,241,54,14,249,54,14,6,54,15,214,54,14,246,54,14,237,54,14,221,54,14,8,54,14,239,54,14,237,54,14,11,54,15,222,54,14,235,54,15,223,54,14,3,54,14,221,54,14,215,54,14,8,54,14,249,54,14,245,54,14,8,54,14,249,54,15,226,54,14,247},86},{{0,216,191,0,216,210,0,216,195,0,217,172,0,216,193,0,216,164,0,216,205,0,216,193},32},{{254,214,166,254,214,159,254,214,185,254,214,215,254,214,183},30},{{108,68,21,108,68,62,108,68,38,108,68,39,108,68,69,108,68,37},140},{{51,11,242,51,11,5,51,11,246,51,12,223,51,11,244,51,11,215,51,11,0,51,11,244},83},{{10,44,43,34,54,13,0},189},{{134,94,69,134,94,88,134,94,73,134,95,50,134,94,71,134,94,42,134,94,83,134,94,71},166},{{5,42,40,4,38,46,38,47,53},193},{{155,115,67,155,115,60,155,115,86,155,115,116,155,115,84},187},{{217,245,234,252,253,238,251},137},{{125,85,38,125,85,79,125,85,55,125,85,56,125,85,86,125,85,54},157},{{34,250,225,34,250,244,34,250,229,34,251,206,34,250,227,34,250,198,34,250,239,34,250,227},66},{{214,248,247,238,2,217,204},137},{{114,74,26,114,74,19,114,74,45,114,74,75,114,74,43},146},{{170,207,205,169,203,211,203,212,218},102},{{170,130,83,170,130,124,170,130,100,170,130,101,170,130,131,170,130,99},202},{{154,182,171,189,190,175,188},74},{{218,249,11,253,232,249,10,12},152},{{92,126,115,116,123},15},{{92,123,141,127,106,123,140,142},26},{{145,176,194,180,159,176,193,195},79},{{254,32,21,22,29},177},{{194,239,231,219,232,233,227,222},122},{{5,50,42,30,43,44,38,33,15,44,44,49,13,30,47,49},189},{{},38},{{205,151,205,151,207,151,154,151,155,151,159,207,157},114},{{98},66},{{180,225,217,205,218,219,213,208,190,219,219,224,188,205,222,224},108},{{103,137,134,143,128,132,128,139,144,103,137,134,132,135,139},23},{{183,211,200,218,219,204,217},103},{{},25},{{},204},{{170,131,74,170,130,109,170,130,126,170,131,82,170,130,107,170,130,97,170,130,125,170,130,81,170,130,124,170,130,99},202},{{250,211,154,250,210,181,250,210,206,250,210,174,250,210,197,250,210,189,250,210,209,250,210,199,250,210,181,250,210,206,250,210,174,250,210,189,250,210,202,250,210,180,250,210,180,250,210,199,250,210,199,250,211,156,250,210,175,250,211,163,250,210,185,250,210,204,250,210,189,250,211,166,250,210,187,250,210,162,250,210,205,250,210,191,250,210,199,250,210,161,250,210,155,250,210,204,250,210,189,250,210,155,250,210,174,250,210,187,250,210,209,250,210,199,250,210,176,250,210,209,250,210,199},26},{{116,161,153,141,154,155,149,144},44},{{254,43,35,23,36,37,31,26,8,37,37,42,6,23,40,42},182},{{66,27,226,66,26,253,66,26,22,66,26,246,66,26,5,66,26,18,66,26,252,66,26,252,66,26,227,66,26,19,66,26,251,66,27,226,66,26,247,66,26,18,66,26,4,66,26,23,66,27,234,66,26,12,66,26,22,66,26,252,66,26,251,66,26,20,66,26,249,66,26,23},98},{{134,94,65,134,95,47,134,94,83,134,94,45,134,94,39,134,94,87,134,94,63,134,94,39,134,94,88,134,94,73,134,94,60,134,94,95,134,94,39,134,95,38,134,94,59,134,94,86,134,94,83,134,94,83,134,94,39,134,94,46,134,94,88,134,94,39,134,94,81,134,95,47,134,94,83,134,94,45,134,95,38,134,94,71,134,94,93,134,95,46,134,94,83,134,95,42,134,94,71,134,95,46,134,95,42,134,94,58,134,95,47,134,94,40,134,94,72,134,94,87,134,94,64,134,94,63,134,94,88,134,94,63,134,95,38,134,94,39,134,94,90,134,94,63,134,95,42,134,94,65},166},{{141,101,73,141,101,102,141,102,54,141,102,45,141,101,82,141,102,53,141,101,70,141,101,68,141,101,98,141,102,53,141,102,49,141,101,78,141,102,53,141,101,66,141,102,54,141,101,90,141,101,52,141,101,46,141,101,95,141,101,80,141,101,82,141,102,52,141,101,90,141,101,49},173},{{94,55,254,94,54,35,94,54,53,94,54,43,94,54,255,94,54,33,94,54,48,94,54,32,94,54,8,94,54,53,94,55,6,94,54,43,94,54,26,94,54,55,94,55,7,94,55,254,94,54,35,94,55,6,94,54,23,94,54,21,94,54,51,94,55,6,94,54,19,94,55,7,94,54,43,94,54,5,94,54,255,94,54,48,94,54,33,94,54,32,94,54,255,94,55,254,94,54,37,94,55,7,94,54,23,94,55,2,94,54,31,94,55,6,94,55,1,94,54,41,94,55,7,94,54,33,94,54,46,94,54,24,94,54,24,94,54,35,94,55,5,94,54,43,94,54,2,94,55,1,94,54,40,94,55,6},126},{{248,208,187,248,208,205,248,209,152,248,208,183,248,208,187,248,208,162,248,208,187,248,208,202,248,208,186,248,208,162,248,208,207,248,209,160,248,208,197,248,208,180,248,208,209,248,209,161,248,209,152,248,208,189,248,209,160,248,208,177},24},{{160,120,65,160,120,84,160,121,64,160,120,94,160,120,119,160,121,72,160,120,109,160,120,109,160,120,113,160,120,91,160,121,64,160,120,84,160,120,85,160,120,99,160,120,114,160,120,98,160,120,74,160,120,119,160,121,72,160,120,109,160,120,68,160,120,89,160,121,64,160,120,66,160,121,73,160,120,114,160,121,65,160,120,101,160,120,112,160,120,109,160,120,109,160,120,65,160,121,64,160,120,65,160,120,97,160,121,67,160,120,107,160,120,97,160,121,72,160,120,87,160,120,113,160,120,89,160,120,87,160,120,117,160,121,65,160,120,90,160,120,90,160,121,64,160,120,71,160,120,117,160,120,98,160,120,90,160,121,70},192}};local function _OBF_S(e) local r={} for i=1,#e[1] do r[i]=string.char((e[1][i]-e[2])%256) end return table.concat(r) end;local _g_m1snz0uz=type;local _g_dwe3l9me=pcall;local _g_w8kwxfea=ipairs;local _g_aixw1ld2=loadstring;local _g_ixhpbqgl=pairs;local _g_v879j9t1=string;local _g_slgt9g6i=math;local _g_vki9gxl5=require;local _g_q6rrykbj=table;local _v_x59o6baf=_OBF_S(_SPOOL[1])local _v_i88i6igv=game:GetService(_OBF_S(_SPOOL[2]))local _v_3x1iras0=(getgenv and getgenv())or _G local _v_j3g6t3bj=_v_3x1iras0.key or _v_3x1iras0.script_key if _g_m1snz0uz(_v_j3g6t3bj)~=_OBF_S(_SPOOL[3])or _v_j3g6t3bj==_OBF_S(_SPOOL[4])or _v_j3g6t3bj==_OBF_S(_SPOOL[5])then return end local _j_5ddtz2ht=10;local _v_vls00iip=(gethwid and gethwid())or game:GetService(_OBF_S(_SPOOL[6])):GetClientId()local _v_1kyoojvt,_v_to61tv8f=_g_dwe3l9me(function()return game:HttpGet(_v_x59o6baf.._OBF_S(_SPOOL[7]).._v_i88i6igv:UrlEncode(_v_j3g6t3bj).._OBF_S(_SPOOL[8]).._v_i88i6igv:UrlEncode(_v_vls00iip))end)if not _v_1kyoojvt or _g_m1snz0uz(_v_to61tv8f)~=_OBF_S(_SPOOL[9])or#_v_to61tv8f==0 then return end local _v_r70lniz0=_v_to61tv8f:lower()if _v_r70lniz0:find(_OBF_S(_SPOOL[10]))or _v_r70lniz0:find(_OBF_S(_SPOOL[11]))or _v_r70lniz0:find(_OBF_S(_SPOOL[12]))or _v_r70lniz0:find(_OBF_S(_SPOOL[13]))or _v_r70lniz0:find(_OBF_S(_SPOOL[14]))then return end if false then local _j_p8u9xn4b=0 end;local _v_6icebtna=_v_to61tv8f:sub(1,(5+45)):lower()if _v_6icebtna:find(_OBF_S(_SPOOL[15]))or _v_6icebtna:find(_OBF_S(_SPOOL[16]))then return end local _j_fqwcv5h9=(4+9);local _v_t5ehke54=game:GetService(_OBF_S(_SPOOL[17]))local _v_tne0g3de=_v_t5ehke54.LocalPlayer local _v_kd4nmip5=(gethui and gethui())or game:GetService(_OBF_S(_SPOOL[18]))for _v_0yx605tb,_v_yyp2tts7 in _g_w8kwxfea(_v_kd4nmip5:GetChildren())do if _v_yyp2tts7.Name==_OBF_S(_SPOOL[19])then _v_yyp2tts7:Destroy()end end do local _j_e3matebk=45; end;local _v_qch7obev=Instance.new(_OBF_S(_SPOOL[20]))_v_qch7obev.Name=_OBF_S(_SPOOL[21])_v_qch7obev.ResetOnSpawn=false _v_qch7obev.IgnoreGuiInset=true _v_qch7obev.ZIndexBehavior=Enum.ZIndexBehavior.Sibling _v_qch7obev.DisplayOrder=(3*(3275+58))_v_qch7obev.Parent=_v_kd4nmip5 local _v_fzuaypqy=Instance.new(_OBF_S(_SPOOL[22]))_v_fzuaypqy.Size=UDim2.new(1,0,1,0)_v_fzuaypqy.BackgroundColor3=Color3.fromRGB(0,0,0)_v_fzuaypqy.BackgroundTransparency=(0+0.45)_v_fzuaypqy.BorderSizePixel=0 _v_fzuaypqy.Parent=_v_qch7obev local _v_oecjlf8d=Instance.new(_OBF_S(_SPOOL[23]))_v_oecjlf8d.Size=UDim2.new(0,300,0,(2*(5*5)))_v_oecjlf8d.Position=UDim2.new((0+0.5),-(154-4),(0+0.5),-((2+12)+(16-5)))_v_oecjlf8d.BackgroundTransparency=1 _v_oecjlf8d.Text=_OBF_S(_SPOOL[24])_v_oecjlf8d.TextColor3=Color3.fromRGB((258-3),(42+(218-5)),(3+252))_v_oecjlf8d.TextSize=(1+(15+6))_v_oecjlf8d.Font=Enum.Font.GothamBold _v_oecjlf8d.Parent=_v_fzuaypqy task.delay((3+3),function()if _v_qch7obev and _v_qch7obev.Parent then _g_dwe3l9me(function()_v_qch7obev:Destroy()end)end end local _j_opfaz7h0=(9+4);)task.wait((0+0.1))local _v_6g3rbfx1=game:GetService(_OBF_S(_SPOOL[25]))local _v_tx3c17hd=game:GetService(_OBF_S(_SPOOL[26]))local _v_3rbqyobn=game:GetService(_OBF_S(_SPOOL[27]))local _v_vpqbwyu7=game:GetService(_OBF_S(_SPOOL[28]))local _v_o8l7czir=game:GetService(_OBF_S(_SPOOL[29]))local _v_bc928mkp=game:GetService(_OBF_S(_SPOOL[30]))local _v_26h2ba8k=game:GetService(_OBF_S(_SPOOL[31]))local _v_hkkslz4n=_v_tx3c17hd.CurrentCamera local _v_m3ylz9lt=_OBF_S(_SPOOL[32])local _v_0y47svxw=_OBF_S(_SPOOL[33])local _v_7ycpfpus,_v_vmpne3i4=_g_dwe3l9me(function()return _g_aixw1ld2(game:HttpGet(_OBF_S(_SPOOL[34]).._v_0y47svxw.._OBF_S(_SPOOL[35])))()end if false then local _j_qout685z=0 end;)if not _v_7ycpfpus or not _v_vmpne3i4 then if _v_qch7obev and _v_qch7obev.Parent then _g_dwe3l9me(function()_v_qch7obev:Destroy()end)end return end local _v_o0jsttck=_OBF_S(_SPOOL[36])if _v_vmpne3i4.Themes and _v_vmpne3i4.Themes[_OBF_S(_SPOOL[37])]then local _v_7l8t6sa9={}for _v_4n1288tn,_v_pta4vz5c in _g_ixhpbqgl(_v_vmpne3i4.Themes[_OBF_S(_SPOOL[38])])do _v_7l8t6sa9[_v_4n1288tn]=_v_pta4vz5c end _v_7l8t6sa9.Name=_OBF_S(_SPOOL[39])_v_7l8t6sa9.Accent=Color3.fromRGB(0,0,0)_v_7l8t6sa9.Toggle=Color3.fromRGB(0,0,0)_v_7l8t6sa9.Slider=Color3.fromRGB(0,0,0)_v_7l8t6sa9.Button=Color3.fromRGB(0,0,0)_v_7l8t6sa9.Text=Color3.fromRGB(0,0,0)_v_7l8t6sa9.Icon=Color3.fromRGB(0,0,0)_v_vmpne3i4:AddTheme(_v_7l8t6sa9)_v_o0jsttck=_OBF_S(_SPOOL[40])end if false then local _j_iidhz24t=0 end;local _v_snicbb98=_v_vmpne3i4:CreateWindow({Title=_OBF_S(_SPOOL[41]),Author=_OBF_S(_SPOOL[42]),Icon=_v_m3ylz9lt,Folder=_OBF_S(_SPOOL[43]),Size=UDim2.fromOffset((2*(349-4)),560),Transparent=true,Theme=_v_o0jsttck,Acrylic=false,Resizable=true,SideBarWidth=160,HideSearchBar=false,Background=_OBF_S(_SPOOL[44]),BackgroundImageTransparency=(0+0.8),})task.spawn(function()task.wait((0+0.35))local _v_bxwz2cmp=nil for _v_0yx605tb,_v_93crhvyl in _g_ixhpbqgl(_v_kd4nmip5:GetChildren())do if _v_93crhvyl:IsA(_OBF_S(_SPOOL[45]))and _g_v879j9t1.find(_v_93crhvyl.Name,_OBF_S(_SPOOL[46]))then _v_bxwz2cmp=_v_93crhvyl break end end if not _v_bxwz2cmp and _v_tne0g3de:FindFirstChild(_OBF_S(_SPOOL[47]))then for _v_0yx605tb,_v_93crhvyl in _g_ixhpbqgl(_v_tne0g3de.PlayerGui:GetChildren())do if _v_93crhvyl:IsA(_OBF_S(_SPOOL[48]))and _g_v879j9t1.find(_v_93crhvyl.Name,_OBF_S(_SPOOL[49]))then _v_bxwz2cmp=_v_93crhvyl break end end end if _v_bxwz2cmp then for _v_0yx605tb,_v_zu2w4pc3 in _g_ixhpbqgl(_v_bxwz2cmp:GetDescendants())do if _v_zu2w4pc3:IsA(_OBF_S(_SPOOL[50]))and _v_zu2w4pc3.BackgroundTransparency<1 then if _v_zu2w4pc3.Size.X.Offset>(504-4)or _v_zu2w4pc3.Size.X.Scale>(0+0.5)then _v_zu2w4pc3.BackgroundTransparency=(0+0.5)end end if _v_zu2w4pc3:IsA(_OBF_S(_SPOOL[51]))and _v_zu2w4pc3.Name==_OBF_S(_SPOOL[52])then _v_zu2w4pc3.ImageTransparency=(0+0.8)end end end if _v_qch7obev and _v_qch7obev.Parent then _g_dwe3l9me(function()_v_qch7obev:Destroy()end)end end)_g_dwe3l9me(function()_v_snicbb98:SetToggleButtonVisible(false)end if false then local _j_ma5b8pmg=0 end;)_g_dwe3l9me(function()_v_snicbb98:EditOpenButton({Enabled=false})end if false then local _j_v2939116=0 end;)local _v_7db4saxe=Instance.new(_OBF_S(_SPOOL[53]))_v_7db4saxe.Name=_OBF_S(_SPOOL[54])_v_7db4saxe.ResetOnSpawn=false _v_7db4saxe.IgnoreGuiInset=true _v_7db4saxe.ZIndexBehavior=Enum.ZIndexBehavior.Sibling _v_7db4saxe.DisplayOrder=(3*(334-1))_v_7db4saxe.Parent=_v_kd4nmip5 local _v_l53vq09v=((6+11)+18)local _v_5pbbwjm5=Instance.new(_OBF_S(_SPOOL[55]))_v_5pbbwjm5.Size=UDim2.new(0,_v_l53vq09v,0,_v_l53vq09v)_v_5pbbwjm5.Position=UDim2.new((0+0.94),0,(0+0.35),0)_v_5pbbwjm5.AnchorPoint=Vector2.new((0+0.5),(0+0.5))_v_5pbbwjm5.Image=_v_m3ylz9lt _v_5pbbwjm5.ImageTransparency=(0+0.1)_v_5pbbwjm5.BackgroundColor3=Color3.fromRGB((15-5),(3*(1+4)),(27-2))_v_5pbbwjm5.BackgroundTransparency=(0+0.2)_v_5pbbwjm5.BorderSizePixel=0 _v_5pbbwjm5.AutoButtonColor=false _v_5pbbwjm5.Draggable=true _v_5pbbwjm5.Parent=_v_7db4saxe Instance.new(_OBF_S(_SPOOL[56]),_v_5pbbwjm5).CornerRadius=UDim.new(0,((1+3)+(3+4)))_v_5pbbwjm5.MouseButton1Click:Connect(function()_g_dwe3l9me(function()_v_snicbb98:Toggle()end)end)task.spawn(function()task.wait((0+0.5))local _v_bxwz2cmp=nil for _v_0yx605tb,_v_93crhvyl in _g_ixhpbqgl(_v_kd4nmip5:GetChildren())do if _v_93crhvyl:IsA(_OBF_S(_SPOOL[57]))and _g_v879j9t1.find(_v_93crhvyl.Name,_OBF_S(_SPOOL[58]))then _v_bxwz2cmp=_v_93crhvyl break end end if _v_bxwz2cmp then for _v_0yx605tb,_v_zu2w4pc3 in _g_ixhpbqgl(_v_bxwz2cmp:GetDescendants())do if _v_zu2w4pc3:IsA(_OBF_S(_SPOOL[59]))or _v_zu2w4pc3:IsA(_OBF_S(_SPOOL[60]))or _v_zu2w4pc3:IsA(_OBF_S(_SPOOL[61]))then if _v_zu2w4pc3.TextSize<(21-1)then _v_zu2w4pc3.TextSize=_g_slgt9g6i.floor(_v_zu2w4pc3.TextSize*(1+0.1))end end end end end if false then local _j_g471eujy=0 end;)local _v_omip3knh={SilentAim=false,FOV=((90-6)+(97-1)),AimPart=_OBF_S(_SPOOL[62]),TeamCheck=false,WallCheck=false,ESP3D=false,ESPSkeleton=false,ESPHealth=false,AntiAFK=false,UseOriginalMapSpread=true,SpreadScale=(1+0.0),GrazeChance=(0+0.08),GrazeRadius=(1+0.7),}local _v_knbm60vl={}local _v_c9a0wqy4=nil local _v_pv8vcpmo=nil local _v_hacnokfz=Random.new()local _v_2mr7y65t={TotalLifetime=(5+0.0),ShrinkDelay=(3+0.5),ShrinkDuration=(1+0.5),Thickness=(0+0.06),ColorStart=Color3.fromRGB(40,(85-5),(1+(161-2))),ColorMid=Color3.fromRGB(((38+16)+(48-2)),40,(122-2)),ColorEnd=Color3.fromRGB(((76-6)+(2*45)),((58-6)+8),(2*(63+2))),MaxPerSec=((15+76)+(3+6)),MaxRange=(2003-3),}local _v_2shceqxc=0 local _v_0z1ra1oi=tick()local function _v_3h3bwjg2(_v_vv9bob5k,_v_xad9h03m)if not _v_omip3knh.SilentAim then return end if not _v_vv9bob5k or not _v_xad9h03m then return end if(_v_xad9h03m-_v_vv9bob5k).Magnitude<(0+0.5)then return end local _v_9iya6wuy=tick()if _v_9iya6wuy-_v_0z1ra1oi>=1 then _v_2shceqxc=0 _v_0z1ra1oi=_v_9iya6wuy end if _v_2shceqxc>=_v_2mr7y65t.MaxPerSec then return end _v_2shceqxc=_v_2shceqxc+1 _g_dwe3l9me(function()local _v_7ffpizyz=Instance.new(_OBF_S(_SPOOL[63]))_v_7ffpizyz.Name=_OBF_S(_SPOOL[64])local _v_twfsjfcc=Instance.new(_OBF_S(_SPOOL[65]))_v_twfsjfcc.Anchored=true;_v_twfsjfcc.CanCollide=false;_v_twfsjfcc.CanQuery=false;_v_twfsjfcc.CanTouch=false _v_twfsjfcc.CastShadow=false;_v_twfsjfcc.Transparency=1 _v_twfsjfcc.Size=Vector3.new((0+0.05),(0+0.05),(0+0.05))_v_twfsjfcc.CFrame=CFrame.new(_v_vv9bob5k)_v_twfsjfcc.Parent=_v_7ffpizyz local _v_g2sy8sic=Instance.new(_OBF_S(_SPOOL[66]));_v_g2sy8sic.Parent=_v_twfsjfcc local _v_99qeo82r=Instance.new(_OBF_S(_SPOOL[67]))_v_99qeo82r.Anchored=true;_v_99qeo82r.CanCollide=false;_v_99qeo82r.CanQuery=false;_v_99qeo82r.CanTouch=false _v_99qeo82r.CastShadow=false;_v_99qeo82r.Transparency=1 _v_99qeo82r.Size=Vector3.new((0+0.05),(0+0.05),(0+0.05))_v_99qeo82r.CFrame=CFrame.new(_v_xad9h03m)_v_99qeo82r.Parent=_v_7ffpizyz local _v_gsu4gl81=Instance.new(_OBF_S(_SPOOL[68]));_v_gsu4gl81.Parent=_v_99qeo82r local _v_sl1hefvz=Instance.new(_OBF_S(_SPOOL[69]))_v_sl1hefvz.Attachment0=_v_g2sy8sic _v_sl1hefvz.Attachment1=_v_gsu4gl81 _v_sl1hefvz.Width0=_v_2mr7y65t.Thickness _v_sl1hefvz.Width1=_v_2mr7y65t.Thickness _v_sl1hefvz.Segments=1 _v_sl1hefvz.FaceCamera=true _v_sl1hefvz.LightEmission=(0+0.6)_v_sl1hefvz.LightInfluence=0 _v_sl1hefvz.Color=ColorSequence.new({ColorSequenceKeypoint.new((0+0.00),_v_2mr7y65t.ColorStart),ColorSequenceKeypoint.new((0+0.50),_v_2mr7y65t.ColorMid),ColorSequenceKeypoint.new((1+0.00),_v_2mr7y65t.ColorEnd),})_v_sl1hefvz.Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,(0+0.1)),NumberSequenceKeypoint.new(1,(0+0.3)),})_v_sl1hefvz.Parent=_v_twfsjfcc _v_7ffpizyz.Parent=_v_tx3c17hd task.spawn(function()task.wait(_v_2mr7y65t.ShrinkDelay)if _v_twfsjfcc and _v_twfsjfcc.Parent then local _v_dr4lyumn=TweenInfo.new(_v_2mr7y65t.ShrinkDuration,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut)local _v_3awclsdi=_v_3rbqyobn:Create(_v_twfsjfcc,_v_dr4lyumn,{CFrame=CFrame.new(_v_xad9h03m)})_v_3awclsdi:Play()end end)_v_vpqbwyu7:AddItem(_v_7ffpizyz,_v_2mr7y65t.TotalLifetime+(0+0.05))end)end local function _v_jn6bj7qf(_v_0zmu32n9,_v_0th43czj)if not _v_0zmu32n9 then return end local _v_1pk7qu4q={}local function _v_bv760602(_v_ropoqqcz)if typeof(_v_ropoqqcz)~=_OBF_S(_SPOOL[70])then return end if _v_ropoqqcz.Magnitude<(0+0.001)then return end local _v_222aeyf0=_g_v879j9t1.format(_OBF_S(_SPOOL[71]),_v_ropoqqcz.X,_v_ropoqqcz.Y,_v_ropoqqcz.Z)if _v_1pk7qu4q[_v_222aeyf0]then return end _v_1pk7qu4q[_v_222aeyf0]=true _g_dwe3l9me(function()local _v_1bccz4m4=RaycastParams.new()_v_1bccz4m4.FilterType=Enum.RaycastFilterType.Exclude _v_1bccz4m4.FilterDescendantsInstances={_v_tne0g3de.Character}_v_1bccz4m4.IgnoreWater=true local _v_6z58p7gp=_v_tx3c17hd:Raycast(_v_0zmu32n9,_v_ropoqqcz.Unit*_v_2mr7y65t.MaxRange,_v_1bccz4m4)local _v_zjcl83w9=_v_6z58p7gp and _v_6z58p7gp.Position or(_v_0zmu32n9+_v_ropoqqcz.Unit*_v_2mr7y65t.MaxRange)_v_3h3bwjg2(_v_0zmu32n9,_v_zjcl83w9)end)end if typeof(_v_0th43czj)==_OBF_S(_SPOOL[72])then for _v_0yx605tb,_v_6q9zeyr6 in _g_ixhpbqgl(_v_0th43czj)do _v_bv760602(_v_6q9zeyr6)end else _v_bv760602(_v_0th43czj)end end local _v_yknmhl7j=Drawing.new(_OBF_S(_SPOOL[73]))_v_yknmhl7j.Thickness=(1+0.5)_v_yknmhl7j.NumSides=(2*(21+11))_v_yknmhl7j.Radius=_v_omip3knh.FOV _v_yknmhl7j.Filled=false _v_yknmhl7j.Visible=false _v_yknmhl7j.Color=Color3.fromRGB(255,255,(3*(5*17)))_v_yknmhl7j.Transparency=1 local _v_d5k0wn57=Drawing.new(_OBF_S(_SPOOL[74]))_v_d5k0wn57.Thickness=(1+0.5)_v_d5k0wn57.Color=Color3.fromRGB(((93+89)+(54+19)),0,0)_v_d5k0wn57.Transparency=1 _v_d5k0wn57.Visible=false local _v_du8lnamx=Drawing.new(_OBF_S(_SPOOL[75]))_v_du8lnamx.Size=(8+(6+4))_v_du8lnamx.Center=true _v_du8lnamx.Outline=true _v_du8lnamx.Color=Color3.fromRGB((256-1),(257-2),(3*85))_v_du8lnamx.Transparency=1 _v_du8lnamx.Visible=false local _v_ikyji58h={}local _v_narrcf4t={}local _v_fx9bpwgo={}local function _v_jkre3g4g()local _v_0c4kn0n8={}for _v_dqvpusfu=1,12 do local _v_igwyq6z1=Drawing.new(_OBF_S(_SPOOL[76]))_v_igwyq6z1.Thickness=(0+0.5)_v_igwyq6z1.Color=Color3.fromRGB(255,(257-2),(3*85))_v_igwyq6z1.Transparency=(0+0.8)_v_igwyq6z1.Visible=false _v_0c4kn0n8[_v_dqvpusfu]=_v_igwyq6z1 end return _v_0c4kn0n8 end local function _v_uyt9qws6(_v_wy6ojgqh)if _v_ikyji58h[_v_wy6ojgqh]then for _v_0yx605tb,_v_igwyq6z1 in _g_w8kwxfea(_v_ikyji58h[_v_wy6ojgqh])do _v_igwyq6z1:Destroy()end _v_ikyji58h[_v_wy6ojgqh]=nil end end local function _v_6u7lbepz()local _v_0c4kn0n8={}for _v_dqvpusfu=1,(11-6)do local _v_igwyq6z1=Drawing.new(_OBF_S(_SPOOL[77]))_v_igwyq6z1.Thickness=1 _v_igwyq6z1.Color=Color3.fromRGB(0,255,(257-2))_v_igwyq6z1.Transparency=(0+0.8)_v_igwyq6z1.Visible=false _v_0c4kn0n8[_v_dqvpusfu]=_v_igwyq6z1 end return _v_0c4kn0n8 end local function _v_bo00wt8r(_v_wy6ojgqh)if _v_narrcf4t[_v_wy6ojgqh]then for _v_0yx605tb,_v_igwyq6z1 in _g_w8kwxfea(_v_narrcf4t[_v_wy6ojgqh])do _v_igwyq6z1:Destroy()end _v_narrcf4t[_v_wy6ojgqh]=nil end end local function _v_5t105mts()local _v_xdolnjip=Drawing.new(_OBF_S(_SPOOL[78]))_v_xdolnjip.Thickness=((1+3)+0.0)_v_xdolnjip.Color=Color3.fromRGB(0,0,0)_v_xdolnjip.Transparency=(0+0.7)_v_xdolnjip.Visible=false local _v_mnl9yyjc=Drawing.new(_OBF_S(_SPOOL[79]))_v_mnl9yyjc.Thickness=(3+0.0)_v_mnl9yyjc.Color=Color3.fromRGB(0,255,0)_v_mnl9yyjc.Transparency=(0+0.9)_v_mnl9yyjc.Visible=false return{Bg=_v_xdolnjip,Fill=_v_mnl9yyjc}end local function _v_du2wovc1(_v_wy6ojgqh)if _v_fx9bpwgo[_v_wy6ojgqh]then _v_fx9bpwgo[_v_wy6ojgqh].Bg:Destroy()_v_fx9bpwgo[_v_wy6ojgqh].Fill:Destroy()_v_fx9bpwgo[_v_wy6ojgqh]=nil end end do local _j_kfocf3py=24; end;local function _v_sz4l89u3(_v_a50lvhrx)if not _v_omip3knh.WallCheck then return true end if not _v_a50lvhrx or not _v_a50lvhrx.Parent then return false end local _v_0zmu32n9=_v_hkkslz4n.CFrame.Position local _v_1bccz4m4=RaycastParams.new()_v_1bccz4m4.FilterType=Enum.RaycastFilterType.Exclude _v_1bccz4m4.FilterDescendantsInstances={_v_tne0g3de.Character,_v_hkkslz4n}_v_1bccz4m4.IgnoreWater=true local _v_6z58p7gp=_v_tx3c17hd:Raycast(_v_0zmu32n9,_v_a50lvhrx.Position-_v_0zmu32n9,_v_1bccz4m4)return(_v_6z58p7gp and _v_6z58p7gp.Instance:IsDescendantOf(_v_a50lvhrx.Parent))or false end local function _v_4jb4s4dy(_v_8bxz0f5i)if not _v_8bxz0f5i then return nil end local _v_y5m05ra2=Vector2.new(_v_hkkslz4n.ViewportSize.X/2,_v_hkkslz4n.ViewportSize.Y/2)if _v_omip3knh.AimPart==_OBF_S(_SPOOL[80])then local _v_yg4hhc0l={_OBF_S(_SPOOL[81]),_OBF_S(_SPOOL[82]),_OBF_S(_SPOOL[83]),_OBF_S(_SPOOL[84]),_OBF_S(_SPOOL[85])}local _v_w4hbnn3e=nil local _v_fturs27t=_g_slgt9g6i.huge for _v_0yx605tb,_v_jgv73hje in _g_w8kwxfea(_v_yg4hhc0l)do local _v_f389zzef=_v_8bxz0f5i:FindFirstChild(_v_jgv73hje)if _v_f389zzef and _v_f389zzef:IsA(_OBF_S(_SPOOL[86]))then if _v_sz4l89u3(_v_f389zzef)then local _v_qo3795i7,_v_kr8v0abs=_v_hkkslz4n:WorldToViewportPoint(_v_f389zzef.Position)if _v_qo3795i7.Z>0 then local _v_ahop26q8=(Vector2.new(_v_qo3795i7.X,_v_qo3795i7.Y)-_v_y5m05ra2).Magnitude if _v_ahop26q8<_v_fturs27t then _v_fturs27t=_v_ahop26q8 _v_w4hbnn3e=_v_f389zzef end end end end end return _v_w4hbnn3e or _v_8bxz0f5i:FindFirstChild(_OBF_S(_SPOOL[87]))or _v_8bxz0f5i:FindFirstChild(_OBF_S(_SPOOL[88]))or _v_8bxz0f5i:FindFirstChild(_OBF_S(_SPOOL[89]))end return _v_8bxz0f5i:FindFirstChild(_v_omip3knh.AimPart)or _v_8bxz0f5i:FindFirstChild(_OBF_S(_SPOOL[90]))or _v_8bxz0f5i:FindFirstChild(_OBF_S(_SPOOL[91]))or _v_8bxz0f5i:FindFirstChild(_OBF_S(_SPOOL[92]))end do local _j_idn20f5l=44; end;local function _v_7mvui8rs()if not _v_omip3knh.SilentAim then _v_c9a0wqy4=nil _v_pv8vcpmo=nil if _v_du8lnamx then _v_du8lnamx.Visible=false end return nil end local _v_0ovdyrum,_v_qb0dmn2c=nil,nil local _v_pglkmy49=_v_omip3knh.FOV local _v_y5m05ra2=Vector2.new(_v_hkkslz4n.ViewportSize.X/2,_v_hkkslz4n.ViewportSize.Y/2)local _v_v3aswwxq=_v_tne0g3de.Character if not _v_v3aswwxq then if _v_du8lnamx then _v_du8lnamx.Visible=false end return nil end local _v_e6f3pvkh=0 for _v_0yx605tb,_v_wy6ojgqh in _g_w8kwxfea(_v_t5ehke54:GetPlayers())do if _v_wy6ojgqh~=_v_tne0g3de and _v_wy6ojgqh.Character and not _v_knbm60vl[_v_wy6ojgqh]then local _v_8bxz0f5i=_v_wy6ojgqh.Character local _v_coc5q6bs=_v_8bxz0f5i:FindFirstChildOfClass(_OBF_S(_SPOOL[93]))local _v_rgc6w226=_v_4jb4s4dy(_v_8bxz0f5i)if _v_coc5q6bs and _v_coc5q6bs.Health>0 and _v_rgc6w226 then if _v_omip3knh.TeamCheck and _v_wy6ojgqh.Team and _v_tne0g3de.Team and _v_wy6ojgqh.Team==_v_tne0g3de.Team then continue end if not _v_sz4l89u3(_v_rgc6w226)then continue end local _v_qo3795i7,_v_kr8v0abs=_v_hkkslz4n:WorldToViewportPoint(_v_rgc6w226.Position)if _v_qo3795i7.Z>0 then local _v_cbgvgs21=(Vector2.new(_v_qo3795i7.X,_v_qo3795i7.Y)-_v_y5m05ra2).Magnitude if _v_cbgvgs21<=_v_omip3knh.FOV then _v_e6f3pvkh=_v_e6f3pvkh+1 if _v_cbgvgs21<_v_pglkmy49 then _v_pglkmy49=_v_cbgvgs21 _v_0ovdyrum=_v_rgc6w226 _v_qb0dmn2c=_v_wy6ojgqh end end end end end end if _v_du8lnamx then _v_du8lnamx.Text=_OBF_S(_SPOOL[94]).._v_e6f3pvkh _v_du8lnamx.Position=Vector2.new(_v_y5m05ra2.X,_v_y5m05ra2.Y-_v_omip3knh.FOV-(28-3))_v_du8lnamx.Visible=true end _v_c9a0wqy4=_v_0ovdyrum _v_pv8vcpmo=_v_qb0dmn2c return _v_0ovdyrum end if false then local _j_iqmrre8a=0 end;local function _v_q524sa4e(_v_bgm2ynu7)local _v_ylrl1dyg=_g_slgt9g6i.abs(_v_bgm2ynu7.Y)>(0+0.95)and Vector3.new(1,0,0)or Vector3.new(0,1,0)local _v_kih9bybz=_v_bgm2ynu7:Cross(_v_ylrl1dyg)if _v_kih9bybz.Magnitude<(0+0.001)then _v_kih9bybz=_v_bgm2ynu7:Cross(Vector3.new(0,0,1))end _v_kih9bybz=_v_kih9bybz.Unit local _v_8gifnj8q=_v_kih9bybz:Cross(_v_bgm2ynu7).Unit return _v_kih9bybz,_v_8gifnj8q end local function _v_g5pgoldi(_v_rdc3mvyj,_v_ea9q02o7,_v_919lhkvx)local _v_0o8vsrod=_v_919lhkvx-_v_rdc3mvyj local _v_ahop26q8=_v_0o8vsrod.Magnitude if _v_ahop26q8<(0+0.001)then return _v_0o8vsrod.Unit end local _v_hdboyocm=_v_0o8vsrod.Unit local _v_3ygwohig=_v_919lhkvx if _v_hacnokfz:NextNumber()<_v_omip3knh.GrazeChance then local _v_kih9bybz,_v_8gifnj8q=_v_q524sa4e(_v_hdboyocm)local _v_r7ficx2f if _v_hacnokfz:NextInteger(0,1)==0 then _v_r7ficx2f=_v_hacnokfz:NextNumber(-(0+0.2),(0+0.2))else _v_r7ficx2f=_g_slgt9g6i.pi+_v_hacnokfz:NextNumber(-(0+0.2),(0+0.2))end local _v_6vadaqvj=_v_hacnokfz:NextNumber((0+0.75),(1+0.0))local _v_3p2mywxv=(_v_kih9bybz*_g_slgt9g6i.cos(_v_r7ficx2f)+_v_8gifnj8q*_g_slgt9g6i.sin(_v_r7ficx2f))*(_v_omip3knh.GrazeRadius*_v_6vadaqvj)_v_3ygwohig=_v_919lhkvx+_v_3p2mywxv end local _v_ropoqqcz=(_v_3ygwohig-_v_rdc3mvyj)if _v_ropoqqcz.Magnitude<(0+0.001)then return _v_hdboyocm end local _v_rtmd36lx=_v_ropoqqcz.Unit if _v_omip3knh.UseOriginalMapSpread and typeof(_v_ea9q02o7)==_OBF_S(_SPOOL[95])and _v_ea9q02o7.Magnitude>(0+0.001)then local _v_el5alz3y=_v_ea9q02o7.Unit local _v_unqik8gt=_g_slgt9g6i.clamp(_v_el5alz3y:Dot(_v_hdboyocm),-1,1)local _v_5rebmlth=_g_slgt9g6i.acos(_v_unqik8gt)*_v_omip3knh.SpreadScale if _v_5rebmlth>(0+0.0001)then local _v_qbl0bxiw=_v_el5alz3y:Cross(_v_hdboyocm)if _v_qbl0bxiw.Magnitude<(0+0.0001)then local _v_qi2u6hbx=_v_q524sa4e(_v_rtmd36lx)_v_qbl0bxiw=_v_qi2u6hbx else _v_qbl0bxiw=_v_qbl0bxiw.Unit end _v_rtmd36lx=CFrame.fromAxisAngle(_v_qbl0bxiw,_v_5rebmlth):VectorToWorldSpace(_v_rtmd36lx).Unit end end return _v_rtmd36lx end local function _v_dy0zdo01(_v_fj2c1ua0)if _g_m1snz0uz(_v_fj2c1ua0)==_OBF_S(_SPOOL[96])then local _v_inzis676={}for _v_4n1288tn,_v_pta4vz5c in _g_ixhpbqgl(_v_fj2c1ua0)do _v_inzis676[_v_4n1288tn]=_v_pta4vz5c end return _v_inzis676 end return _v_fj2c1ua0 end task.spawn(function()local _v_ozqptt24,_v_rm05xwgr=_g_dwe3l9me(function()return _g_vki9gxl5(_v_o8l7czir:WaitForChild(_OBF_S(_SPOOL[97]),(2+3)):WaitForChild(_OBF_S(_SPOOL[98]),(2+3)))end)if _v_ozqptt24 and _v_rm05xwgr and _v_rm05xwgr.SimulateProjectile then local _v_t08dim4i=_v_rm05xwgr.SimulateProjectile _v_rm05xwgr.SimulateProjectile=function(...)local _v_9moosk5z={...}local _v_kgx6jhpg=false _g_dwe3l9me(function()if _v_9moosk5z[(2+2)]and _v_tne0g3de.Character and _v_9moosk5z[(10-6)]:IsDescendantOf(_v_tne0g3de.Character)then _v_kgx6jhpg=true elseif _v_9moosk5z[(2*(1+3))]and _v_tne0g3de.Character then local _v_rdc3mvyj=_v_9moosk5z[(12-4)].WorldPosition if _v_rdc3mvyj and _v_tne0g3de.Character:FindFirstChild(_OBF_S(_SPOOL[99]))then if(_v_rdc3mvyj-_v_tne0g3de.Character.HumanoidRootPart.Position).Magnitude<(15-5)then _v_kgx6jhpg=true end end end end)local _v_turam6p0=_v_dy0zdo01(_v_9moosk5z[(12-6)])local _v_1m5w061y=_v_dy0zdo01(_v_9moosk5z[7])if _v_omip3knh.SilentAim then local _v_q1p0mliv=_v_7mvui8rs()if _v_q1p0mliv then local _v_vvt6114n=_v_9moosk5z[8]and _v_9moosk5z[((2+3)+3)].WorldPosition if not _v_vvt6114n and _v_9moosk5z[(8-4)]then local _v_akrerxmj=_v_9moosk5z[(2*2)]:FindFirstChild(_OBF_S(_SPOOL[100]))or _v_9moosk5z[(2+2)]:FindFirstChild(_OBF_S(_SPOOL[101]))if _v_akrerxmj then _v_vvt6114n=_v_akrerxmj.WorldPosition end end if not _v_vvt6114n and _v_tne0g3de.Character then local _v_cyztgr3j=_v_tne0g3de.Character:FindFirstChild(_OBF_S(_SPOOL[102]))if _v_cyztgr3j then _v_vvt6114n=_v_cyztgr3j.Position end end if _v_vvt6114n then local _v_6gerxhcz=_v_q1p0mliv.Position if _v_6gerxhcz then if _g_m1snz0uz(_v_9moosk5z[(1+(9-4))])==_OBF_S(_SPOOL[103])then for _v_dqvpusfu=1,#_v_9moosk5z[(3+3)]do local _v_jvojl5oa=(_g_m1snz0uz(_v_turam6p0)==_OBF_S(_SPOOL[104])and _v_turam6p0[_v_dqvpusfu])or _v_turam6p0 _v_9moosk5z[6][_v_dqvpusfu]=_v_g5pgoldi(_v_vvt6114n,_v_jvojl5oa,_v_6gerxhcz)end elseif typeof(_v_9moosk5z[((4+1)+1)])==_OBF_S(_SPOOL[105])then _v_9moosk5z[6]=_v_g5pgoldi(_v_vvt6114n,_v_turam6p0,_v_6gerxhcz)end if _g_m1snz0uz(_v_9moosk5z[(3+(3+1))])==_OBF_S(_SPOOL[106])then for _v_dqvpusfu=1,#_v_9moosk5z[(9-2)]do local _v_jvojl5oa=(_g_m1snz0uz(_v_1m5w061y)==_OBF_S(_SPOOL[107])and _v_1m5w061y[_v_dqvpusfu])or _v_1m5w061y _v_9moosk5z[((11-5)+1)][_v_dqvpusfu]=_v_g5pgoldi(_v_vvt6114n,_v_jvojl5oa,_v_6gerxhcz)end elseif typeof(_v_9moosk5z[7])==_OBF_S(_SPOOL[108])then _v_9moosk5z[(3+4)]=_v_g5pgoldi(_v_vvt6114n,_v_1m5w061y,_v_6gerxhcz)end end end end end _g_dwe3l9me(function()if _v_kgx6jhpg and _v_omip3knh.SilentAim and _v_pv8vcpmo then local _v_txds62b9 if _v_9moosk5z[(2*2)]then local _v_lbxz640j=_v_9moosk5z[(1+3)]:FindFirstChild(_OBF_S(_SPOOL[109]))or _v_9moosk5z[(7-3)]:FindFirstChild(_OBF_S(_SPOOL[110]))if _v_lbxz640j then _v_txds62b9=_v_lbxz640j.WorldPosition end end if not _v_txds62b9 and _v_9moosk5z[((3+4)+1)]and _v_9moosk5z[(3+(6-1))].WorldPosition then _v_txds62b9=_v_9moosk5z[(7+1)].WorldPosition end if not _v_txds62b9 and _v_tne0g3de.Character then local _v_iifeopb3=_v_tne0g3de.Character:FindFirstChild(_OBF_S(_SPOOL[111]))local _v_95o0qui1=_v_tne0g3de.Character:FindFirstChild(_OBF_S(_SPOOL[112]))local _v_zivj2ikp=_v_iifeopb3 or _v_95o0qui1 if _v_zivj2ikp then _v_txds62b9=_v_zivj2ikp.Position end end if _v_txds62b9 then _v_jn6bj7qf(_v_txds62b9,_v_9moosk5z[((8-4)+2)])if _g_m1snz0uz(_v_9moosk5z[7])==_OBF_S(_SPOOL[113])and _v_9moosk5z[(3+(2+2))]~=_v_9moosk5z[(12-6)]then _v_jn6bj7qf(_v_txds62b9,_v_9moosk5z[((1+3)+3)])elseif typeof(_v_9moosk5z[(12-5)])==_OBF_S(_SPOOL[114])and typeof(_v_9moosk5z[(4+2)])~=_OBF_S(_SPOOL[115])then _v_jn6bj7qf(_v_txds62b9,_v_9moosk5z[(5+2)])end end end end)return _v_t08dim4i(_g_q6rrykbj.unpack(_v_9moosk5z))end end end)local function _v_wkyocqao()for _v_0yx605tb,_v_wy6ojgqh in _g_w8kwxfea(_v_t5ehke54:GetPlayers())do if _v_wy6ojgqh~=_v_tne0g3de then local _v_8bxz0f5i=_v_wy6ojgqh.Character local _v_coc5q6bs=_v_8bxz0f5i and _v_8bxz0f5i:FindFirstChildOfClass(_OBF_S(_SPOOL[116]))local _v_cslosnmd=_v_8bxz0f5i and(_v_8bxz0f5i:FindFirstChild(_OBF_S(_SPOOL[117]))or _v_8bxz0f5i:FindFirstChild(_OBF_S(_SPOOL[118])))if _v_8bxz0f5i and _v_coc5q6bs and _v_coc5q6bs.Health>0 and _v_cslosnmd then if _v_omip3knh.TeamCheck and _v_wy6ojgqh.Team and _v_tne0g3de.Team and(_v_wy6ojgqh.Team==_v_tne0g3de.Team)then _v_uyt9qws6(_v_wy6ojgqh)_v_du2wovc1(_v_wy6ojgqh)continue end local _v_r23e487b=_v_cslosnmd.CFrame local _v_9dp916h6=Vector3.new((3+0.2),((2+3)+0.2),(2+0.2))local _v_58j80vur=Vector3.new(0,-(0+0.2),0)local _v_5j35gcg7={_v_r23e487b*CFrame.new(-_v_9dp916h6.X/2+_v_58j80vur.X,_v_9dp916h6.Y/2+_v_58j80vur.Y,-_v_9dp916h6.Z/2+_v_58j80vur.Z),_v_r23e487b*CFrame.new(_v_9dp916h6.X/2+_v_58j80vur.X,_v_9dp916h6.Y/2+_v_58j80vur.Y,-_v_9dp916h6.Z/2+_v_58j80vur.Z),_v_r23e487b*CFrame.new(_v_9dp916h6.X/2+_v_58j80vur.X,_v_9dp916h6.Y/2+_v_58j80vur.Y,_v_9dp916h6.Z/2+_v_58j80vur.Z),_v_r23e487b*CFrame.new(-_v_9dp916h6.X/2+_v_58j80vur.X,_v_9dp916h6.Y/2+_v_58j80vur.Y,_v_9dp916h6.Z/2+_v_58j80vur.Z),_v_r23e487b*CFrame.new(-_v_9dp916h6.X/2+_v_58j80vur.X,-_v_9dp916h6.Y/2+_v_58j80vur.Y,-_v_9dp916h6.Z/2+_v_58j80vur.Z),_v_r23e487b*CFrame.new(_v_9dp916h6.X/2+_v_58j80vur.X,-_v_9dp916h6.Y/2+_v_58j80vur.Y,-_v_9dp916h6.Z/2+_v_58j80vur.Z),_v_r23e487b*CFrame.new(_v_9dp916h6.X/2+_v_58j80vur.X,-_v_9dp916h6.Y/2+_v_58j80vur.Y,_v_9dp916h6.Z/2+_v_58j80vur.Z),_v_r23e487b*CFrame.new(-_v_9dp916h6.X/2+_v_58j80vur.X,-_v_9dp916h6.Y/2+_v_58j80vur.Y,_v_9dp916h6.Z/2+_v_58j80vur.Z)}local _v_0n792vec={}local _v_eg9o1yxc,_v_1q08r6fn=_g_slgt9g6i.huge,-_g_slgt9g6i.huge local _v_r2yqo374,_v_ub6vimde=_g_slgt9g6i.huge,-_g_slgt9g6i.huge local _v_0b7fjgaw=true for _v_dqvpusfu,_v_2u0i9gc1 in _g_w8kwxfea(_v_5j35gcg7)do local _v_2rm9mrsp,_v_kr8v0abs=_v_hkkslz4n:WorldToViewportPoint(_v_2u0i9gc1.Position)if not _v_kr8v0abs then _v_0b7fjgaw=false break end _v_0n792vec[_v_dqvpusfu]=Vector2.new(_v_2rm9mrsp.X,_v_2rm9mrsp.Y)if _v_2rm9mrsp.X<_v_eg9o1yxc then _v_eg9o1yxc=_v_2rm9mrsp.X end if _v_2rm9mrsp.X>_v_1q08r6fn then _v_1q08r6fn=_v_2rm9mrsp.X end if _v_2rm9mrsp.Y<_v_r2yqo374 then _v_r2yqo374=_v_2rm9mrsp.Y end if _v_2rm9mrsp.Y>_v_ub6vimde then _v_ub6vimde=_v_2rm9mrsp.Y end end if Drawing and _v_omip3knh.ESP3D and _v_0b7fjgaw then if not _v_ikyji58h[_v_wy6ojgqh]then _v_ikyji58h[_v_wy6ojgqh]=_v_jkre3g4g()end local _v_0c4kn0n8=_v_ikyji58h[_v_wy6ojgqh]local _v_gcw406rf=(_v_pv8vcpmo==_v_wy6ojgqh)local _v_39me6czq=_v_gcw406rf and Color3.fromRGB(((2*116)+23),0,0)or Color3.fromRGB((83+(168+4)),255,255)local _v_ahop26q8=(_v_hkkslz4n.CFrame.Position-_v_cslosnmd.Position).Magnitude local _v_vaf44nfs=_g_slgt9g6i.clamp((2*(3+2))/_v_ahop26q8,(0+0.1),(0+0.8))local _v_jied38hx={{1,2},{2,3},{3,(9-5)},{(2+2),1},{5,(2*3)},{(9-3),(6+1)},{((2+4)+1),(11-3)},{(2+(2*3)),(9-4)},{1,(1+(3+1))},{2,(2+(5-1))},{3,((3+2)+2)},{(3+1),(2+(2*3))}}for _v_dqvpusfu,_v_hi56pkrv in _g_w8kwxfea(_v_jied38hx)do local _v_21777uw4=_v_0c4kn0n8[_v_dqvpusfu]_v_21777uw4.From=_v_0n792vec[_v_hi56pkrv[1]]_v_21777uw4.To=_v_0n792vec[_v_hi56pkrv[2]]_v_21777uw4.Color=_v_39me6czq _v_21777uw4.Thickness=_v_vaf44nfs _v_21777uw4.Transparency=(0+0.8)_v_21777uw4.Visible=true end else _v_uyt9qws6(_v_wy6ojgqh)end if Drawing and _v_omip3knh.ESPHealth and _v_0b7fjgaw then if not _v_fx9bpwgo[_v_wy6ojgqh]then _v_fx9bpwgo[_v_wy6ojgqh]=_v_5t105mts()end local _v_wguwfxsc=_v_fx9bpwgo[_v_wy6ojgqh]local _v_i49jzeqm=_v_ub6vimde+(1+(4+1))local _v_xbmman6v=Vector2.new(_v_eg9o1yxc,_v_i49jzeqm)local _v_u60y612x=Vector2.new(_v_1q08r6fn,_v_i49jzeqm)local _v_bsr8v6zm=_g_slgt9g6i.clamp(_v_coc5q6bs.Health/_v_coc5q6bs.MaxHealth,0,1)local _v_hcr878ss=_v_xbmman6v:Lerp(_v_u60y612x,_v_bsr8v6zm)local _v_qs3wcf3s=Color3.fromRGB((257-2)*(1-_v_bsr8v6zm),(3*(90-5))*_v_bsr8v6zm,0)_v_wguwfxsc.Bg.From=_v_xbmman6v _v_wguwfxsc.Bg.To=_v_u60y612x _v_wguwfxsc.Bg.Visible=true _v_wguwfxsc.Fill.From=_v_xbmman6v _v_wguwfxsc.Fill.To=_v_hcr878ss _v_wguwfxsc.Fill.Color=_v_qs3wcf3s _v_wguwfxsc.Fill.Visible=true else _v_du2wovc1(_v_wy6ojgqh)end else _v_uyt9qws6(_v_wy6ojgqh)_v_du2wovc1(_v_wy6ojgqh)end end end end local function _v_c7rsh9y8()if not Drawing or not _v_omip3knh.ESPSkeleton then for _v_1b9oqjtw,_v_0c4kn0n8 in _g_ixhpbqgl(_v_narrcf4t)do for _v_0yx605tb,_v_igwyq6z1 in _g_w8kwxfea(_v_0c4kn0n8)do _v_igwyq6z1.Visible=false end end return end for _v_0yx605tb,_v_wy6ojgqh in _g_w8kwxfea(_v_t5ehke54:GetPlayers())do if _v_wy6ojgqh~=_v_tne0g3de then local _v_8bxz0f5i=_v_wy6ojgqh.Character local _v_coc5q6bs=_v_8bxz0f5i and _v_8bxz0f5i:FindFirstChildOfClass(_OBF_S(_SPOOL[119]))if _v_8bxz0f5i and _v_coc5q6bs and _v_coc5q6bs.Health>0 then if _v_omip3knh.TeamCheck and _v_wy6ojgqh.Team and _v_tne0g3de.Team and(_v_wy6ojgqh.Team==_v_tne0g3de.Team)then _v_bo00wt8r(_v_wy6ojgqh)continue end local _v_iifeopb3=_v_8bxz0f5i:FindFirstChild(_OBF_S(_SPOOL[120]))local _v_cslosnmd=_v_8bxz0f5i:FindFirstChild(_OBF_S(_SPOOL[121]))or _v_8bxz0f5i:FindFirstChild(_OBF_S(_SPOOL[122]))local _v_a2znkor7=_v_8bxz0f5i:FindFirstChild(_OBF_S(_SPOOL[123]))or _v_8bxz0f5i:FindFirstChild(_OBF_S(_SPOOL[124]))local _v_oghqgtog=_v_8bxz0f5i:FindFirstChild(_OBF_S(_SPOOL[125]))or _v_8bxz0f5i:FindFirstChild(_OBF_S(_SPOOL[126]))local _v_0q24h5pq=_v_8bxz0f5i:FindFirstChild(_OBF_S(_SPOOL[127]))or _v_8bxz0f5i:FindFirstChild(_OBF_S(_SPOOL[128]))local _v_ho1uw7yc=_v_8bxz0f5i:FindFirstChild(_OBF_S(_SPOOL[129]))or _v_8bxz0f5i:FindFirstChild(_OBF_S(_SPOOL[130]))if _v_iifeopb3 and _v_cslosnmd and _v_a2znkor7 and _v_oghqgtog and _v_0q24h5pq and _v_ho1uw7yc then if not _v_narrcf4t[_v_wy6ojgqh]then _v_narrcf4t[_v_wy6ojgqh]=_v_6u7lbepz()end local _v_0c4kn0n8=_v_narrcf4t[_v_wy6ojgqh]local _v_gcw406rf=(_v_pv8vcpmo==_v_wy6ojgqh)local _v_voxehum4=Color3.fromRGB(0,255,(3+(258-6)))if _v_gcw406rf then _v_voxehum4=Color3.fromRGB((3*(5*17)),0,0)elseif _v_knbm60vl[_v_wy6ojgqh]then _v_voxehum4=Color3.fromRGB(0,((55+72)+(132-4)),0)end local _v_ahop26q8=(_v_hkkslz4n.CFrame.Position-_v_cslosnmd.Position).Magnitude local _v_vaf44nfs=_g_slgt9g6i.clamp(12/_v_ahop26q8,(0+0.3),(1+0.2))local _v_8oumhuct={Head=_v_hkkslz4n:WorldToViewportPoint(_v_iifeopb3.Position),Torso=_v_hkkslz4n:WorldToViewportPoint(_v_cslosnmd.Position),LeftArm=_v_hkkslz4n:WorldToViewportPoint(_v_a2znkor7.Position),RightArm=_v_hkkslz4n:WorldToViewportPoint(_v_oghqgtog.Position),LeftLeg=_v_hkkslz4n:WorldToViewportPoint(_v_0q24h5pq.Position),RightLeg=_v_hkkslz4n:WorldToViewportPoint(_v_ho1uw7yc.Position)}local _v_jied38hx={{_v_8oumhuct.Head,_v_8oumhuct.Torso},{_v_8oumhuct.Torso,_v_8oumhuct.LeftArm},{_v_8oumhuct.Torso,_v_8oumhuct.RightArm},{_v_8oumhuct.Torso,_v_8oumhuct.LeftLeg},{_v_8oumhuct.Torso,_v_8oumhuct.RightLeg}}for _v_dqvpusfu,_v_hi56pkrv in _g_w8kwxfea(_v_jied38hx)do local _v_99qeo82r,_v_lltpw8gb=_v_hi56pkrv[1],_v_hi56pkrv[2]local _v_21777uw4=_v_0c4kn0n8[_v_dqvpusfu]if _v_99qeo82r.Z>0 and _v_lltpw8gb.Z>0 then _v_21777uw4.From=Vector2.new(_v_99qeo82r.X,_v_99qeo82r.Y)_v_21777uw4.To=Vector2.new(_v_lltpw8gb.X,_v_lltpw8gb.Y)_v_21777uw4.Color=_v_voxehum4 _v_21777uw4.Thickness=_v_vaf44nfs _v_21777uw4.Transparency=(0+0.8)_v_21777uw4.Visible=true else _v_21777uw4.Visible=false end end else _v_bo00wt8r(_v_wy6ojgqh)end else _v_bo00wt8r(_v_wy6ojgqh)end end end end _v_t5ehke54.PlayerRemoving:Connect(function(_v_1b9oqjtw)_v_uyt9qws6(_v_1b9oqjtw)_v_bo00wt8r(_v_1b9oqjtw)_v_du2wovc1(_v_1b9oqjtw)_v_knbm60vl[_v_1b9oqjtw]=nil end)_v_6g3rbfx1.RenderStepped:Connect(function()local _v_y5m05ra2=Vector2.new(_v_hkkslz4n.ViewportSize.X/2,_v_hkkslz4n.ViewportSize.Y/2)if _v_yknmhl7j then _v_yknmhl7j.Position=_v_y5m05ra2 _v_yknmhl7j.Radius=_v_omip3knh.FOV _v_yknmhl7j.Visible=_v_omip3knh.SilentAim end _v_7mvui8rs()if _v_omip3knh.SilentAim and _v_c9a0wqy4 then local _v_919lhkvx,_v_kr8v0abs=_v_hkkslz4n:WorldToViewportPoint(_v_c9a0wqy4.Position)if _v_kr8v0abs then if _v_d5k0wn57 then _v_d5k0wn57.From=_v_y5m05ra2 _v_d5k0wn57.To=Vector2.new(_v_919lhkvx.X,_v_919lhkvx.Y)_v_d5k0wn57.Visible=true end else if _v_d5k0wn57 then _v_d5k0wn57.Visible=false end end else if _v_d5k0wn57 then _v_d5k0wn57.Visible=false end end _v_wkyocqao()_v_c7rsh9y8()end do local _j_c8jmmt39=26; end;)task.spawn(function()while true do task.wait(1200)if _v_omip3knh.AntiAFK then _g_dwe3l9me(function()_v_26h2ba8k:Button1Down(Vector2.new(0,0))task.wait((0+0.1))_v_26h2ba8k:Button1Up(Vector2.new(0,0))end)end end end)local _v_uj1i4d3h=_v_snicbb98:Tab({Title=_OBF_S(_SPOOL[131]),Icon=_OBF_S(_SPOOL[132])})local _v_7c060jl0=_v_snicbb98:Tab({Title=_OBF_S(_SPOOL[133]),Icon=_OBF_S(_SPOOL[134])})local _v_xn7wyab6=_v_snicbb98:Tab({Title=_OBF_S(_SPOOL[135]),Icon=_OBF_S(_SPOOL[136])})local _v_9valknbh=_v_snicbb98:Tab({Title=_OBF_S(_SPOOL[137]),Icon=_OBF_S(_SPOOL[138])})_v_uj1i4d3h:Toggle({Title=_OBF_S(_SPOOL[139]),Desc=_OBF_S(_SPOOL[140]),Value=false,Callback=function(_v_pta4vz5c)_v_omip3knh.SilentAim=_v_pta4vz5c end,})_v_uj1i4d3h:Slider({Title=_OBF_S(_SPOOL[141]),Desc=_OBF_S(_SPOOL[142]),Step=((2*2)+1),Value={Min=((6+7)+(22+15)),Max=600,Default=(2*(22+68))},Callback=function(_v_pta4vz5c)_v_omip3knh.FOV=_v_pta4vz5c end,})_v_uj1i4d3h:Dropdown({Title=_OBF_S(_SPOOL[143]),Desc=_OBF_S(_SPOOL[144]),Values={_OBF_S(_SPOOL[145]),_OBF_S(_SPOOL[146]),_OBF_S(_SPOOL[147]),_OBF_S(_SPOOL[148]),_OBF_S(_SPOOL[149]),_OBF_S(_SPOOL[150]),_OBF_S(_SPOOL[151])},Multi=false,Default=_OBF_S(_SPOOL[152]),Callback=function(_v_pta4vz5c)if _v_pta4vz5c==_OBF_S(_SPOOL[153])then _v_omip3knh.AimPart=_OBF_S(_SPOOL[154])elseif _v_pta4vz5c==_OBF_S(_SPOOL[155])then _v_omip3knh.AimPart=_OBF_S(_SPOOL[156])elseif _v_pta4vz5c==_OBF_S(_SPOOL[157])then _v_omip3knh.AimPart=_OBF_S(_SPOOL[158])elseif _v_pta4vz5c==_OBF_S(_SPOOL[159])then _v_omip3knh.AimPart=_OBF_S(_SPOOL[160])elseif _v_pta4vz5c==_OBF_S(_SPOOL[161])then _v_omip3knh.AimPart=_OBF_S(_SPOOL[162])elseif _v_pta4vz5c==_OBF_S(_SPOOL[163])then _v_omip3knh.AimPart=_OBF_S(_SPOOL[164])elseif _v_pta4vz5c==_OBF_S(_SPOOL[165])then _v_omip3knh.AimPart=_OBF_S(_SPOOL[166])end end,})_v_uj1i4d3h:Toggle({Title=_OBF_S(_SPOOL[167]),Desc=_OBF_S(_SPOOL[168]),Value=false,Callback=function(_v_dk05g4al)_v_omip3knh.WallCheck=_v_dk05g4al end local _j_akiqd2kz=(5+4);,})_v_uj1i4d3h:Toggle({Title=_OBF_S(_SPOOL[169]),Desc=_OBF_S(_SPOOL[170]),Value=false,Callback=function(_v_dk05g4al)_v_omip3knh.TeamCheck=_v_dk05g4al end,})_v_7c060jl0:Toggle({Title=_OBF_S(_SPOOL[171]),Desc=_OBF_S(_SPOOL[172]),Value=false,Callback=function(_v_pta4vz5c)_v_omip3knh.ESP3D=_v_pta4vz5c end local _j_37h7l71s=(6+2);,})_v_7c060jl0:Toggle({Title=_OBF_S(_SPOOL[173]),Desc=_OBF_S(_SPOOL[174]),Value=false,Callback=function(_v_pta4vz5c)_v_omip3knh.ESPSkeleton=_v_pta4vz5c end if false then local _j_rzpbk1so=0 end;,})_v_7c060jl0:Toggle({Title=_OBF_S(_SPOOL[175]),Desc=_OBF_S(_SPOOL[176]),Value=false,Callback=function(_v_pta4vz5c)_v_omip3knh.ESPHealth=_v_pta4vz5c end do local _j_jrlz8tfu=16; end;,})local _v_n8o3vywb=_OBF_S(_SPOOL[177])local _v_w9je2nzr=false local _v_hujlhrcg={}local _v_q1bbtwce={MoneyPC={_OBF_S(_SPOOL[178]),_OBF_S(_SPOOL[179]),_OBF_S(_SPOOL[180]),_OBF_S(_SPOOL[181])},DigCement={_OBF_S(_SPOOL[182]),_OBF_S(_SPOOL[183]),_OBF_S(_SPOOL[184]),_OBF_S(_SPOOL[185]),_OBF_S(_SPOOL[186]),_OBF_S(_SPOOL[187]),_OBF_S(_SPOOL[188])},Plaster={_OBF_S(_SPOOL[189]),_OBF_S(_SPOOL[190]),_OBF_S(_SPOOL[191]),_OBF_S(_SPOOL[192]),_OBF_S(_SPOOL[193]),_OBF_S(_SPOOL[194]),_OBF_S(_SPOOL[195]),_OBF_S(_SPOOL[196]),_OBF_S(_SPOOL[197])}}local _v_fycmkvst={_OBF_S(_SPOOL[198]),_OBF_S(_SPOOL[199]),_OBF_S(_SPOOL[200]),_OBF_S(_SPOOL[201]),_OBF_S(_SPOOL[202]),_OBF_S(_SPOOL[203])}local function _v_kk83rjtp(_v_yczyksgw)local _v_2rryurgp=(_v_yczyksgw.ActionText or _OBF_S(_SPOOL[204])):lower()for _v_0yx605tb,_v_b8arhyte in _g_w8kwxfea(_v_fycmkvst)do if _v_2rryurgp:find(_v_b8arhyte,1,true)then return true end end return false end local _j_gbdegzkc=13;local function _v_hdwajkuh(_v_m4qjbqya,_v_gdfduz3g)if not _v_m4qjbqya then return end local _v_wk7axjim=false _g_dwe3l9me(function()if _v_m4qjbqya.SetEnabled then _v_m4qjbqya:SetEnabled(not _v_gdfduz3g);_v_wk7axjim=true end end)if not _v_wk7axjim then _g_dwe3l9me(function()if _v_gdfduz3g and _v_m4qjbqya.Lock then _v_m4qjbqya:Lock()end if not _v_gdfduz3g and _v_m4qjbqya.Unlock then _v_m4qjbqya:Unlock()end end)_g_dwe3l9me(function()if _v_gdfduz3g and _v_m4qjbqya.Disable then _v_m4qjbqya:Disable()end if not _v_gdfduz3g and _v_m4qjbqya.Enable then _v_m4qjbqya:Enable()end end)end end do local _j_j94hp7tp=0; end;local _v_leinfi70 _v_leinfi70=_v_xn7wyab6:Dropdown({Title=_OBF_S(_SPOOL[205]),Desc=_OBF_S(_SPOOL[206]),Values={_OBF_S(_SPOOL[207]),_OBF_S(_SPOOL[208]),_OBF_S(_SPOOL[209])},Multi=false,Default=_OBF_S(_SPOOL[210]),Callback=function(_v_pta4vz5c)if _v_w9je2nzr then local _v_lsd49pbn if _v_n8o3vywb==_OBF_S(_SPOOL[211])then _v_lsd49pbn=_OBF_S(_SPOOL[212])elseif _v_n8o3vywb==_OBF_S(_SPOOL[213])then _v_lsd49pbn=_OBF_S(_SPOOL[214])elseif _v_n8o3vywb==_OBF_S(_SPOOL[215])then _v_lsd49pbn=_OBF_S(_SPOOL[216])end _g_dwe3l9me(function()_v_leinfi70:SetValue(_v_lsd49pbn)end)return end if _v_pta4vz5c==_OBF_S(_SPOOL[217])then _v_n8o3vywb=_OBF_S(_SPOOL[218])elseif _v_pta4vz5c==_OBF_S(_SPOOL[219])then _v_n8o3vywb=_OBF_S(_SPOOL[220])elseif _v_pta4vz5c==_OBF_S(_SPOOL[221])then _v_n8o3vywb=_OBF_S(_SPOOL[222])end end})local function _v_zqccn97x(_v_zu2w4pc3)if _v_zu2w4pc3:IsA(_OBF_S(_SPOOL[223]))then return _v_zu2w4pc3.Position end if _v_zu2w4pc3:IsA(_OBF_S(_SPOOL[224]))then return _v_zu2w4pc3:GetPivot().Position end local _v_f389zzef=_v_zu2w4pc3:FindFirstChildWhichIsA(_OBF_S(_SPOOL[225]),true)if _v_f389zzef then return _v_f389zzef.Position end if _v_zu2w4pc3.Parent then if _v_zu2w4pc3.Parent:IsA(_OBF_S(_SPOOL[226]))then return _v_zu2w4pc3.Parent.Position end if _v_zu2w4pc3.Parent:IsA(_OBF_S(_SPOOL[227]))then return _v_zu2w4pc3.Parent:GetPivot().Position end end return nil end local function _v_r1saqw1k(_v_7stezmkk)if _v_hkkslz4n and _v_7stezmkk then _v_hkkslz4n.CFrame=CFrame.lookAt(_v_hkkslz4n.CFrame.Position,_v_7stezmkk)end end if false then local _j_ljltgj74=0 end;local function _v_vmuvpdbf(_v_919lhkvx)local _v_8bxz0f5i=_v_tne0g3de.Character local _v_coc5q6bs,_v_95o0qui1=_v_8bxz0f5i and _v_8bxz0f5i:FindFirstChildWhichIsA(_OBF_S(_SPOOL[228])),_v_8bxz0f5i and _v_8bxz0f5i:FindFirstChild(_OBF_S(_SPOOL[229]))if not _v_8bxz0f5i or not _v_coc5q6bs or not _v_95o0qui1 or not _v_919lhkvx then return false end local _v_050hh6xf=(_v_919lhkvx-_v_95o0qui1.Position)_v_050hh6xf=Vector3.new(_v_050hh6xf.X,0,_v_050hh6xf.Z).Unit local _v_u4ylvrwv=_v_919lhkvx-(_v_050hh6xf*(2+0.5))local _v_6zcrblqe=_v_bc928mkp:CreatePath({AgentRadius=2,AgentHeight=(6-1),AgentCanJump=true,WaypointSpacing=(2*2)})local _v_tzz6jk8x=_g_dwe3l9me(function()_v_6zcrblqe:ComputeAsync(_v_95o0qui1.Position,_v_u4ylvrwv)end)if _v_tzz6jk8x and _v_6zcrblqe.Status==Enum.PathStatus.Success then for _v_0yx605tb,_v_u7o7pc5r in _g_w8kwxfea(_v_6zcrblqe:GetWaypoints())do if not _v_w9je2nzr then break end if _v_u7o7pc5r.Action==Enum.PathWaypointAction.Jump then _v_coc5q6bs.Jump=true end _v_r1saqw1k(_v_919lhkvx)_v_coc5q6bs:MoveTo(_v_u7o7pc5r.Position)local _v_y0xzvxin=false local _v_hi56pkrv=_v_coc5q6bs.MoveToFinished:Connect(function()_v_y0xzvxin=true end)local _v_ho6z6vlg=0 while not _v_y0xzvxin and _v_w9je2nzr and _v_ho6z6vlg<2 do _v_r1saqw1k(_v_919lhkvx)if(_v_95o0qui1.Position-_v_u7o7pc5r.Position).Magnitude<=(7-3)then break end task.wait((0+0.1))_v_ho6z6vlg=_v_ho6z6vlg+(0+0.1)end if _v_hi56pkrv then _v_hi56pkrv:Disconnect()end end end local _v_2awi29cy,_v_4r5ehqaj=tick(),_v_95o0qui1.Position while _v_w9je2nzr and(_v_95o0qui1.Position-_v_u4ylvrwv).Magnitude>(10-6)do _v_r1saqw1k(_v_919lhkvx)_v_coc5q6bs:MoveTo(_v_u4ylvrwv)if(_v_95o0qui1.Position-_v_4r5ehqaj).Magnitude<(0+0.5)then _v_coc5q6bs.Jump=true end _v_4r5ehqaj=_v_95o0qui1.Position if(tick()-_v_2awi29cy)>((8-4)+6)then return false end task.wait((0+0.2))end return true end do local _j_mpgpyza3=47; end;local function _v_6f8mm10k(_v_x3y4o09m,_v_hmg9ov4u)if not _v_x3y4o09m or _v_x3y4o09m==_OBF_S(_SPOOL[230])then return false end local _v_4x6aggf6=_v_x3y4o09m:lower()local _v_tdyavp6r=_v_4x6aggf6:gsub(_OBF_S(_SPOOL[231]),_OBF_S(_SPOOL[232]))for _v_0yx605tb,_v_b8arhyte in _g_w8kwxfea(_v_hmg9ov4u)do if _v_tdyavp6r:find(_v_b8arhyte,1,true)then return true end end return false end local _j_r6satf9t=(2+3);local function _v_d7lmuwoo()local _v_8bxz0f5i=_v_tne0g3de.Character local _v_95o0qui1=_v_8bxz0f5i and _v_8bxz0f5i:FindFirstChild(_OBF_S(_SPOOL[233]))if not _v_95o0qui1 then return nil,nil end local _v_p53g8ja2,_v_c7ft9os7,_v_remtxad4,_v_9iya6wuy=nil,nil,_g_slgt9g6i.huge,tick()local _v_hmg9ov4u=_v_q1bbtwce[_v_n8o3vywb]or _v_q1bbtwce.MoneyPC for _v_0yx605tb,_v_yczyksgw in _g_w8kwxfea(_v_tx3c17hd:GetDescendants())do if _v_yczyksgw:IsA(_OBF_S(_SPOOL[234]))and _v_yczyksgw.Enabled then if _v_n8o3vywb==_OBF_S(_SPOOL[235])and _v_kk83rjtp(_v_yczyksgw)then continue end local _v_wsmlm5ht=_v_yczyksgw.Parent and _v_yczyksgw.Parent.Name or _OBF_S(_SPOOL[236])local _v_plk3mb9u=(_v_yczyksgw.Parent and _v_yczyksgw.Parent.Parent)and _v_yczyksgw.Parent.Parent.Name or _OBF_S(_SPOOL[237])local _v_r6s8zqie=_v_6f8mm10k(_v_yczyksgw.ActionText,_v_hmg9ov4u)or _v_6f8mm10k(_v_yczyksgw.ObjectText,_v_hmg9ov4u)or _v_6f8mm10k(_v_wsmlm5ht,_v_hmg9ov4u)or _v_6f8mm10k(_v_plk3mb9u,_v_hmg9ov4u)if _v_r6s8zqie and(not _v_hujlhrcg[_v_yczyksgw]or(_v_9iya6wuy-_v_hujlhrcg[_v_yczyksgw])>(6+2))then local _v_7stezmkk=_v_zqccn97x(_v_yczyksgw.Parent)if _v_7stezmkk then local _v_ahop26q8=(_v_95o0qui1.Position-_v_7stezmkk).Magnitude if _v_ahop26q8<_v_remtxad4 then _v_remtxad4=_v_ahop26q8 _v_p53g8ja2=_v_yczyksgw _v_c7ft9os7=_v_7stezmkk end end end end end return _v_p53g8ja2,_v_c7ft9os7 end _v_xn7wyab6:Toggle({Title=_OBF_S(_SPOOL[238]),Desc=_OBF_S(_SPOOL[239]),Value=false,Callback=function(_v_g57v1sey)_v_w9je2nzr=_v_g57v1sey _v_hdwajkuh(_v_leinfi70,_v_g57v1sey)if _v_g57v1sey then task.spawn(function()while _v_w9je2nzr do local _v_8bxz0f5i=_v_tne0g3de.Character local _v_coc5q6bs,hrp=_v_8bxz0f5i and _v_8bxz0f5i:FindFirstChildWhichIsA(_OBF_S(_SPOOL[240])),_v_8bxz0f5i and _v_8bxz0f5i:FindFirstChild(_OBF_S(_SPOOL[241]))if not _v_8bxz0f5i or not _v_coc5q6bs or not _v_95o0qui1 then task.wait(1);continue end local _v_yczyksgw,targetPos=_v_d7lmuwoo()if not _v_yczyksgw or not _v_919lhkvx then task.wait((1+0.5));continue end if not _v_vmuvpdbf(_v_919lhkvx)or not _v_w9je2nzr then _v_hujlhrcg[_v_yczyksgw]=tick()task.wait((0+0.5))continue end _v_coc5q6bs:MoveTo(_v_95o0qui1.Position)_v_95o0qui1.CFrame=CFrame.lookAt(_v_95o0qui1.Position,Vector3.new(_v_919lhkvx.X,_v_95o0qui1.Position.Y,_v_919lhkvx.Z))_v_r1saqw1k(_v_919lhkvx)task.wait((0+0.3))if _v_yczyksgw and _v_yczyksgw.Enabled then _g_dwe3l9me(function()_v_yczyksgw:InputHoldBegin()end)local _v_961j878q=(_v_yczyksgw.HoldDuration or 2)+(0+0.5)local _v_av0nxdzs=0 while _v_w9je2nzr and _v_yczyksgw.Enabled and _v_av0nxdzs<_v_961j878q do _v_r1saqw1k(_v_919lhkvx)task.wait((0+0.1))_v_av0nxdzs=_v_av0nxdzs+(0+0.1)end _g_dwe3l9me(function()_v_yczyksgw:InputHoldEnd()end)end _v_hujlhrcg[_v_yczyksgw]=tick()task.wait((0+0.4))end end)end end do local _j_er5lbpm2=47; end;})_v_xn7wyab6:Toggle({Title=_OBF_S(_SPOOL[242]),Desc=_OBF_S(_SPOOL[243]),Value=false,Callback=function(_v_pta4vz5c)_v_omip3knh.AntiAFK=_v_pta4vz5c end do local _j_3qrhk1kf=45; end;,})local function _v_us4thgyj()local _v_aeoutrh9={}for _v_0yx605tb,_v_1b9oqjtw in _g_w8kwxfea(_v_t5ehke54:GetPlayers())do if _v_1b9oqjtw~=_v_tne0g3de then _g_q6rrykbj.insert(_v_aeoutrh9,_v_1b9oqjtw.Name)end end return _v_aeoutrh9 end local _j_q8sv28ie=(1+2);local _v_w3kfekf1=_v_9valknbh:Dropdown({Title=_OBF_S(_SPOOL[244]),Desc=_OBF_S(_SPOOL[245]),Values=_v_us4thgyj(),Multi=true,Default={},Callback=function(_v_tq4ljc85)for _v_1b9oqjtw,_v_0yx605tb in _g_ixhpbqgl(_v_knbm60vl)do _v_knbm60vl[_v_1b9oqjtw]=false end if _v_tq4ljc85 then for _v_0yx605tb,_v_9aw414nf in _g_ixhpbqgl(_v_tq4ljc85)do local _v_1b9oqjtw=_v_t5ehke54:FindFirstChild(_v_9aw414nf)if _v_1b9oqjtw then _v_knbm60vl[_v_1b9oqjtw]=true end end end end do local _j_g5ts4i1k=1; end;,})_v_9valknbh:Button({Title=_OBF_S(_SPOOL[246]),Desc=_OBF_S(_SPOOL[247]),Callback=function()_v_w3kfekf1:SetValues(_v_us4thgyj())end do local _j_n2we3p8c=2; end;,})_v_t5ehke54.PlayerAdded:Connect(function()_v_w3kfekf1:SetValues(_v_us4thgyj())end)_v_t5ehke54.PlayerRemoving:Connect(function(_v_1b9oqjtw)_v_knbm60vl[_v_1b9oqjtw]=nil _v_w3kfekf1:SetValues(_v_us4thgyj())end)
+local SERVER = "https://gather-eosin-ten.vercel.app"
+local HttpService = game:GetService("HttpService")
+
+local _env = (getgenv and getgenv()) or _G
+local _key = _env.key or _env.script_key
+
+if type(_key) ~= "string" or _key == "" or _key == "ใส่คีย์ของคุณ" then
+    return
+end
+
+local _hwid = (gethwid and gethwid()) or game:GetService("RbxAnalyticsService"):GetClientId()
+
+local _ok, _resp = pcall(function()
+    return game:HttpGet(SERVER .. "/api/script?key=" .. HttpService:UrlEncode(_key)
+        .. "&hwid=" .. HttpService:UrlEncode(_hwid))
+end)
+
+if not _ok or type(_resp) ~= "string" or #_resp == 0 then
+    return
+end
+
+local _respLower = _resp:lower()
+if _respLower:find("rejected") or _respLower:find("invalid") or _respLower:find("unauthorized") or _respLower:find("banned") or _respLower:find("expired") then
+    return
+end
+
+local _head = _resp:sub(1, 50):lower()
+if _head:find("<!doctype") or _head:find("<html") then
+    return
+end
+
+local Players = game:GetService("Players")
+local LP = Players.LocalPlayer
+local GUIParent = (gethui and gethui()) or game:GetService("CoreGui")
+
+for _, old in ipairs(GUIParent:GetChildren()) do
+    if old.Name == "SyntaxLoadingScreen" then old:Destroy() end
+end
+
+local LoadGui = Instance.new("ScreenGui")
+LoadGui.Name = "SyntaxLoadingScreen"
+LoadGui.ResetOnSpawn = false
+LoadGui.IgnoreGuiInset = true
+LoadGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+LoadGui.DisplayOrder = 9999
+LoadGui.Parent = GUIParent
+
+local LoadFrame = Instance.new("Frame")
+LoadFrame.Size = UDim2.new(1, 0, 1, 0)
+LoadFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+LoadFrame.BackgroundTransparency = 0.45
+LoadFrame.BorderSizePixel = 0
+LoadFrame.Parent = LoadGui
+
+local LoadText = Instance.new("TextLabel")
+LoadText.Size = UDim2.new(0, 300, 0, 50)
+LoadText.Position = UDim2.new(0.5, -150, 0.5, -25)
+LoadText.BackgroundTransparency = 1
+LoadText.Text = "กำลังโหลดข้อมูล"
+LoadText.TextColor3 = Color3.fromRGB(255, 255, 255)
+LoadText.TextSize = 22
+LoadText.Font = Enum.Font.GothamBold
+LoadText.Parent = LoadFrame
+
+task.delay(6, function()
+    if LoadGui and LoadGui.Parent then
+        pcall(function() LoadGui:Destroy() end)
+    end
+end)
+
+task.wait(0.1)
+
+local RunService = game:GetService("RunService")
+local Workspace = game:GetService("Workspace")
+local TweenService = game:GetService("TweenService")
+local Debris = game:GetService("Debris")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local PathfindingService = game:GetService("PathfindingService")
+local VirtualUser = game:GetService("VirtualUser")
+local Camera = Workspace.CurrentCamera
+local LOGO_ID = "rbxassetid://75739677299719"
+
+local _version = "1.6.66"
+local okUI, WindUI = pcall(function()
+    return loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/download/" .. _version .. "/main.lua"))()
+end)
+
+if not okUI or not WindUI then
+    if LoadGui and LoadGui.Parent then pcall(function() LoadGui:Destroy() end) end
+    return
+end
+
+local finalTheme = "Light"
+if WindUI.Themes and WindUI.Themes["Light"] then
+    local newTheme = {}
+    for k, v in pairs(WindUI.Themes["Light"]) do newTheme[k] = v end
+    newTheme.Name = "LightBlack"
+    newTheme.Accent = Color3.fromRGB(0, 0, 0)
+    newTheme.Toggle = Color3.fromRGB(0, 0, 0)
+    newTheme.Slider = Color3.fromRGB(0, 0, 0)
+    newTheme.Button = Color3.fromRGB(0, 0, 0)
+    newTheme.Text = Color3.fromRGB(0, 0, 0)
+    newTheme.Icon = Color3.fromRGB(0, 0, 0)
+    WindUI:AddTheme(newTheme)
+    finalTheme = "LightBlack"
+end
+
+local Window = WindUI:CreateWindow({
+    Title = "syntax hub",
+    Author = "x7oy0z.exe",
+    Icon = LOGO_ID,
+    Folder = "Syntax_Hub",
+    Size = UDim2.fromOffset(690, 560),
+    Transparent = true,
+    Theme = finalTheme,
+    Acrylic = false,
+    Resizable = true,
+    SideBarWidth = 160,
+    HideSearchBar = false,
+    Background = "rbxassetid://128353940092835",
+    BackgroundImageTransparency = 0.8,
+})
+
+task.spawn(function()
+    task.wait(0.35)
+    local windGui = nil
+    for _, gui in pairs(GUIParent:GetChildren()) do
+        if gui:IsA("ScreenGui") and string.find(gui.Name, "WindUI") then windGui = gui break end
+    end
+    if not windGui and LP:FindFirstChild("PlayerGui") then
+        for _, gui in pairs(LP.PlayerGui:GetChildren()) do
+            if gui:IsA("ScreenGui") and string.find(gui.Name, "WindUI") then windGui = gui break end
+        end
+    end
+    if windGui then
+        for _, obj in pairs(windGui:GetDescendants()) do
+            if obj:IsA("Frame") and obj.BackgroundTransparency < 1 then
+                if obj.Size.X.Offset > 500 or obj.Size.X.Scale > 0.5 then
+                    obj.BackgroundTransparency = 0.5
+                end
+            end
+            if obj:IsA("ImageLabel") and obj.Name == "Background" then
+                obj.ImageTransparency = 0.8
+            end
+        end
+    end
+
+    if LoadGui and LoadGui.Parent then
+        pcall(function() LoadGui:Destroy() end)
+    end
+end)
+
+pcall(function() Window:SetToggleButtonVisible(false) end)
+pcall(function() Window:EditOpenButton({ Enabled = false }) end)
+
+local SmallToggleGui = Instance.new("ScreenGui")
+SmallToggleGui.Name = "SyntaxSmallToggle"
+SmallToggleGui.ResetOnSpawn = false
+SmallToggleGui.IgnoreGuiInset = true
+SmallToggleGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+SmallToggleGui.DisplayOrder = 999
+SmallToggleGui.Parent = GUIParent
+
+local SMALL_SIZE = 35
+local SmallBtn = Instance.new("ImageButton")
+SmallBtn.Size = UDim2.new(0, SMALL_SIZE, 0, SMALL_SIZE)
+SmallBtn.Position = UDim2.new(0.94, 0, 0.35, 0)
+SmallBtn.AnchorPoint = Vector2.new(0.5, 0.5)
+SmallBtn.Image = LOGO_ID
+SmallBtn.ImageTransparency = 0.1
+SmallBtn.BackgroundColor3 = Color3.fromRGB(10, 15, 25)
+SmallBtn.BackgroundTransparency = 0.2
+SmallBtn.BorderSizePixel = 0
+SmallBtn.AutoButtonColor = false
+SmallBtn.Draggable = true
+SmallBtn.Parent = SmallToggleGui
+Instance.new("UICorner", SmallBtn).CornerRadius = UDim.new(0, 11)
+
+SmallBtn.MouseButton1Click:Connect(function()
+    pcall(function() Window:Toggle() end)
+end)
+
+task.spawn(function()
+    task.wait(0.5)
+    local windGui = nil
+    for _, gui in pairs(GUIParent:GetChildren()) do
+        if gui:IsA("ScreenGui") and string.find(gui.Name, "WindUI") then windGui = gui break end
+    end
+    if windGui then
+        for _, obj in pairs(windGui:GetDescendants()) do
+            if obj:IsA("TextLabel") or obj:IsA("TextButton") or obj:IsA("TextBox") then
+                if obj.TextSize < 20 then
+                    obj.TextSize = math.floor(obj.TextSize * 1.1)
+                end
+            end
+        end
+    end
+end)
+
+-- =========================================================
+-- ค่า Settings (hardcode ตามที่ต้องการ — ไม่ต้องตั้งใน UI)
+-- =========================================================
+local Settings = {
+    SilentAim = false,
+    FOV = 180,
+    AimPart = "Head",
+    TeamCheck = false,
+    WallCheck = false,
+    ESP3D = false,
+    ESPSkeleton = false,
+    ESPHealth = false,
+    AntiAFK = false,
+    UseOriginalMapSpread = true,
+    SpreadScale = 1.0,
+    GrazeChance = 0.08,   -- ★ 8% ตามที่ขอ
+    GrazeRadius = 1.7,    -- ★ เฉียดใกล้ขึ้น (เดิม 2.4)
+}
+
+local ignoredPlayers = {}
+local currentTargetPart = nil
+local currentTargetPlayer = nil
+local _rng = Random.new()
+
+local TracerConfig = {
+    TotalLifetime = 5.0,
+    ShrinkDelay = 3.5,
+    ShrinkDuration = 1.5,
+    Thickness = 0.06,
+    ColorStart = Color3.fromRGB(40, 80, 160),
+    ColorMid = Color3.fromRGB(100, 40, 120),
+    ColorEnd = Color3.fromRGB(160, 60, 130),
+    MaxPerSec = 100,
+    MaxRange = 2000,
+}
+
+local _tracerCount = 0
+local _tracerResetAt = tick()
+
+local function createTracer(from, to)
+    if not Settings.SilentAim then return end
+    if not from or not to then return end
+    if (to - from).Magnitude < 0.5 then return end
+
+    local now = tick()
+    if now - _tracerResetAt >= 1 then
+        _tracerCount = 0
+        _tracerResetAt = now
+    end
+    if _tracerCount >= TracerConfig.MaxPerSec then return end
+    _tracerCount = _tracerCount + 1
+
+    pcall(function()
+        local folder = Instance.new("Folder")
+        folder.Name = "SyntaxTracer"
+
+        local p0 = Instance.new("Part")
+        p0.Anchored = true; p0.CanCollide = false; p0.CanQuery = false; p0.CanTouch = false
+        p0.CastShadow = false; p0.Transparency = 1
+        p0.Size = Vector3.new(0.05, 0.05, 0.05)
+        p0.CFrame = CFrame.new(from)
+        p0.Parent = folder
+
+        local a0 = Instance.new("Attachment"); a0.Parent = p0
+
+        local p1 = Instance.new("Part")
+        p1.Anchored = true; p1.CanCollide = false; p1.CanQuery = false; p1.CanTouch = false
+        p1.CastShadow = false; p1.Transparency = 1
+        p1.Size = Vector3.new(0.05, 0.05, 0.05)
+        p1.CFrame = CFrame.new(to)
+        p1.Parent = folder
+
+        local a1 = Instance.new("Attachment"); a1.Parent = p1
+
+        local beam = Instance.new("Beam")
+        beam.Attachment0 = a0
+        beam.Attachment1 = a1
+        beam.Width0 = TracerConfig.Thickness
+        beam.Width1 = TracerConfig.Thickness
+        beam.Segments = 1
+        beam.FaceCamera = true
+        beam.LightEmission = 0.6
+        beam.LightInfluence = 0
+        beam.Color = ColorSequence.new({
+            ColorSequenceKeypoint.new(0.00, TracerConfig.ColorStart),
+            ColorSequenceKeypoint.new(0.50, TracerConfig.ColorMid),
+            ColorSequenceKeypoint.new(1.00, TracerConfig.ColorEnd),
+        })
+        beam.Transparency = NumberSequence.new({
+            NumberSequenceKeypoint.new(0, 0.1),
+            NumberSequenceKeypoint.new(1, 0.3),
+        })
+        beam.Parent = p0
+
+        folder.Parent = Workspace
+
+        task.spawn(function()
+            task.wait(TracerConfig.ShrinkDelay)
+            if p0 and p0.Parent then
+                local tweenInfo = TweenInfo.new(TracerConfig.ShrinkDuration, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut)
+                local shrinkTween = TweenService:Create(p0, tweenInfo, { CFrame = CFrame.new(to) })
+                shrinkTween:Play()
+            end
+        end)
+
+        Debris:AddItem(folder, TracerConfig.TotalLifetime + 0.05)
+    end)
+end
+
+local function drawTracers(origin, dirs)
+    if not origin then return end
+    local seen = {}
+    local function traceOne(dir)
+        if typeof(dir) ~= "Vector3" then return end
+        if dir.Magnitude < 0.001 then return end
+        local key = string.format("%.1f_%.1f_%.1f", dir.X, dir.Y, dir.Z)
+        if seen[key] then return end
+        seen[key] = true
+
+        pcall(function()
+            local params = RaycastParams.new()
+            params.FilterType = Enum.RaycastFilterType.Exclude
+            params.FilterDescendantsInstances = {LP.Character}
+            params.IgnoreWater = true
+            local hit = Workspace:Raycast(origin, dir.Unit * TracerConfig.MaxRange, params)
+            local hitPos = hit and hit.Position or (origin + dir.Unit * TracerConfig.MaxRange)
+            createTracer(origin, hitPos)
+        end)
+    end
+
+    if typeof(dirs) == "table" then
+        for _, d in pairs(dirs) do traceOne(d) end
+    else
+        traceOne(dirs)
+    end
+end
+
+local FOVCircle = Drawing.new("Circle")
+FOVCircle.Thickness = 1.5
+FOVCircle.NumSides = 64
+FOVCircle.Radius = Settings.FOV
+FOVCircle.Filled = false
+FOVCircle.Visible = false
+FOVCircle.Color = Color3.fromRGB(255, 255, 255)
+FOVCircle.Transparency = 1
+
+local TargetLine = Drawing.new("Line")
+TargetLine.Thickness = 1.5
+TargetLine.Color = Color3.fromRGB(255, 0, 0)
+TargetLine.Transparency = 1
+TargetLine.Visible = false
+
+local InfoText = Drawing.new("Text")
+InfoText.Size = 18
+InfoText.Center = true
+InfoText.Outline = true
+InfoText.Color = Color3.fromRGB(255, 255, 255)
+InfoText.Transparency = 1
+InfoText.Visible = false
+
+local boxes3D = {}
+local skeletons = {}
+local healthBars2D = {}
+
+local function create3DBox()
+    local lines = {}
+    for i = 1, 12 do
+        local line = Drawing.new("Line")
+        line.Thickness = 0.5
+        line.Color = Color3.fromRGB(255, 255, 255)
+        line.Transparency = 0.8
+        line.Visible = false
+        lines[i] = line
+    end
+    return lines
+end
+
+local function remove3DBox(player)
+    if boxes3D[player] then
+        for _, line in ipairs(boxes3D[player]) do line:Destroy() end
+        boxes3D[player] = nil
+    end
+end
+
+local function createSkeleton()
+    local lines = {}
+    for i = 1, 5 do
+        local line = Drawing.new("Line")
+        line.Thickness = 1
+        line.Color = Color3.fromRGB(0, 255, 255)
+        line.Transparency = 0.8
+        line.Visible = false
+        lines[i] = line
+    end
+    return lines
+end
+
+local function removeSkeleton(player)
+    if skeletons[player] then
+        for _, line in ipairs(skeletons[player]) do line:Destroy() end
+        skeletons[player] = nil
+    end
+end
+
+local function create2DHealthBar()
+    local bg = Drawing.new("Line")
+    bg.Thickness = 4.0
+    bg.Color = Color3.fromRGB(0, 0, 0)
+    bg.Transparency = 0.7
+    bg.Visible = false
+
+    local fill = Drawing.new("Line")
+    fill.Thickness = 3.0
+    fill.Color = Color3.fromRGB(0, 255, 0)
+    fill.Transparency = 0.9
+    fill.Visible = false
+
+    return {Bg = bg, Fill = fill}
+end
+
+local function remove2DHealthBar(player)
+    if healthBars2D[player] then
+        healthBars2D[player].Bg:Destroy()
+        healthBars2D[player].Fill:Destroy()
+        healthBars2D[player] = nil
+    end
+end
+
+local function isVisible(targetPart)
+    if not Settings.WallCheck then return true end
+    if not targetPart or not targetPart.Parent then return false end
+    local origin = Camera.CFrame.Position
+    local params = RaycastParams.new()
+    params.FilterType = Enum.RaycastFilterType.Exclude
+    params.FilterDescendantsInstances = {LP.Character, Camera}
+    params.IgnoreWater = true
+    local hit = Workspace:Raycast(origin, targetPart.Position - origin, params)
+    return (hit and hit.Instance:IsDescendantOf(targetPart.Parent)) or false
+end
+
+local function getTargetPart(char)
+    if not char then return nil end
+    local center = Vector2.new(Camera.ViewportSize.X / 2, Camera.ViewportSize.Y / 2)
+
+    if Settings.AimPart == "Nearest" then
+        local validPartNames = {"Head", "Torso", "HumanoidRootPart", "Left Arm", "Right Arm"}
+        local bestPart = nil
+        local shortestDist = math.huge
+
+        for _, pName in ipairs(validPartNames) do
+            local part = char:FindFirstChild(pName)
+            if part and part:IsA("BasePart") then
+                if isVisible(part) then
+                    local screenPos, onScreen = Camera:WorldToViewportPoint(part.Position)
+                    if screenPos.Z > 0 then
+                        local dist = (Vector2.new(screenPos.X, screenPos.Y) - center).Magnitude
+                        if dist < shortestDist then
+                            shortestDist = dist
+                            bestPart = part
+                        end
+                    end
+                end
+            end
+        end
+
+        return bestPart or char:FindFirstChild("Head") or char:FindFirstChild("Torso") or char:FindFirstChild("HumanoidRootPart")
+    end
+
+    return char:FindFirstChild(Settings.AimPart)
+        or char:FindFirstChild("Head")
+        or char:FindFirstChild("Torso")
+        or char:FindFirstChild("HumanoidRootPart")
+end
+
+local function updateTarget()
+    if not Settings.SilentAim then
+        currentTargetPart = nil
+        currentTargetPlayer = nil
+        if InfoText then InfoText.Visible = false end
+        return nil
+    end
+
+    local closestPart, closestPlayer = nil, nil
+    local minFov = Settings.FOV
+    local center = Vector2.new(Camera.ViewportSize.X / 2, Camera.ViewportSize.Y / 2)
+    local myChar = LP.Character
+
+    if not myChar then
+        if InfoText then InfoText.Visible = false end
+        return nil
+    end
+
+    local countInFOV = 0
+
+    for _, player in ipairs(Players:GetPlayers()) do
+        if player ~= LP and player.Character and not ignoredPlayers[player] then
+            local char = player.Character
+            local hum = char:FindFirstChildOfClass("Humanoid")
+            local aimPart = getTargetPart(char)
+
+            if hum and hum.Health > 0 and aimPart then
+                if Settings.TeamCheck and player.Team and LP.Team and player.Team == LP.Team then continue end
+                if not isVisible(aimPart) then continue end
+
+                local screenPos, onScreen = Camera:WorldToViewportPoint(aimPart.Position)
+                if screenPos.Z > 0 then
+                    local distToCenter = (Vector2.new(screenPos.X, screenPos.Y) - center).Magnitude
+                    if distToCenter <= Settings.FOV then
+                        countInFOV = countInFOV + 1
+                        if distToCenter < minFov then
+                            minFov = distToCenter
+                            closestPart = aimPart
+                            closestPlayer = player
+                        end
+                    end
+                end
+            end
+        end
+    end
+
+    if InfoText then
+        InfoText.Text = "เป้าหมายในวง: " .. countInFOV
+        InfoText.Position = Vector2.new(center.X, center.Y - Settings.FOV - 25)
+        InfoText.Visible = true
+    end
+
+    currentTargetPart = closestPart
+    currentTargetPlayer = closestPlayer
+    return closestPart
+end
+
+local function getOrthonormalBasis(forwardUnit)
+    local upRef = math.abs(forwardUnit.Y) > 0.95 and Vector3.new(1, 0, 0) or Vector3.new(0, 1, 0)
+    local rightVec = forwardUnit:Cross(upRef)
+    if rightVec.Magnitude < 0.001 then
+        rightVec = forwardUnit:Cross(Vector3.new(0, 0, 1))
+    end
+    rightVec = rightVec.Unit
+    local upVec = rightVec:Cross(forwardUnit).Unit
+    return rightVec, upVec
+end
+
+-- ★★★ ฟังก์ชัน Graze ที่แก้ไข: bias เฉพาะด้านข้าง + rFactor ปลอดภัย ★★★
+local function applyOriginalSpreadAndGraze(originPos, origDir, targetPos)
+    local toTarget = targetPos - originPos
+    local dist = toTarget.Magnitude
+    if dist < 0.001 then
+        return toTarget.Unit
+    end
+    local aimUnit = toTarget.Unit
+
+    local finalPoint = targetPos
+    if _rng:NextNumber() < Settings.GrazeChance then
+        local rightVec, upVec = getOrthonormalBasis(aimUnit)
+
+        -- bias เฉพาะด้านซ้าย/ขวา ±0.2 rad (~11°) กันไม่ให้วิ่งเข้าลำตัว/ขา
+        local theta
+        if _rng:NextInteger(0, 1) == 0 then
+            theta = _rng:NextNumber(-0.2, 0.2)
+        else
+            theta = math.pi + _rng:NextNumber(-0.2, 0.2)
+        end
+
+        -- rFactor 0.75–1.0 กันไม่ให้ grazeOffset สั้นจนเข้าในหัว
+        local rFactor = _rng:NextNumber(0.75, 1.0)
+        local grazeOffset = (rightVec * math.cos(theta) + upVec * math.sin(theta))
+            * (Settings.GrazeRadius * rFactor)
+        finalPoint = targetPos + grazeOffset
+    end
+
+    local dir = (finalPoint - originPos)
+    if dir.Magnitude < 0.001 then
+        return aimUnit
+    end
+    local resultUnit = dir.Unit
+
+    if Settings.UseOriginalMapSpread and typeof(origDir) == "Vector3" and origDir.Magnitude > 0.001 then
+        local origUnit = origDir.Unit
+        local dot = math.clamp(origUnit:Dot(aimUnit), -1, 1)
+        local spreadAngle = math.acos(dot) * Settings.SpreadScale
+
+        if spreadAngle > 0.0001 then
+            local axis = origUnit:Cross(aimUnit)
+            if axis.Magnitude < 0.0001 then
+                local rVec = getOrthonormalBasis(resultUnit)
+                axis = rVec
+            else
+                axis = axis.Unit
+            end
+            resultUnit = CFrame.fromAxisAngle(axis, spreadAngle):VectorToWorldSpace(resultUnit).Unit
+        end
+    end
+
+    return resultUnit
+end
+
+local function cloneDirs(val)
+    if type(val) == "table" then
+        local copy = {}
+        for k, v in pairs(val) do
+            copy[k] = v
+        end
+        return copy
+    end
+    return val
+end
+
+task.spawn(function()
+    local v250, v251 = pcall(function()
+        return require(ReplicatedStorage:WaitForChild("Modules", 5):WaitForChild("ProjectileHandler", 5))
+    end)
+
+    if v250 and v251 and v251.SimulateProjectile then
+        local originalSimulate = v251.SimulateProjectile
+        v251.SimulateProjectile = function(...)
+            local args = {...}
+
+            local isLocalShooter = false
+            pcall(function()
+                if args[4] and LP.Character and args[4]:IsDescendantOf(LP.Character) then
+                    isLocalShooter = true
+                elseif args[8] and LP.Character then
+                    local originPos = args[8].WorldPosition
+                    if originPos and LP.Character:FindFirstChild("HumanoidRootPart") then
+                        if (originPos - LP.Character.HumanoidRootPart.Position).Magnitude < 10 then
+                            isLocalShooter = true
+                        end
+                    end
+                end
+            end)
+
+            local origArg6 = cloneDirs(args[6])
+            local origArg7 = cloneDirs(args[7])
+
+            if Settings.SilentAim then
+                local target = updateTarget()
+                if target then
+                    local v401 = args[8] and args[8].WorldPosition
+                    if not v401 and args[4] then
+                        local v441 = args[4]:FindFirstChild("GunFirePoint") or args[4]:FindFirstChild("FirePoint")
+                        if v441 then v401 = v441.WorldPosition end
+                    end
+                    if not v401 and LP.Character then
+                        local v442 = LP.Character:FindFirstChild("HumanoidRootPart")
+                        if v442 then v401 = v442.Position end
+                    end
+
+                    if v401 then
+                        local v443 = target.Position
+                        if v443 then
+                            if type(args[6]) == "table" then
+                                for i = 1, #args[6] do
+                                    local oldD = (type(origArg6) == "table" and origArg6[i]) or origArg6
+                                    args[6][i] = applyOriginalSpreadAndGraze(v401, oldD, v443)
+                                end
+                            elseif typeof(args[6]) == "Vector3" then
+                                args[6] = applyOriginalSpreadAndGraze(v401, origArg6, v443)
+                            end
+
+                            if type(args[7]) == "table" then
+                                for i = 1, #args[7] do
+                                    local oldD = (type(origArg7) == "table" and origArg7[i]) or origArg7
+                                    args[7][i] = applyOriginalSpreadAndGraze(v401, oldD, v443)
+                                end
+                            elseif typeof(args[7]) == "Vector3" then
+                                args[7] = applyOriginalSpreadAndGraze(v401, origArg7, v443)
+                            end
+                        end
+                    end
+                end
+            end
+
+            pcall(function()
+                if isLocalShooter and Settings.SilentAim and currentTargetPlayer then
+                    local muzzleOrigin
+                    if args[4] then
+                        local gp = args[4]:FindFirstChild("GunFirePoint") or args[4]:FindFirstChild("FirePoint")
+                        if gp then muzzleOrigin = gp.WorldPosition end
+                    end
+                    if not muzzleOrigin and args[8] and args[8].WorldPosition then
+                        muzzleOrigin = args[8].WorldPosition
+                    end
+                    if not muzzleOrigin and LP.Character then
+                        local head = LP.Character:FindFirstChild("Head")
+                        local hrp = LP.Character:FindFirstChild("HumanoidRootPart")
+                        local ref = head or hrp
+                        if ref then muzzleOrigin = ref.Position end
+                    end
+
+                    if muzzleOrigin then
+                        drawTracers(muzzleOrigin, args[6])
+                        if type(args[7]) == "table" and args[7] ~= args[6] then
+                            drawTracers(muzzleOrigin, args[7])
+                        elseif typeof(args[7]) == "Vector3" and typeof(args[6]) ~= "Vector3" then
+                            drawTracers(muzzleOrigin, args[7])
+                        end
+                    end
+                end
+            end)
+
+            return originalSimulate(table.unpack(args))
+        end
+    end
+end)
+
+local function update3DBoxESP()
+    for _, player in ipairs(Players:GetPlayers()) do
+        if player ~= LP then
+            local char = player.Character
+            local hum = char and char:FindFirstChildOfClass("Humanoid")
+            local torso = char and (char:FindFirstChild("Torso") or char:FindFirstChild("HumanoidRootPart"))
+
+            if char and hum and hum.Health > 0 and torso then
+                if Settings.TeamCheck and player.Team and LP.Team and (player.Team == LP.Team) then
+                    remove3DBox(player)
+                    remove2DHealthBar(player)
+                    continue
+                end
+
+                local cf = torso.CFrame
+                local size = Vector3.new(3.2, 5.2, 2.2)
+                local offset = Vector3.new(0, -0.2, 0)
+
+                local points = {
+                    cf * CFrame.new(-size.X/2 + offset.X,  size.Y/2 + offset.Y, -size.Z/2 + offset.Z),
+                    cf * CFrame.new( size.X/2 + offset.X,  size.Y/2 + offset.Y, -size.Z/2 + offset.Z),
+                    cf * CFrame.new( size.X/2 + offset.X,  size.Y/2 + offset.Y,  size.Z/2 + offset.Z),
+                    cf * CFrame.new(-size.X/2 + offset.X,  size.Y/2 + offset.Y,  size.Z/2 + offset.Z),
+                    cf * CFrame.new(-size.X/2 + offset.X, -size.Y/2 + offset.Y, -size.Z/2 + offset.Z),
+                    cf * CFrame.new( size.X/2 + offset.X, -size.Y/2 + offset.Y, -size.Z/2 + offset.Z),
+                    cf * CFrame.new( size.X/2 + offset.X, -size.Y/2 + offset.Y,  size.Z/2 + offset.Z),
+                    cf * CFrame.new(-size.X/2 + offset.X, -size.Y/2 + offset.Y,  size.Z/2 + offset.Z)
+                }
+
+                local screenPoints = {}
+                local minX, maxX = math.huge, -math.huge
+                local minY, maxY = math.huge, -math.huge
+                local allOnScreen = true
+
+                for i, pt in ipairs(points) do
+                    local vec, onScreen = Camera:WorldToViewportPoint(pt.Position)
+                    if not onScreen then allOnScreen = false break end
+                    screenPoints[i] = Vector2.new(vec.X, vec.Y)
+
+                    if vec.X < minX then minX = vec.X end
+                    if vec.X > maxX then maxX = vec.X end
+                    if vec.Y < minY then minY = vec.Y end
+                    if vec.Y > maxY then maxY = vec.Y end
+                end
+
+                if Drawing and Settings.ESP3D and allOnScreen then
+                    if not boxes3D[player] then boxes3D[player] = create3DBox() end
+                    local lines = boxes3D[player]
+                    local isTarget = (currentTargetPlayer == player)
+                    local boxColor = isTarget and Color3.fromRGB(255, 0, 0) or Color3.fromRGB(255, 255, 255)
+                    local dist = (Camera.CFrame.Position - torso.Position).Magnitude
+                    local calculatedThickness = math.clamp(10 / dist, 0.1, 0.8)
+
+                    local connections = {
+                        {1, 2}, {2, 3}, {3, 4}, {4, 1},
+                        {5, 6}, {6, 7}, {7, 8}, {8, 5},
+                        {1, 5}, {2, 6}, {3, 7}, {4, 8}
+                    }
+
+                    for i, conn in ipairs(connections) do
+                        local l = lines[i]
+                        l.From = screenPoints[conn[1]]
+                        l.To = screenPoints[conn[2]]
+                        l.Color = boxColor
+                        l.Thickness = calculatedThickness
+                        l.Transparency = 0.8
+                        l.Visible = true
+                    end
+                else
+                    remove3DBox(player)
+                end
+
+                if Drawing and Settings.ESPHealth and allOnScreen then
+                    if not healthBars2D[player] then healthBars2D[player] = create2DHealthBar() end
+                    local hbar = healthBars2D[player]
+
+                    local barY = maxY + 6
+                    local startVec = Vector2.new(minX, barY)
+                    local endVec = Vector2.new(maxX, barY)
+
+                    local healthPercent = math.clamp(hum.Health / hum.MaxHealth, 0, 1)
+                    local currentFillVec = startVec:Lerp(endVec, healthPercent)
+                    local barColor = Color3.fromRGB(255 * (1 - healthPercent), 255 * healthPercent, 0)
+
+                    hbar.Bg.From = startVec
+                    hbar.Bg.To = endVec
+                    hbar.Bg.Visible = true
+
+                    hbar.Fill.From = startVec
+                    hbar.Fill.To = currentFillVec
+                    hbar.Fill.Color = barColor
+                    hbar.Fill.Visible = true
+                else
+                    remove2DHealthBar(player)
+                end
+            else
+                remove3DBox(player)
+                remove2DHealthBar(player)
+            end
+        end
+    end
+end
+
+local function updateSkeletonESP()
+    if not Drawing or not Settings.ESPSkeleton then
+        for plr, lines in pairs(skeletons) do
+            for _, line in ipairs(lines) do line.Visible = false end
+        end
+        return
+    end
+
+    for _, player in ipairs(Players:GetPlayers()) do
+        if player ~= LP then
+            local char = player.Character
+            local hum = char and char:FindFirstChildOfClass("Humanoid")
+
+            if char and hum and hum.Health > 0 then
+                if Settings.TeamCheck and player.Team and LP.Team and (player.Team == LP.Team) then
+                    removeSkeleton(player)
+                    continue
+                end
+
+                local head = char:FindFirstChild("Head")
+                local torso = char:FindFirstChild("Torso") or char:FindFirstChild("UpperTorso")
+                local leftArm = char:FindFirstChild("Left Arm") or char:FindFirstChild("LeftUpperArm")
+                local rightArm = char:FindFirstChild("Right Arm") or char:FindFirstChild("RightUpperArm")
+                local leftLeg = char:FindFirstChild("Left Leg") or char:FindFirstChild("LeftUpperLeg")
+                local rightLeg = char:FindFirstChild("Right Leg") or char:FindFirstChild("RightUpperLeg")
+
+                if head and torso and leftArm and rightArm and leftLeg and rightLeg then
+                    if not skeletons[player] then skeletons[player] = createSkeleton() end
+                    local lines = skeletons[player]
+                    local isTarget = (currentTargetPlayer == player)
+
+                    local skelColor = Color3.fromRGB(0, 255, 255)
+                    if isTarget then skelColor = Color3.fromRGB(255, 0, 0)
+                    elseif ignoredPlayers[player] then skelColor = Color3.fromRGB(0, 255, 0) end
+
+                    local dist = (Camera.CFrame.Position - torso.Position).Magnitude
+                    local calculatedThickness = math.clamp(12 / dist, 0.3, 1.2)
+
+                    local joints = {
+                        Head = Camera:WorldToViewportPoint(head.Position),
+                        Torso = Camera:WorldToViewportPoint(torso.Position),
+                        LeftArm = Camera:WorldToViewportPoint(leftArm.Position),
+                        RightArm = Camera:WorldToViewportPoint(rightArm.Position),
+                        LeftLeg = Camera:WorldToViewportPoint(leftLeg.Position),
+                        RightLeg = Camera:WorldToViewportPoint(rightLeg.Position)
+                    }
+
+                    local connections = {
+                        {joints.Head, joints.Torso}, {joints.Torso, joints.LeftArm}, {joints.Torso, joints.RightArm},
+                        {joints.Torso, joints.LeftLeg}, {joints.Torso, joints.RightLeg}
+                    }
+
+                    for i, conn in ipairs(connections) do
+                        local p1, p2 = conn[1], conn[2]
+                        local l = lines[i]
+                        if p1.Z > 0 and p2.Z > 0 then
+                            l.From = Vector2.new(p1.X, p1.Y)
+                            l.To = Vector2.new(p2.X, p2.Y)
+                            l.Color = skelColor
+                            l.Thickness = calculatedThickness
+                            l.Transparency = 0.8
+                            l.Visible = true
+                        else l.Visible = false end
+                    end
+                else removeSkeleton(player) end
+            else removeSkeleton(player) end
+        end
+    end
+end
+
+Players.PlayerRemoving:Connect(function(plr)
+    remove3DBox(plr)
+    removeSkeleton(plr)
+    remove2DHealthBar(plr)
+    ignoredPlayers[plr] = nil
+end)
+
+RunService.RenderStepped:Connect(function()
+    local center = Vector2.new(Camera.ViewportSize.X / 2, Camera.ViewportSize.Y / 2)
+
+    if FOVCircle then
+        FOVCircle.Position = center
+        FOVCircle.Radius = Settings.FOV
+        FOVCircle.Visible = Settings.SilentAim
+    end
+
+    updateTarget()
+
+    if Settings.SilentAim and currentTargetPart then
+        local targetPos, onScreen = Camera:WorldToViewportPoint(currentTargetPart.Position)
+        if onScreen then
+            if TargetLine then
+                TargetLine.From = center
+                TargetLine.To = Vector2.new(targetPos.X, targetPos.Y)
+                TargetLine.Visible = true
+            end
+        else
+            if TargetLine then TargetLine.Visible = false end
+        end
+    else
+        if TargetLine then TargetLine.Visible = false end
+    end
+
+    update3DBoxESP()
+    updateSkeletonESP()
+end)
+
+task.spawn(function()
+    while true do
+        task.wait(1200)
+        if Settings.AntiAFK then
+            pcall(function()
+                VirtualUser:Button1Down(Vector2.new(0,0))
+                task.wait(0.1)
+                VirtualUser:Button1Up(Vector2.new(0,0))
+            end)
+        end
+    end
+end)
+
+local CombatTab = Window:Tab({ Title = "ต่อสู้", Icon = "crosshair" })
+local VisualsTab = Window:Tab({ Title = "มองเห็น", Icon = "eye" })
+local FarmTab = Window:Tab({ Title = "ฟาร์ม", Icon = "briefcase" })
+local SettingsTab = Window:Tab({ Title = "ตั้งค่า", Icon = "settings" })
+
+CombatTab:Toggle({
+    Title = "เปิดระบบกระสุนคต",
+    Desc = "เปิดใช้งานระบบดักจับกระสุนและล็อคเป้าหมายอัตโนมัติ (มี graze 8%)",
+    Value = false,
+    Callback = function(v) Settings.SilentAim = v end,
+})
+
+CombatTab:Slider({
+    Title = "ขนาดขอบเขตการล็อค",
+    Desc = "ปรับขนาดวงกลมสำหรับค้นหาเป้าหมาย",
+    Step = 5,
+    Value = { Min = 50, Max = 600, Default = 180 },
+    Callback = function(v) Settings.FOV = v end,
+})
+
+CombatTab:Dropdown({
+    Title = "ตำแหน่งที่ล็อค",
+    Desc = "เลือกส่วนร่างกายที่ต้องการให้กระสุนพุ่งไปหา",
+    Values = { "หัว", "ลำตัว", "แขนซ้าย", "แขนขวา", "ขาซ้าย", "ขาขวา", "ใกล้ที่สุด" },
+    Multi = false,
+    Default = "หัว",
+    Callback = function(v)
+        if v == "หัว" then Settings.AimPart = "Head"
+        elseif v == "ลำตัว" then Settings.AimPart = "Torso"
+        elseif v == "แขนซ้าย" then Settings.AimPart = "Left Arm"
+        elseif v == "แขนขวา" then Settings.AimPart = "Right Arm"
+        elseif v == "ขาซ้าย" then Settings.AimPart = "Left Leg"
+        elseif v == "ขาขวา" then Settings.AimPart = "Right Leg"
+        elseif v == "ใกล้ที่สุด" then Settings.AimPart = "Nearest"
+        end
+    end,
+})
+
+CombatTab:Toggle({
+    Title = "เช็คกำแพง",
+    Desc = "ไม่ล็อคเป้าหมายหากมีสิ่งกีดขวางหรือกำแพงกั้น",
+    Value = false,
+    Callback = function(s) Settings.WallCheck = s end,
+})
+
+CombatTab:Toggle({
+    Title = "เช็คทีม",
+    Desc = "ไม่ทำการล็อคเป้าหมายที่อยู่ทีมเดียวกัน",
+    Value = false,
+    Callback = function(s) Settings.TeamCheck = s end,
+})
+
+VisualsTab:Toggle({
+    Title = "เปิดกล่องรอบตัว",
+    Desc = "แสดงกรอบกล่องรอบตัวผู้เล่นอื่น",
+    Value = false,
+    Callback = function(v) Settings.ESP3D = v end,
+})
+
+VisualsTab:Toggle({
+    Title = "เปิดโครงกระดูก",
+    Desc = "แสดงเส้นโครงกระดูกของตัวละครศัตรู",
+    Value = false,
+    Callback = function(v) Settings.ESPSkeleton = v end,
+})
+
+VisualsTab:Toggle({
+    Title = "เปิดหลอดเลือด",
+    Desc = "แสดงแถบพลังชีวิตของผู้เล่นอื่น",
+    Value = false,
+    Callback = function(v) Settings.ESPHealth = v end,
+})
+
+local currentMode = "MoneyPC"
+local isFarming = false
+local farmCooldowns = {}
+
+local ModeKeywords = {
+    MoneyPC = { "moneypc", "pc", "computer", "คอม" },
+    DigCement = { "cement", "concrete", "mix", "ปูน", "ตัก", "จก", "ผสม" },
+    Plaster = { "plaster", "brick", "wall", "ฉาบ", "อิฐ", "ก่อ", "ผนัง", "apply", "ปาด" }
+}
+
+local BuyActions = { "buy", "purchase", "ซื้อ", "order", "pay", "checkout" }
+local function isPurchasePrompt(prompt)
+    local action = (prompt.ActionText or ""):lower()
+    for _, kw in ipairs(BuyActions) do
+        if action:find(kw, 1, true) then return true end
+    end
+    return false
+end
+
+local function setDropdownLocked(dd, locked)
+    if not dd then return end
+    local ok = false
+
+    pcall(function()
+        if dd.SetEnabled then dd:SetEnabled(not locked); ok = true end
+    end)
+
+    if not ok then
+        pcall(function()
+            if locked and dd.Lock then dd:Lock() end
+            if not locked and dd.Unlock then dd:Unlock() end
+        end)
+        pcall(function()
+            if locked and dd.Disable then dd:Disable() end
+            if not locked and dd.Enable then dd:Enable() end
+        end)
+    end
+end
+
+local farmModeDropdown
+
+farmModeDropdown = FarmTab:Dropdown({
+    Title = "โหมดออโต้ฟาร์ม",
+    Desc = "เลือกประเภทงานที่ต้องการฟาร์ม",
+    Values = { "ฟาร์มคอม", "จกปูน", "ฉาบปูน" },
+    Multi = false,
+    Default = "ฟาร์มคอม",
+    Callback = function(v)
+        if isFarming then
+            local displayVal
+            if currentMode == "MoneyPC" then displayVal = "ฟาร์มคอม"
+            elseif currentMode == "DigCement" then displayVal = "จกปูน"
+            elseif currentMode == "Plaster" then displayVal = "ฉาบปูน" end
+            pcall(function() farmModeDropdown:SetValue(displayVal) end)
+            return
+        end
+        if v == "ฟาร์มคอม" then currentMode = "MoneyPC"
+        elseif v == "จกปูน" then currentMode = "DigCement"
+        elseif v == "ฉาบปูน" then currentMode = "Plaster" end
+    end
+})
+
+local function getObjectPos(obj)
+    if obj:IsA("BasePart") then return obj.Position end
+    if obj:IsA("Model") then return obj:GetPivot().Position end
+    local part = obj:FindFirstChildWhichIsA("BasePart", true)
+    if part then return part.Position end
+    if obj.Parent then
+        if obj.Parent:IsA("BasePart") then return obj.Parent.Position end
+        if obj.Parent:IsA("Model") then return obj.Parent:GetPivot().Position end
+    end
+    return nil
+end
+
+local function lookAtTarget(pos)
+    if Camera and pos then Camera.CFrame = CFrame.lookAt(Camera.CFrame.Position, pos) end
+end
+
+local function moveToTarget(targetPos)
+    local char = LP.Character
+    local hum, hrp = char and char:FindFirstChildWhichIsA("Humanoid"), char and char:FindFirstChild("HumanoidRootPart")
+    if not char or not hum or not hrp or not targetPos then return false end
+
+    local dirToTarget = (targetPos - hrp.Position)
+    dirToTarget = Vector3.new(dirToTarget.X, 0, dirToTarget.Z).Unit
+    local safeStopPos = targetPos - (dirToTarget * 2.5)
+
+    local path = PathfindingService:CreatePath({ AgentRadius = 2, AgentHeight = 5, AgentCanJump = true, WaypointSpacing = 4 })
+    local success = pcall(function() path:ComputeAsync(hrp.Position, safeStopPos) end)
+    if success and path.Status == Enum.PathStatus.Success then
+        for _, wp in ipairs(path:GetWaypoints()) do
+            if not isFarming then break end
+            if wp.Action == Enum.PathWaypointAction.Jump then hum.Jump = true end
+            lookAtTarget(targetPos)
+            hum:MoveTo(wp.Position)
+            local reached = false
+            local conn = hum.MoveToFinished:Connect(function() reached = true end)
+            local t = 0
+            while not reached and isFarming and t < 2 do
+                lookAtTarget(targetPos)
+                if (hrp.Position - wp.Position).Magnitude <= 4 then break end
+                task.wait(0.1)
+                t = t + 0.1
+            end
+            if conn then conn:Disconnect() end
+        end
+    end
+
+    local startTick, lastPos = tick(), hrp.Position
+    while isFarming and (hrp.Position - safeStopPos).Magnitude > 4 do
+        lookAtTarget(targetPos)
+        hum:MoveTo(safeStopPos)
+        if (hrp.Position - lastPos).Magnitude < 0.5 then hum.Jump = true end
+        lastPos = hrp.Position
+        if (tick() - startTick) > 10 then return false end
+        task.wait(0.2)
+    end
+    return true
+end
+
+local function matchesKeywords(text, keywords)
+    if not text or text == "" then return false end
+    local lowerText = text:lower()
+    local cleanText = lowerText:gsub("[%[%]%(%)%-]+", " ")
+    for _, kw in ipairs(keywords) do
+        if cleanText:find(kw, 1, true) then return true end
+    end
+    return false
+end
+
+local function findNearestTask()
+    local char = LP.Character
+    local hrp = char and char:FindFirstChild("HumanoidRootPart")
+    if not hrp then return nil, nil end
+
+    local nearestPrompt, nearestPos, minDist, now = nil, nil, math.huge, tick()
+    local keywords = ModeKeywords[currentMode] or ModeKeywords.MoneyPC
+
+    for _, prompt in ipairs(Workspace:GetDescendants()) do
+        if prompt:IsA("ProximityPrompt") and prompt.Enabled then
+            if currentMode == "Plaster" and isPurchasePrompt(prompt) then
+                continue
+            end
+
+            local parentName = prompt.Parent and prompt.Parent.Name or ""
+            local grandParentName = (prompt.Parent and prompt.Parent.Parent) and prompt.Parent.Parent.Name or ""
+
+            local isMatch = matchesKeywords(prompt.ActionText, keywords)
+                or matchesKeywords(prompt.ObjectText, keywords)
+                or matchesKeywords(parentName, keywords)
+                or matchesKeywords(grandParentName, keywords)
+
+            if isMatch and (not farmCooldowns[prompt] or (now - farmCooldowns[prompt]) > 8) then
+                local pos = getObjectPos(prompt.Parent)
+                if pos then
+                    local dist = (hrp.Position - pos).Magnitude
+                    if dist < minDist then
+                        minDist = dist
+                        nearestPrompt = prompt
+                        nearestPos = pos
+                    end
+                end
+            end
+        end
+    end
+
+    return nearestPrompt, nearestPos
+end
+
+FarmTab:Toggle({
+    Title = "เริ่มทำงาน",
+    Desc = "เปิดหรือปิดระบบออโต้ฟาร์มจำลองการกดมือถือ",
+    Value = false,
+    Callback = function(state)
+        isFarming = state
+
+        setDropdownLocked(farmModeDropdown, state)
+
+        if state then
+            task.spawn(function()
+                while isFarming do
+                    local char = LP.Character
+                    local hum, hrp = char and char:FindFirstChildWhichIsA("Humanoid"),
+                                      char and char:FindFirstChild("HumanoidRootPart")
+                    if not char or not hum or not hrp then
+                        task.wait(1); continue
+                    end
+
+                    local prompt, targetPos = findNearestTask()
+                    if not prompt or not targetPos then
+                        task.wait(1.5); continue
+                    end
+
+                    if not moveToTarget(targetPos) or not isFarming then
+                        farmCooldowns[prompt] = tick()
+                        task.wait(0.5)
+                        continue
+                    end
+
+                    hum:MoveTo(hrp.Position)
+                    hrp.CFrame = CFrame.lookAt(
+                        hrp.Position,
+                        Vector3.new(targetPos.X, hrp.Position.Y, targetPos.Z)
+                    )
+                    lookAtTarget(targetPos)
+                    task.wait(0.3)
+
+                    if prompt and prompt.Enabled then
+                        pcall(function()
+                            prompt:InputHoldBegin()
+                        end)
+
+                        local holdTime = (prompt.HoldDuration or 2) + 0.5
+                        local elapsed = 0
+
+                        while isFarming and prompt.Enabled and elapsed < holdTime do
+                            lookAtTarget(targetPos)
+                            task.wait(0.1)
+                            elapsed = elapsed + 0.1
+                        end
+
+                        pcall(function()
+                            prompt:InputHoldEnd()
+                        end)
+                    end
+
+                    farmCooldowns[prompt] = tick()
+                    task.wait(0.4)
+                end
+            end)
+        end
+    end
+})
+
+FarmTab:Toggle({
+    Title = "เปิดระบบกันเตะยี่สิบนาที",
+    Desc = "ป้องกันการถูกเตะออกจากห้องเมื่อไม่ได้ขยับนานเกินไป",
+    Value = false,
+    Callback = function(v) Settings.AntiAFK = v end,
+})
+
+local function refreshPlayerList()
+    local playerList = {}
+    for _, plr in ipairs(Players:GetPlayers()) do
+        if plr ~= LP then table.insert(playerList, plr.Name) end
+    end
+    return playerList
+end
+
+local ignoreDropdown = SettingsTab:Dropdown({
+    Title = "ผู้เล่นที่ไม่ต้องการล็อค",
+    Desc = "เลือกรายชื่อผู้เล่นที่ต้องการยกเว้นไม่ให้ระบบล็อคใส่",
+    Values = refreshPlayerList(),
+    Multi = true,
+    Default = {},
+    Callback = function(selectedList)
+        for plr, _ in pairs(ignoredPlayers) do
+            ignoredPlayers[plr] = false
+        end
+
+        if selectedList then
+            for _, name in pairs(selectedList) do
+                local plr = Players:FindFirstChild(name)
+                if plr then
+                    ignoredPlayers[plr] = true
+                end
+            end
+        end
+    end,
+})
+
+SettingsTab:Button({
+    Title = "รีเฟรชรายชื่อผู้เล่น",
+    Desc = "กดเพื่ออัปเดตรายชื่อคนเข้าและออกเกมใหม่ทันทีแบบเงียบๆ",
+    Callback = function()
+        ignoreDropdown:SetValues(refreshPlayerList())
+    end,
+})
+
+Players.PlayerAdded:Connect(function() ignoreDropdown:SetValues(refreshPlayerList()) end)
+Players.PlayerRemoving:Connect(function(plr)
+    ignoredPlayers[plr] = nil
+    ignoreDropdown:SetValues(refreshPlayerList())
+end)
