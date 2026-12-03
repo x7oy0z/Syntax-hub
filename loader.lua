@@ -174,7 +174,7 @@ SmallBtn.BorderSizePixel = 0
 SmallBtn.AutoButtonColor = false
 SmallBtn.Draggable = true
 SmallBtn.Parent = SmallToggleGui
-Instance.new("UICorner", SmallBtn).CornerRadius = UDim.new(0, 11)
+Instance.new("UICner", SmallBtn).CornerRadius = UDim.new(0, 11)
 
 SmallBtn.MouseButton1Click:Connect(function()
     pcall(function() Window:Toggle() end)
@@ -197,9 +197,6 @@ task.spawn(function()
     end
 end)
 
--- =========================================================
--- ค่า Settings (hardcode ตามที่ต้องการ — ไม่ต้องตั้งใน UI)
--- =========================================================
 local Settings = {
     SilentAim = false,
     FOV = 180,
@@ -212,8 +209,8 @@ local Settings = {
     AntiAFK = false,
     UseOriginalMapSpread = true,
     SpreadScale = 1.0,
-    GrazeChance = 0.08,   -- ★ 8% ตามที่ขอ
-    GrazeRadius = 1.7,    -- ★ เฉียดใกล้ขึ้น (เดิม 2.4)
+    GrazeChance = 0.08,
+    GrazeRadius = 1.65,
 }
 
 local ignoredPlayers = {}
@@ -539,7 +536,6 @@ local function getOrthonormalBasis(forwardUnit)
     return rightVec, upVec
 end
 
--- ★★★ ฟังก์ชัน Graze ที่แก้ไข: bias เฉพาะด้านข้าง + rFactor ปลอดภัย ★★★
 local function applyOriginalSpreadAndGraze(originPos, origDir, targetPos)
     local toTarget = targetPos - originPos
     local dist = toTarget.Magnitude
@@ -548,31 +544,18 @@ local function applyOriginalSpreadAndGraze(originPos, origDir, targetPos)
     end
     local aimUnit = toTarget.Unit
 
-    local finalPoint = targetPos
     if _rng:NextNumber() < Settings.GrazeChance then
         local rightVec, upVec = getOrthonormalBasis(aimUnit)
-
-        -- bias เฉพาะด้านซ้าย/ขวา ±0.2 rad (~11°) กันไม่ให้วิ่งเข้าลำตัว/ขา
-        local theta
-        if _rng:NextInteger(0, 1) == 0 then
-            theta = _rng:NextNumber(-0.2, 0.2)
-        else
-            theta = math.pi + _rng:NextNumber(-0.2, 0.2)
+        local theta = _rng:NextNumber(0, math.pi * 2)
+        local rFactor = _rng:NextNumber(0.80, 1.0)
+        local grazeOffset = (rightVec * math.cos(theta) + upVec * math.sin(theta)) * (Settings.GrazeRadius * rFactor)
+        local grazeDir = (targetPos + grazeOffset) - originPos
+        if grazeDir.Magnitude > 0.001 then
+            return grazeDir.Unit
         end
-
-        -- rFactor 0.75–1.0 กันไม่ให้ grazeOffset สั้นจนเข้าในหัว
-        local rFactor = _rng:NextNumber(0.75, 1.0)
-        local grazeOffset = (rightVec * math.cos(theta) + upVec * math.sin(theta))
-            * (Settings.GrazeRadius * rFactor)
-        finalPoint = targetPos + grazeOffset
     end
 
-    local dir = (finalPoint - originPos)
-    if dir.Magnitude < 0.001 then
-        return aimUnit
-    end
-    local resultUnit = dir.Unit
-
+    local resultUnit = aimUnit
     if Settings.UseOriginalMapSpread and typeof(origDir) == "Vector3" and origDir.Magnitude > 0.001 then
         local origUnit = origDir.Unit
         local dot = math.clamp(origUnit:Dot(aimUnit), -1, 1)
@@ -932,7 +915,7 @@ local SettingsTab = Window:Tab({ Title = "ตั้งค่า", Icon = "settin
 
 CombatTab:Toggle({
     Title = "เปิดระบบกระสุนคต",
-    Desc = "เปิดใช้งานระบบดักจับกระสุนและล็อคเป้าหมายอัตโนมัติ (มี graze 8%)",
+    Desc = "เปิดใช้งานระบบดักจับกระสุนและล็อคเป้าหมายอัตโนมัติ",
     Value = false,
     Callback = function(v) Settings.SilentAim = v end,
 })
