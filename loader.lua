@@ -207,11 +207,16 @@ local Settings = {
     ESPSkeleton = false,
     ESPHealth = false,
     AntiAFK = false,
+    UseOriginalMapSpread = true,
+    SpreadScale = 1.0,
+    GrazeChance = 0.16,
+    GrazeRadius = 2.4,
 }
 
 local ignoredPlayers = {}
 local currentTargetPart = nil
 local currentTargetPlayer = nil
+local _rng = Random.new()
 
 local TracerConfig = {
     TotalLifetime = 5.0,
@@ -520,6 +525,71 @@ local function updateTarget()
     return closestPart
 end
 
+local function getOrthonormalBasis(forwardUnit)
+    local upRef = math.abs(forwardUnit.Y) > 0.95 and Vector3.new(1, 0, 0) or Vector3.new(0, 1, 0)
+    local rightVec = forwardUnit:Cross(upRef)
+    if rightVec.Magnitude < 0.001 then
+        rightVec = forwardUnit:Cross(Vector3.new(0, 0, 1))
+    end
+    rightVec = rightVec.Unit
+    local upVec = rightVec:Cross(forwardUnit).Unit
+    return rightVec, upVec
+end
+
+local function applyOriginalSpreadAndGraze(originPos, origDir, targetPos)
+    local toTarget = targetPos - originPos
+    local dist = toTarget.Magnitude
+    if dist < 0.001 then
+        return toTarget.Unit
+    end
+    local aimUnit = toTarget.Unit
+
+    local finalPoint = targetPos
+    if _rng:NextNumber() < Settings.GrazeChance then
+        local rightVec, upVec = getOrthonormalBasis(aimUnit)
+        local theta = _rng:NextNumber(0, math.pi * 2)
+        local rFactor = math.sqrt(_rng:NextNumber(0.55, 1.0))
+        local grazeOffset = (rightVec * math.cos(theta) + upVec * math.sin(theta)) * (Settings.GrazeRadius * rFactor)
+        finalPoint = targetPos + grazeOffset
+    end
+
+    local dir = (finalPoint - originPos)
+    if dir.Magnitude < 0.001 then
+        return aimUnit
+    end
+    local resultUnit = dir.Unit
+
+    if Settings.UseOriginalMapSpread and typeof(origDir) == "Vector3" and origDir.Magnitude > 0.001 then
+        local origUnit = origDir.Unit
+        local dot = math.clamp(origUnit:Dot(aimUnit), -1, 1)
+        local spreadAngle = math.acos(dot) * Settings.SpreadScale
+
+        if spreadAngle > 0.0001 then
+            local axis = origUnit:Cross(aimUnit)
+            if axis.Magnitude < 0.0001 then
+                local rVec = getOrthonormalBasis(resultUnit)
+                axis = rVec
+            else
+                axis = axis.Unit
+            end
+            resultUnit = CFrame.fromAxisAngle(axis, spreadAngle):VectorToWorldSpace(resultUnit).Unit
+        end
+    end
+
+    return resultUnit
+end
+
+local function cloneDirs(val)
+    if type(val) == "table" then
+        local copy = {}
+        for k, v in pairs(val) do
+            copy[k] = v
+        end
+        return copy
+    end
+    return val
+end
+
 task.spawn(function()
     local v250, v251 = pcall(function()
         return require(ReplicatedStorage:WaitForChild("Modules", 5):WaitForChild("ProjectileHandler", 5))
@@ -544,6 +614,9 @@ task.spawn(function()
                 end
             end)
 
+            local origArg6 = cloneDirs(args[6])
+            local origArg7 = cloneDirs(args[7])
+
             if Settings.SilentAim then
                 local target = updateTarget()
                 if target then
@@ -560,14 +633,22 @@ task.spawn(function()
                     if v401 then
                         local v443 = target.Position
                         if v443 then
-                            local v450 = v443 - v401
-                            if v450.Magnitude > 0.001 then
-                                v450 = v450.Unit
-                                if type(args[6]) == "table" then for i = 1, #args[6] do args[6][i] = v450 end
-                                elseif type(args[6]) == "Vector3" then args[6] = v450 end
+                            if type(args[6]) == "table" then
+                                for i = 1, #args[6] do
+                                    local oldD = (type(origArg6) == "table" and origArg6[i]) or origArg6
+                                    args[6][i] = applyOriginalSpreadAndGraze(v401, oldD, v443)
+                                end
+                            elseif typeof(args[6]) == "Vector3" then
+                                args[6] = applyOriginalSpreadAndGraze(v401, origArg6, v443)
+                            end
 
-                                if type(args[7]) == "table" then for i = 1, #args[7] do args[7][i] = v450 end
-                                elseif type(args[7]) == "Vector3" then args[7] = v450 end
+                            if type(args[7]) == "table" then
+                                for i = 1, #args[7] do
+                                    local oldD = (type(origArg7) == "table" and origArg7[i]) or origArg7
+                                    args[7][i] = applyOriginalSpreadAndGraze(v401, oldD, v443)
+                                end
+                            elseif typeof(args[7]) == "Vector3" then
+                                args[7] = applyOriginalSpreadAndGraze(v401, origArg7, v443)
                             end
                         end
                     end
@@ -595,7 +676,7 @@ task.spawn(function()
                         drawTracers(muzzleOrigin, args[6])
                         if type(args[7]) == "table" and args[7] ~= args[6] then
                             drawTracers(muzzleOrigin, args[7])
-                        elseif type(args[7]) == "Vector3" and type(args[6]) ~= "Vector3" then
+                        elseif typeof(args[7]) == "Vector3" and typeof(args[6]) ~= "Vector3" then
                             drawTracers(muzzleOrigin, args[7])
                         end
                     end
@@ -626,14 +707,14 @@ local function update3DBoxESP()
                 local offset = Vector3.new(0, -0.2, 0)
 
                 local points = {
-                    cf * CFrame.new(-size.X/2 + offset.X, size.Y/2 + offset.Y, -size.Z/2 + offset.Z),
-                    cf * CFrame.new( size.X/2 + offset.X, size.Y/2 + offset.Y, -size.Z/2 + offset.Z),
-                    cf * CFrame.new( size.X/2 + offset.X, size.Y/2 + offset.Y, size.Z/2 + offset.Z),
-                    cf * CFrame.new(-size.X/2 + offset.X, size.Y/2 + offset.Y, -size.Z/2 + offset.Z),
+                    cf * CFrame.new(-size.X/2 + offset.X,  size.Y/2 + offset.Y, -size.Z/2 + offset.Z),
+                    cf * CFrame.new( size.X/2 + offset.X,  size.Y/2 + offset.Y, -size.Z/2 + offset.Z),
+                    cf * CFrame.new( size.X/2 + offset.X,  size.Y/2 + offset.Y,  size.Z/2 + offset.Z),
+                    cf * CFrame.new(-size.X/2 + offset.X,  size.Y/2 + offset.Y,  size.Z/2 + offset.Z),
                     cf * CFrame.new(-size.X/2 + offset.X, -size.Y/2 + offset.Y, -size.Z/2 + offset.Z),
                     cf * CFrame.new( size.X/2 + offset.X, -size.Y/2 + offset.Y, -size.Z/2 + offset.Z),
-                    cf * CFrame.new( size.X/2 + offset.X, -size.Y/2 + offset.Y, size.Z/2 + offset.Z),
-                    cf * CFrame.new(-size.X/2 + offset.X, -size.Y/2 + offset.Y, -size.Z/2 + offset.Z)
+                    cf * CFrame.new( size.X/2 + offset.X, -size.Y/2 + offset.Y,  size.Z/2 + offset.Z),
+                    cf * CFrame.new(-size.X/2 + offset.X, -size.Y/2 + offset.Y,  size.Z/2 + offset.Z)
                 }
 
                 local screenPoints = {}
